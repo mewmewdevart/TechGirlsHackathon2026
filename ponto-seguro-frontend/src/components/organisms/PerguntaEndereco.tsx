@@ -1,0 +1,90 @@
+import { Loader2, MapPin, Pencil, Search, WifiOff } from 'lucide-react';
+import type { useEnderecoPorCep, SituacaoBusca } from '../../hooks/useEnderecoPorCep';
+import { enderecoCurto, soDigitos, UFS } from '../../lib/local';
+import { Botao } from '../atoms/Botao';
+import { Entrada, Selecao } from '../atoms/Campos';
+import { BlocoPergunta } from '../molecules/BlocoPergunta';
+import { Campo } from '../molecules/Campo';
+
+const MENSAGEM: Partial<Record<SituacaoBusca, string>> = {
+  'nao-achou': 'Não achei esse CEP. Confira os números ou escreva o nome da cidade abaixo.',
+  'sem-conexao': 'Sem internet agora. Escreva o nome da cidade e escolha o estado abaixo.',
+};
+
+export function PerguntaEndereco({ estado }: { estado: ReturnType<typeof useEnderecoPorCep> }) {
+  const { cep, endereco, busca, manual, achou, mudarCep, mudarCampo, procurarDeNovo, abrirManual } = estado;
+
+  return (
+    <BlocoPergunta numero={1} titulo="Onde você mora?">
+      <Campo
+        id="cep"
+        rotulo="CEP"
+        ajuda={
+          <>
+            Usamos o CEP só para saber a cidade e os riscos da região.{' '}
+            <button type="button" onClick={abrirManual} className="inline-block min-h-8 font-bold text-mar-forte underline">
+              Não sei meu CEP
+            </button>
+          </>
+        }
+      >
+        <div className="flex gap-2">
+          <Entrada
+            id="cep"
+            inputMode="numeric"
+            autoComplete="postal-code"
+            placeholder="00000-000"
+            value={cep}
+            onChange={(e) => mudarCep(e.target.value)}
+            aria-describedby="cep-status"
+            maxLength={9}
+            className="text-lg tracking-wider"
+          />
+          <Botao variante="secundario" onClick={procurarDeNovo} disabled={soDigitos(cep).length !== 8 || busca === 'buscando'}>
+            {busca === 'buscando' ? <Loader2 aria-hidden size={18} className="animate-spin" /> : <Search aria-hidden size={18} />} Buscar
+          </Botao>
+        </div>
+      </Campo>
+
+      <div id="cep-status" aria-live="polite">
+        {busca === 'buscando' && <p className="text-tinta-2">Procurando o endereço…</p>}
+        {achou && (
+          <div className="flex items-center gap-3 rounded-2xl bg-mar-suave p-3">
+            <MapPin aria-hidden size={20} className="flex-none text-mar-forte" />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <strong>{enderecoCurto(endereco)}</strong>
+              {endereco.rua && <span className="text-sm text-tinta-2">{endereco.rua}</span>}
+            </span>
+            <Botao variante="fantasma" tamanho="pequeno" onClick={abrirManual}>
+              <Pencil aria-hidden size={16} /> Corrigir
+            </Botao>
+          </div>
+        )}
+        {MENSAGEM[busca] && (
+          <p className="flex items-start gap-2 rounded-2xl bg-alerta-suave px-3 py-2.5 text-sm">
+            {busca === 'sem-conexao' && <WifiOff aria-hidden size={16} className="mt-0.5 flex-none" />} {MENSAGEM[busca]}
+          </p>
+        )}
+      </div>
+
+      {manual && (
+        <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
+          <Campo id="cidade" rotulo="Cidade">
+            <Entrada id="cidade" autoComplete="address-level2" value={endereco.cidade} onChange={(e) => mudarCampo('cidade', e.target.value)} />
+          </Campo>
+          <Campo id="uf" rotulo="Estado">
+            <Selecao id="uf" value={endereco.uf} onChange={(e) => mudarCampo('uf', e.target.value)}>
+              <option value="">Escolha</option>
+              {UFS.map((u) => (
+                <option key={u.uf} value={u.uf}>{u.nome}</option>
+              ))}
+            </Selecao>
+          </Campo>
+          <Campo id="bairro" rotulo="Bairro" opcional className="sm:col-span-2">
+            <Entrada id="bairro" value={endereco.bairro} onChange={(e) => mudarCampo('bairro', e.target.value)} />
+          </Campo>
+        </div>
+      )}
+    </BlocoPergunta>
+  );
+}
