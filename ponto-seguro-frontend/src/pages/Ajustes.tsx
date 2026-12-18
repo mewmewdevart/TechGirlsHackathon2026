@@ -1,0 +1,165 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Trash2, Type, Users } from 'lucide-react';
+import type { Contexto } from '../app/contexto';
+import { Cartao } from '../components/atoms/Cartao';
+import { AvisoSaude } from '../components/molecules/AvisoSaude';
+import { Interruptor } from '../components/molecules/Interruptor';
+import { LinhaAjusteBotao, LinhaAjusteInfo, LinhaAjusteLink } from '../components/molecules/LinhaAjuste';
+import { DialogoConfirmar } from '../components/organisms/DialogoConfirmar';
+import { ModeloPagina } from '../components/templates/ModeloPagina';
+import { familiaExemplo } from '../data/exemplo';
+import { REVISADO_EM } from '../data/guias';
+import { baixarArquivo } from '../lib/arquivo';
+import { useInstalar } from '../lib/hooks';
+import { enderecoCurto } from '../lib/local';
+import { pessoasNaCasa } from '../lib/plano';
+import { href, irPara } from '../lib/router';
+import { acoes, apagarTudo, atualizar, exportarCopia, importarCopia, pedirArmazenamentoFixo } from '../lib/store';
+import { avisar } from '../lib/toast';
+
+function Grupo({ id, titulo, descricao, children }: { id: string; titulo: string; descricao?: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-3">
+      <h2 id={id} className="text-xl">{titulo}</h2>
+      {descricao && <p className="text-tinta-2">{descricao}</p>}
+      <Cartao as="ul" espaco="nenhum" className="divide-y divide-borda overflow-hidden">
+        {children}
+      </Cartao>
+    </section>
+  );
+}
+
+export function Ajustes({ estado, perfil }: Contexto) {
+  const dialogo = useRef<HTMLDialogElement>(null);
+  const arquivo = useRef<HTMLInputElement>(null);
+  const { podeInstalar, instalado, instalar } = useInstalar();
+  const [guardado, setGuardado] = useState<boolean | null>(null);
+  const pessoas = pessoasNaCasa(perfil);
+
+  useEffect(() => {
+    navigator.storage?.persisted?.().then(setGuardado).catch(() => setGuardado(null));
+  }, []);
+
+  const salvarCopia = () => {
+    baixarArquivo(`meu-ponto-seguro-${new Date().toISOString().slice(0, 10)}.json`, exportarCopia(estado));
+    avisar('Cópia salva. Guarde o arquivo para abrir em outro aparelho.');
+  };
+
+  const abrirCopia = async (f: File | undefined) => {
+    if (!f) return;
+    const ok = importarCopia(await f.text());
+    if (arquivo.current) arquivo.current.value = '';
+    if (ok) {
+      avisar('Plano aberto a partir da cópia.');
+      irPara('inicio');
+    } else {
+      avisar('Esse arquivo não é uma cópia do Meu Ponto Seguro.', { tipo: 'erro' });
+    }
+  };
+
+  const guardarFixo = async () => {
+    const ok = await pedirArmazenamentoFixo();
+    setGuardado(ok);
+    avisar(ok ? 'Pronto: o celular vai manter o plano guardado.' : 'O celular não deixou. Salve uma cópia de vez em quando.', { tipo: ok ? 'sucesso' : 'info' });
+  };
+
+  const usarExemplo = () => {
+    atualizar(() => familiaExemplo());
+    avisar('Família de exemplo carregada. Todos os dados são fictícios.', { tipo: 'info' });
+    irPara('inicio');
+  };
+
+  return (
+    <ModeloPagina titulo="Ajustes">
+      <Grupo id="casa" titulo="Sua casa">
+        <li>
+          <LinhaAjusteLink href={href('perfil')} icone={MapPin} titulo={enderecoCurto(perfil.endereco)} detalhe={`${pessoas} ${pessoas === 1 ? 'pessoa' : 'pessoas'} · tocar para mudar`} />
+        </li>
+      </Grupo>
+
+      <Grupo id="guardar" titulo="Guardar o plano" descricao="Não precisa de conta nem senha. O plano fica guardado neste celular. Para passar para outro celular, salve uma cópia.">
+        <li>
+          <LinhaAjusteBotao onClick={salvarCopia} icone={FileDown} titulo="Salvar uma cópia" detalhe="Baixa um arquivo com o seu plano" />
+        </li>
+        <li>
+          <LinhaAjusteBotao onClick={() => arquivo.current?.click()} icone={FileUp} titulo="Abrir uma cópia" detalhe="Substitui o plano deste aparelho" />
+          <input ref={arquivo} type="file" accept="application/json,.json" hidden aria-label="Escolher arquivo de cópia" onChange={(e) => void abrirCopia(e.target.files?.[0])} />
+        </li>
+        <li>
+          {guardado ? (
+            <LinhaAjusteInfo ok icone={HardDrive} titulo="O celular vai manter seu plano guardado" />
+          ) : (
+            <LinhaAjusteBotao onClick={guardarFixo} icone={HardDrive} titulo="Não deixar o celular apagar o plano" detalhe="Mesmo se a memória do celular encher" />
+          )}
+        </li>
+        <li>
+          {instalado ? (
+            <LinhaAjusteInfo ok icone={CheckCircle2} titulo="App instalado neste aparelho" />
+          ) : podeInstalar ? (
+            <LinhaAjusteBotao onClick={instalar} icone={Download} titulo="Instalar o app" detalhe="Abre pela tela inicial, mesmo sem internet" />
+          ) : (
+            <LinhaAjusteInfo
+              icone={Download}
+              titulo="Instalar o app"
+              detalhe="No menu do navegador, toque em “Adicionar à tela inicial”. No iPhone, use o botão Compartilhar do Safari."
+            />
+          )}
+        </li>
+      </Grupo>
+
+      <Grupo id="leitura" titulo="Leitura">
+        <li className="px-5 py-2">
+          <Interruptor marcado={estado.preferencias.textoGrande} onChange={acoes.alternarTextoGrande}>
+            <span className="flex items-center gap-3.5">
+              <Type aria-hidden size={20} className="flex-none text-mar-forte" />
+              <span className="flex flex-col">
+                <strong>Texto maior</strong>
+                <span className="text-sm text-tinta-2">Letras grandes em todo o app</span>
+              </span>
+            </span>
+          </Interruptor>
+        </li>
+      </Grupo>
+
+      <Grupo id="outros" titulo="Outros">
+        <li>
+          <LinhaAjusteBotao onClick={usarExemplo} icone={Users} titulo="Ver com a família de exemplo" detalhe="Para demonstração. Substitui os dados atuais." />
+        </li>
+        <li>
+          <LinhaAjusteBotao perigo onClick={() => dialogo.current?.showModal()} icone={Trash2} titulo="Apagar meus dados deste aparelho" />
+        </li>
+      </Grupo>
+
+      <details className="group rounded-cartao bg-white shadow-cartao">
+        <summary className="flex min-h-12 items-center justify-between px-5 py-3 font-bold">
+          Sobre o Meu Ponto Seguro
+          <ChevronDown aria-hidden size={18} className="text-tinta-3 transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="flex flex-col gap-3 px-5 pb-5 text-tinta-2">
+          <p>
+            Ajuda famílias a se prepararem antes de enchentes, ventanias, calor, frio, seca e queimadas. Sem cadastro: tudo fica neste aparelho. O CEP é
+            consultado no ViaCEP (serviço público) só para achar a cidade; nada mais sai do aparelho.
+          </p>
+          <p>
+            Os riscos de cada região são uma referência geral, inspirada no histórico de desastres do Brasil. Guias baseados em orientações da Defesa Civil
+            Nacional e do Ministério da Saúde, revisados em {REVISADO_EM}. A família, a cidade e os postos do exemplo são fictícios.
+          </p>
+          <p>Projeto criado para o 1º Hackathon Tech Girls (tema Saúde Pública), dezembro de 2026.</p>
+        </div>
+      </details>
+
+      <AvisoSaude compacto />
+
+      <DialogoConfirmar
+        dialogo={dialogo}
+        titulo="Apagar todos os dados?"
+        texto="O endereço, os passos, a mochila e o plano familiar serão removidos deste aparelho. Não dá para desfazer."
+        confirmar="Apagar tudo"
+        onConfirmar={() => {
+          apagarTudo();
+          irPara('inicio');
+        }}
+      />
+    </ModeloPagina>
+  );
+}
