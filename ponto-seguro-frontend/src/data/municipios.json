@@ -1,0 +1,128 @@
+[
+  {
+    "id": "vale-das-aguas",
+    "nome": "Vale das Águas",
+    "regiao": "Sul",
+    "populacao": 84200,
+    "riscos": [
+      { "risco": "chuva", "nivel": "alto", "epoca": "o ano todo, mais de mai a out", "resumo": "Cheia do rio e alagamentos nas partes baixas da cidade depois de vários dias de chuva." },
+      { "risco": "vendaval", "nivel": "alto", "epoca": "jun a out", "resumo": "Ciclones e temporais com ventos fortes, que derrubam árvores, destelham casas e cortam a energia." },
+      { "risco": "deslizamento", "nivel": "moderado", "epoca": "depois de chuva forte", "resumo": "Solo encharcado pode deslizar nas encostas do Alto da Colina." },
+      { "risco": "frio", "nivel": "moderado", "epoca": "jun a ago", "resumo": "Massas de ar polar trazem dias muito frios, com risco para idosos, bebês e pessoas em situação de rua." },
+      { "risco": "dengue", "nivel": "moderado", "epoca": "fev a mai", "resumo": "Água parada depois das enchentes favorece o mosquito Aedes." }
+    ],
+    "bairros": [
+      { "id": "centro", "nome": "Centro", "lat": -29.500, "lng": -51.500 },
+      { "id": "beira-rio", "nome": "Beira-Rio", "lat": -29.512, "lng": -51.488, "areaDeRisco": true },
+      { "id": "alto-da-colina", "nome": "Alto da Colina", "lat": -29.486, "lng": -51.520, "areaDeRisco": true },
+      { "id": "jardim-primavera", "nome": "Jardim Primavera", "lat": -29.478, "lng": -51.476 }
+    ],
+    "postos": [
+      { "id": "va-ubs-centro", "tipo": "UBS", "nome": "UBS Centro", "endereco": "Rua das Palmeiras, 120 — Centro", "telefone": "(00) 3000-0101", "horario": "Seg a sex, 7h às 19h", "aberto24h": false, "lat": -29.501, "lng": -51.502, "servicos": ["Vacinação", "Consultas", "Curativos"] },
+      { "id": "va-ubs-primavera", "tipo": "UBS", "nome": "UBS Jardim Primavera", "endereco": "Av. dos Ipês, 45 — Jardim Primavera", "telefone": "(00) 3000-0102", "horario": "Seg a sex, 7h às 17h", "aberto24h": false, "lat": -29.479, "lng": -51.474, "servicos": ["Vacinação", "Pré-natal", "Consultas"] },
+      { "id": "va-upa", "tipo": "UPA", "nome": "UPA 24h Vale das Águas", "endereco": "Rua Sete de Setembro, 900 — Centro", "telefone": "(00) 3000-0103", "horario": "24 horas", "aberto24h": true, "lat": -29.497, "lng": -51.508, "servicos": ["Urgência", "Emergência", "Observação"] },
+      { "id": "va-hospital", "tipo": "Hospital", "nome": "Hospital Regional do Vale", "endereco": "Av. Brasil, 2000 — Jardim Primavera", "telefone": "(00) 3000-0104", "horario": "24 horas", "aberto24h": true, "lat": -29.482, "lng": -51.470, "servicos": ["Pronto-socorro", "Maternidade", "Internação"] },
+      { "id": "va-abrigo-ginasio", "tipo": "Abrigo", "nome": "Ginásio Municipal (abrigo temporário)", "endereco": "Rua do Esporte, 10 — Alto da Colina", "telefone": "(00) 3000-0199", "horario": "Aberto quando a Defesa Civil ativar", "aberto24h": false, "lat": -29.488, "lng": -51.516, "servicos": ["Abrigo", "Água potável", "Ponto de doação"] },
+      { "id": "va-abrigo-escola", "tipo": "Abrigo", "nome": "Escola Estadual Esperança (abrigo temporário)", "endereco": "Rua da Paz, 300 — Jardim Primavera", "telefone": "(00) 3000-0198", "horario": "Aberto quando a Defesa Civil ativar", "aberto24h": false, "lat": -29.475, "lng": -51.480, "servicos": ["Abrigo", "Aceita animais"] }
+    ]
+  },
+  {
+    "id": "serra-seca",
+    "nome": "Serra Seca",
+    "regiao": "Nordeste",
+    "populacao": 38900,
+    "riscos": [
+      { "risco": "seca", "nivel": "alto", "epoca": "jun a jan", "resumo": "Longos períodos sem chuva, açudes baixos e risco de racionamento de água." },
+      { "risco": "calor", "nivel": "alto", "epoca": "set a mar", "resumo": "Dias muito quentes e secos, com risco para idosos, bebês e pessoas com doenças crônicas." },
+      { "risco": "fumaca", "nivel": "moderado", "epoca": "ago a dez", "resumo": "Vegetação seca favorece queimadas, que podem chegar perto das casas e encher o ar de fumaça." },
+      { "risco": "chuva", "nivel": "baixo", "epoca": "fev a mai", "resumo": "Chuvas concentradas podem alagar rapidamente ruas sem drenagem." },
+      { "risco": "dengue", "nivel": "moderado", "epoca": "fev a mai", "resumo": "Água guardada sem tampa vira criadouro do mosquito." }
+    ],
+    "bairros": [
+      { "id": "centro", "nome": "Centro", "lat": -7.300, "lng": -38.900 },
+      { "id": "vila-sertao", "nome": "Vila Sertão", "lat": -7.315, "lng": -38.885 },
+      { "id": "sitio-boa-vista", "nome": "Sítio Boa Vista (zona rural)", "lat": -7.340, "lng": -38.930, "areaDeRisco": true }
+    ],
+    "postos": [
+      { "id": "ss-ubs-centro", "tipo": "UBS", "nome": "UBS Dona Francisca", "endereco": "Rua do Comércio, 55 — Centro", "telefone": "(00) 3000-0201", "horario": "Seg a sex, 7h às 17h", "aberto24h": false, "lat": -7.301, "lng": -38.899, "servicos": ["Vacinação", "Consultas", "Hipertensão e diabetes"] },
+      { "id": "ss-ubs-rural", "tipo": "UBS", "nome": "UBS Boa Vista (rural)", "endereco": "Estrada do Açude, km 4 — Sítio Boa Vista", "telefone": "(00) 3000-0202", "horario": "Ter e qui, 8h às 14h", "aberto24h": false, "lat": -7.338, "lng": -38.927, "servicos": ["Consultas", "Agente comunitário"] },
+      { "id": "ss-upa", "tipo": "UPA", "nome": "UPA 24h Serra Seca", "endereco": "Av. Padre Cícero, 700 — Vila Sertão", "telefone": "(00) 3000-0203", "horario": "24 horas", "aberto24h": true, "lat": -7.312, "lng": -38.888, "servicos": ["Urgência", "Hidratação", "Observação"] },
+      { "id": "ss-abrigo-climatizado", "tipo": "Abrigo", "nome": "Centro Comunitário (ponto de resfriamento)", "endereco": "Praça da Matriz, s/n — Centro", "telefone": "(00) 3000-0299", "horario": "Todos os dias, 10h às 18h em alerta de calor", "aberto24h": false, "lat": -7.299, "lng": -38.902, "servicos": ["Sala climatizada", "Água potável"] }
+    ]
+  },
+  {
+    "id": "morro-quente",
+    "nome": "Morro Quente",
+    "regiao": "Sudeste",
+    "populacao": 152600,
+    "riscos": [
+      { "risco": "chuva", "nivel": "alto", "epoca": "dez a mar", "resumo": "Chuvas de verão fortes e rápidas alagam vias e córregos em poucos minutos." },
+      { "risco": "deslizamento", "nivel": "alto", "epoca": "dez a mar", "resumo": "Chuva forte em morros já ocupados, como o Morro do Sol, pode causar deslizamentos." },
+      { "risco": "calor", "nivel": "alto", "epoca": "out a mar", "resumo": "Ondas de calor e noites quentes, piores nas áreas com pouca árvore." },
+      { "risco": "vendaval", "nivel": "moderado", "epoca": "out a mar", "resumo": "Temporais de fim de tarde com ventania, raios e granizo." },
+      { "risco": "dengue", "nivel": "alto", "epoca": "jan a mai", "resumo": "Calor e chuva juntos aceleram o ciclo do mosquito." }
+    ],
+    "bairros": [
+      { "id": "centro", "nome": "Centro", "lat": -22.900, "lng": -45.400 },
+      { "id": "morro-do-sol", "nome": "Morro do Sol", "lat": -22.912, "lng": -45.418, "areaDeRisco": true },
+      { "id": "parque-industrial", "nome": "Parque Industrial", "lat": -22.885, "lng": -45.380 },
+      { "id": "vila-nova", "nome": "Vila Nova", "lat": -22.925, "lng": -45.392 }
+    ],
+    "postos": [
+      { "id": "mq-ubs-centro", "tipo": "UBS", "nome": "UBS Central", "endereco": "Rua XV de Novembro, 300 — Centro", "telefone": "(00) 3000-0301", "horario": "Seg a sex, 7h às 19h; sáb, 8h às 12h", "aberto24h": false, "lat": -22.901, "lng": -45.401, "servicos": ["Vacinação", "Consultas", "Farmácia"] },
+      { "id": "mq-ubs-morro", "tipo": "UBS", "nome": "UBS Morro do Sol", "endereco": "Escadaria das Flores, 12 — Morro do Sol", "telefone": "(00) 3000-0302", "horario": "Seg a sex, 7h às 17h", "aberto24h": false, "lat": -22.910, "lng": -45.416, "servicos": ["Consultas", "Agente comunitário", "Pré-natal"] },
+      { "id": "mq-ubs-vila", "tipo": "UBS", "nome": "UBS Vila Nova", "endereco": "Rua das Acácias, 88 — Vila Nova", "telefone": "(00) 3000-0303", "horario": "Seg a sex, 7h às 17h", "aberto24h": false, "lat": -22.924, "lng": -45.394, "servicos": ["Vacinação", "Consultas"] },
+      { "id": "mq-upa", "tipo": "UPA", "nome": "UPA 24h Zona Norte", "endereco": "Av. Industrial, 1500 — Parque Industrial", "telefone": "(00) 3000-0304", "horario": "24 horas", "aberto24h": true, "lat": -22.887, "lng": -45.383, "servicos": ["Urgência", "Emergência", "Hidratação"] },
+      { "id": "mq-hospital", "tipo": "Hospital", "nome": "Santa Casa de Morro Quente", "endereco": "Rua da Saúde, 400 — Centro", "telefone": "(00) 3000-0305", "horario": "24 horas", "aberto24h": true, "lat": -22.897, "lng": -45.405, "servicos": ["Pronto-socorro", "Maternidade", "Pediatria"] },
+      { "id": "mq-abrigo", "tipo": "Abrigo", "nome": "Ginásio Poliesportivo (abrigo temporário)", "endereco": "Av. dos Esportes, 50 — Vila Nova", "telefone": "(00) 3000-0399", "horario": "Aberto quando a Defesa Civil ativar", "aberto24h": false, "lat": -22.921, "lng": -45.389, "servicos": ["Abrigo", "Aceita animais", "Água potável"] }
+    ]
+  },
+  {
+    "id": "pinheiral-da-serra",
+    "nome": "Pinheiral da Serra",
+    "regiao": "Sul",
+    "populacao": 27400,
+    "riscos": [
+      { "risco": "frio", "nivel": "alto", "epoca": "mai a set", "resumo": "Temperaturas abaixo de zero e geada. Risco de hipotermia e de intoxicação por aquecimento improvisado." },
+      { "risco": "vendaval", "nivel": "alto", "epoca": "set a dez", "resumo": "Temporais com granizo grosso e rajadas de vento que quebram telhados." },
+      { "risco": "deslizamento", "nivel": "moderado", "epoca": "depois de chuva forte", "resumo": "Encostas íngremes da serra podem deslizar e bloquear estradas." },
+      { "risco": "chuva", "nivel": "moderado", "epoca": "o ano todo", "resumo": "Enxurradas rápidas nos vales e cabeceiras de rios." }
+    ],
+    "bairros": [
+      { "id": "centro", "nome": "Centro", "lat": -28.400, "lng": -50.000 },
+      { "id": "linha-araucaria", "nome": "Linha Araucária (zona rural)", "lat": -28.430, "lng": -50.035, "areaDeRisco": true },
+      { "id": "vila-serrana", "nome": "Vila Serrana", "lat": -28.392, "lng": -49.982, "areaDeRisco": true }
+    ],
+    "postos": [
+      { "id": "ps-ubs-centro", "tipo": "UBS", "nome": "UBS Pinheiral", "endereco": "Rua das Hortênsias, 210 — Centro", "telefone": "(00) 3000-0401", "horario": "Seg a sex, 7h30 às 17h30", "aberto24h": false, "lat": -28.401, "lng": -50.002, "servicos": ["Vacinação", "Consultas", "Farmácia"] },
+      { "id": "ps-ubs-rural", "tipo": "UBS", "nome": "UBS Linha Araucária", "endereco": "Estrada Geral, km 7 — Linha Araucária", "telefone": "(00) 3000-0402", "horario": "Seg, qua e sex, 8h às 15h", "aberto24h": false, "lat": -28.428, "lng": -50.031, "servicos": ["Consultas", "Agente comunitário", "Vacinação"] },
+      { "id": "ps-hospital", "tipo": "Hospital", "nome": "Hospital São Bento da Serra", "endereco": "Av. Central, 1200 — Centro", "telefone": "(00) 3000-0403", "horario": "24 horas", "aberto24h": true, "lat": -28.398, "lng": -49.996, "servicos": ["Pronto-socorro", "Maternidade", "Internação"] },
+      { "id": "ps-abrigo-inverno", "tipo": "Abrigo", "nome": "Albergue de Inverno Municipal", "endereco": "Rua do Pinhão, 55 — Vila Serrana", "telefone": "(00) 3000-0499", "horario": "Todas as noites, de mai a set", "aberto24h": false, "lat": -28.393, "lng": -49.985, "servicos": ["Abrigo", "Cobertores", "Refeição quente"] }
+    ]
+  },
+  {
+    "id": "ribeira-grande",
+    "nome": "Ribeira Grande",
+    "regiao": "Norte",
+    "populacao": 61800,
+    "riscos": [
+      { "risco": "chuva", "nivel": "alto", "epoca": "mar a jun", "resumo": "Cheia do rio inunda bairros ribeirinhos por semanas e isola comunidades." },
+      { "risco": "seca", "nivel": "alto", "epoca": "ago a nov", "resumo": "Vazante do rio dificulta o transporte de água, alimento e remédios para as comunidades." },
+      { "risco": "fumaca", "nivel": "alto", "epoca": "ago a out", "resumo": "Queimadas na região deixam o ar carregado de fumaça por dias seguidos." },
+      { "risco": "calor", "nivel": "moderado", "epoca": "ago a nov", "resumo": "Calor úmido e dias muito quentes durante a estação seca." },
+      { "risco": "dengue", "nivel": "moderado", "epoca": "jan a mai", "resumo": "A água que fica depois da cheia favorece o mosquito." }
+    ],
+    "bairros": [
+      { "id": "centro", "nome": "Centro", "lat": -3.200, "lng": -60.000 },
+      { "id": "orla", "nome": "Orla do Rio", "lat": -3.212, "lng": -60.012, "areaDeRisco": true },
+      { "id": "comunidade-sao-jose", "nome": "Comunidade São José (ribeirinha)", "lat": -3.245, "lng": -60.060, "areaDeRisco": true },
+      { "id": "terra-firme", "nome": "Terra Firme", "lat": -3.185, "lng": -59.985 }
+    ],
+    "postos": [
+      { "id": "rg-ubs-centro", "tipo": "UBS", "nome": "UBS Ribeira", "endereco": "Rua Marechal Rondon, 77 — Centro", "telefone": "(00) 3000-0501", "horario": "Seg a sex, 7h às 19h", "aberto24h": false, "lat": -3.201, "lng": -60.001, "servicos": ["Vacinação", "Consultas", "Hipertensão e diabetes"] },
+      { "id": "rg-ubs-fluvial", "tipo": "UBS", "nome": "UBS Fluvial (barco)", "endereco": "Atracada na Comunidade São José, 1ª semana do mês", "telefone": "(00) 3000-0502", "horario": "Conforme roteiro do barco", "aberto24h": false, "lat": -3.244, "lng": -60.058, "servicos": ["Consultas", "Vacinação", "Pré-natal"] },
+      { "id": "rg-upa", "tipo": "UPA", "nome": "UPA 24h Terra Firme", "endereco": "Av. Amazonas, 950 — Terra Firme", "telefone": "(00) 3000-0503", "horario": "24 horas", "aberto24h": true, "lat": -3.187, "lng": -59.988, "servicos": ["Urgência", "Emergência", "Nebulização"] },
+      { "id": "rg-abrigo", "tipo": "Abrigo", "nome": "Escola Municipal Rio Mar (abrigo de cheia)", "endereco": "Rua da Esperança, 400 — Terra Firme", "telefone": "(00) 3000-0599", "horario": "Aberto quando a Defesa Civil ativar", "aberto24h": false, "lat": -3.183, "lng": -59.990, "servicos": ["Abrigo", "Água potável", "Aceita animais"] }
+    ]
+  }
+]
