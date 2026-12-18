@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --color-areia: #f6f1e7;
+  --color-areia-2: #f1ebdf;
+  --color-areia-3: #e6dfd1;
+  --color-tinta: #1d2330;
+  --color-tinta-2: #464d5a;
+  --color-tinta-3: #5f6672;
+  --color-borda: #e8e1d3;
+  --color-borda-forte: #cfc6b4;
+
+  --color-mar: #177a7a;
+  --color-mar-forte: #0f5c5c;
+  --color-mar-suave: #dff1ef;
+  --color-mar-borda: #a9d8d3;
+
+  --color-mato: #2f7d3b;
+  --color-mato-suave: #e3f2dc;
+
+  --color-laranja: #f07a3a;
+  --color-pessego: #ffd9bf;
+  --color-pessego-suave: #fff0e4;
+  --color-noite: #23303a;
+  --color-noite-forte: #111a21;
+
+  --color-perigo: #b42318;
+  --color-perigo-forte: #8f1b12;
+  --color-perigo-suave: #fdeceb;
+  --color-alerta: #8a5a00;
+  --color-alerta-suave: #fff0d6;
+
+  --radius-cartao: 18px;
+  --radius-campo: 12px;
+
+  --shadow-cartao: 0 1px 2px rgb(80 60 20 / 0.05), 0 6px 18px rgb(80 60 20 / 0.06);
+  --shadow-cartao-alto: 0 2px 4px rgb(80 60 20 / 0.06), 0 10px 26px rgb(80 60 20 / 0.09);
+  --shadow-flutuante: 0 10px 32px rgb(20 23 28 / 0.18);
+
+  --animate-entrar: entrar 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-subir: subir 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-balancar: balancar 4.5s ease-in-out 2;
+  --animate-pulsar: pulsar 1.4s infinite;
+
+  @keyframes entrar {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes balancar {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-2px) rotate(-1.5deg); }
+  }
+  @keyframes pulsar {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(23 122 122 / 0.35); }
+    50% { box-shadow: 0 0 0 6px rgb(23 122 122 / 0); }
+  }
+}
+
+@custom-variant texto-grande (&:where(.texto-grande, .texto-grande *));
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+    color-scheme: light;
+  }
+  html.texto-grande {
+    font-size: 118.75%;
+  }
+  body {
+    @apply bg-areia font-sans text-base leading-normal text-tinta antialiased;
+  }
+  h1, h2, h3 {
+    @apply leading-tight font-bold text-balance;
+  }
+  :focus-visible {
+    @apply rounded-[10px] outline-3 outline-offset-3 outline-mar;
+  }
+  summary {
+    @apply cursor-pointer list-none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  dialog::backdrop {
+    background: rgb(17 26 33 / 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    body {
+      background: #fff;
+    }
+  }
+}
