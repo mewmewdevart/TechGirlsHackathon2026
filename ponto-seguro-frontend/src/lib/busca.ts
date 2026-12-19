@@ -28,7 +28,7 @@ const INDICE: Resultado[] = [
   ...PAGINAS,
   ...GUIAS.map((g): Resultado => ({
     id: `g-${g.id}`, titulo: g.titulo, onde: 'O que fazer', rota: `guias/${g.id}`, tipo: 'guia',
-    texto: [g.titulo, g.resumo, ...g.antes, ...g.durante, ...g.depois, ...g.sinais].join(' '),
+    texto: [g.titulo, g.resumo, ...g.antes, ...g.durante, ...g.depois, ...g.saude, ...g.sinais].join(' '),
   })),
   ...TAREFAS.map((t): Resultado => ({ id: `t-${t.id}`, titulo: t.titulo, onde: 'Passos', rota: 'preparo', tipo: 'passo', texto: `${t.titulo} ${t.detalhe}` })),
   ...ITENS_KIT.map((i): Resultado => ({ id: `k-${i.id}`, titulo: i.nome, onde: 'Mochila', rota: 'kit', tipo: 'mochila', texto: `${i.nome} ${i.dica ?? ''}` })),

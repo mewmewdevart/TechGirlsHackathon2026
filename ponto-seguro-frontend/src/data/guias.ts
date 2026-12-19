@@ -23,6 +23,7 @@ export interface Guia {
   antes: string[];
   durante: string[];
   depois: string[];
+  saude: string[];
   sinais: string[];
   ligar: string[];
   fontes: string[];
@@ -66,6 +67,14 @@ export const GUIAS: Guia[] = [
       'Não ligue aparelho que molhou.',
       'Lave a caixa d’água antes de usar a água.',
     ],
+    saude: [
+      'Febre, dor no corpo e dor na batata da perna até 30 dias depois da enchente podem ser leptospirose. Vá ao posto de saúde e conte que pisou na água da enchente.',
+      'Diarreia ou vômito: beba bastante líquido e peça soro de reidratação no posto ou na farmácia. Bebê, idoso ou quem não melhora deve ir ao posto.',
+      'Machucado que encostou na água suja: lave com água limpa e sabão. Pergunte no posto se a vacina contra tétano está em dia.',
+      'Comida e remédio que encostaram na água da enchente vão para o lixo.',
+      'Para beber e cozinhar, use água fervida ou tratada. O posto de saúde dá hipoclorito de graça: siga o que está escrito no frasco.',
+      'Medo, choro, falta de sono e tristeza depois do susto são comuns. Converse com alguém de confiança. Se não passar, procure o posto de saúde ou ligue 188 (CVV, de graça).',
+    ],
     sinais: [
       'Febre, dor no corpo (mais na batata da perna) ou olho amarelo, até 1 mês depois da enchente: vá ao posto de saúde ou à UPA. Conte que pisou na água da enchente. Pode ser a doença da urina do rato (leptospirose).',
       'Pessoa presa na água, levada pela água ou sumida.',
@@ -104,6 +113,11 @@ export const GUIAS: Guia[] = [
       'Não encoste em fio caído. Ligue para a companhia de luz ou para os Bombeiros (193).',
       'O telhado foi arrancado? Peça lona para a Defesa Civil (199).',
     ],
+    saude: [
+      'Quem levou choque ou foi atingido por raio precisa de médico, mesmo parecendo bem. Ligue 192.',
+      'Machucado com prego, telha ou vidro: lave com água e sabão e pergunte no posto se a vacina contra tétano está em dia.',
+      'Medo, choro, falta de sono e tristeza depois do susto são comuns. Converse com alguém de confiança. Se não passar, procure o posto de saúde ou ligue 188 (CVV, de graça).',
+    ],
     sinais: [
       'Pessoa atingida por raio: ligue 192 na hora. Pode tocar nela, não dá choque.',
       'Telhado, parede ou árvore caiu em cima da casa.',
@@ -136,6 +150,11 @@ export const GUIAS: Guia[] = [
       'Não mexa em fio caído. Ligue para a Defesa Civil (199) ou os Bombeiros (193).',
       'Tome cuidado ao subir no telhado. Se puder, chame alguém que sabe consertar.',
       'Veja se os vizinhos precisam de ajuda.',
+    ],
+    saude: [
+      'Machucado com telha, madeira ou vidro: lave com água e sabão e pergunte no posto se a vacina contra tétano está em dia.',
+      'Dor forte, inchaço ou osso fora do lugar: não tente arrumar. Procure a UPA ou ligue 192.',
+      'Medo, choro, falta de sono e tristeza depois do susto são comuns. Converse com alguém de confiança. Se não passar, procure o posto de saúde ou ligue 188 (CVV, de graça).',
     ],
     sinais: [
       'Telhado, parede ou árvore caiu em cima da casa.',
@@ -173,6 +192,12 @@ export const GUIAS: Guia[] = [
       'Não volte para buscar suas coisas. A terra pode descer de novo.',
       'Só volte quando a Defesa Civil olhar a casa e liberar.',
     ],
+    saude: [
+      'Quem ficou preso ou soterrado precisa de médico, mesmo sem machucado aparente. Ligue 192.',
+      'Tosse ou falta de ar por causa da poeira: saia do local e procure o posto de saúde.',
+      'Machucado sujo de terra: lave com água e sabão e pergunte no posto se a vacina contra tétano está em dia.',
+      'Medo, choro, falta de sono e tristeza depois do susto são comuns. Converse com alguém de confiança. Se não passar, procure o posto de saúde ou ligue 188 (CVV, de graça).',
+    ],
     sinais: [
       'Estalo na casa, terra descendo ou muro estufando: saia e ligue 199.',
       'Pessoa embaixo da terra: ligue 193. Não cave sozinho, a terra pode descer de novo.',
@@ -205,6 +230,11 @@ export const GUIAS: Guia[] = [
     ],
     depois: [
       'Continue de olho nos idosos e nas crianças. O mal-estar pode vir depois.',
+    ],
+    saude: [
+      'Tontura, dor de cabeça, enjoo ou pele muito quente: leve a pessoa para a sombra, dê água aos poucos e molhe o corpo. Se ficar confusa ou desmaiar, ligue 192.',
+      'Quem toma remédio todo dia, principalmente de pressão e coração, deve perguntar no posto se precisa de algum cuidado no calor. Não mude a dose sozinho.',
+      'Bebê, idoso e gestante sentem sede menos ou mais tarde: ofereça água várias vezes ao dia.',
     ],
     sinais: [
       'Pessoa confusa, falando enrolado, desmaiada ou se debatendo: ligue 192. Leve para a sombra e molhe o corpo com água enquanto espera.',
@@ -239,6 +269,11 @@ export const GUIAS: Guia[] = [
     ],
     depois: [
       'Fique de olho em tosse, febre e falta de ar em bebês e idosos.',
+    ],
+    saude: [
+      'Tremedeira forte, fala enrolada, sono e confusão podem ser hipotermia. Aqueça a pessoa com cobertor e roupa seca e ligue 192.',
+      'Tosse com febre ou falta de ar em criança ou idoso: procure o posto de saúde.',
+      'Mantenha a vacina da gripe em dia. Ela é de graça no posto de saúde.',
     ],
     sinais: [
       'Pessoa gelada, pálida, falando enrolado ou com muito sono: o corpo esfriou demais. Ligue 192 e cubra a pessoa com cobertor.',
@@ -276,6 +311,11 @@ export const GUIAS: Guia[] = [
       'Continue economizando água. A seca volta todo ano.',
       'Lave a caixa d’água quando a água voltar.',
     ],
+    saude: [
+      'Diarreia pode vir de água suja. Beba água fervida ou tratada e peça soro de reidratação no posto.',
+      'Nariz sangrando, olhos e garganta secos com o ar seco: soro fisiológico ajuda. Se não passar, procure o posto.',
+      'Água guardada sempre tampada, para não virar criadouro do mosquito da dengue.',
+    ],
     sinais: [
       'Diarreia com sangue ou vômito que não para: vá ao posto de saúde ou à UPA.',
       'Boca seca, pouco xixi e tontura: o corpo está sem água. Procure o posto de saúde.',
@@ -310,6 +350,11 @@ export const GUIAS: Guia[] = [
       'Só chegue perto do lugar queimado quando os Bombeiros deixarem. O fogo pode voltar.',
       'Abra a casa quando o ar melhorar.',
     ],
+    saude: [
+      'Falta de ar, chiado no peito ou tosse que não passa: procure o posto de saúde.',
+      'Quem tem asma ou bronquite deve ter a bombinha sempre por perto e seguir o que o médico passou.',
+      'Lábios roxos ou muito cansaço para respirar: ligue 192 na hora.',
+    ],
     sinais: [
       'Falta de ar, chiado no peito ou boca roxa: ligue 192.',
       'Crise de asma que não passa com a bombinha.',
@@ -337,6 +382,11 @@ export const GUIAS: Guia[] = [
     ],
     depois: [
       'Continue olhando o quintal toda semana.',
+    ],
+    saude: [
+      'Febre com dor atrás dos olhos, dor no corpo ou manchas na pele: procure o posto de saúde e beba muita água.',
+      'Não tome remédio por conta própria. Remédio com AAS ou anti-inflamatório pode piorar a dengue.',
+      'Dor forte na barriga, vômito que não para, sangramento ou muito sono: vá para a UPA na hora.',
     ],
     sinais: [
       'Dor forte na barriga que não passa, vômito sem parar, sangue no nariz ou na gengiva, tontura ao levantar ou muito sono: vá à UPA ou ao hospital na hora.',
@@ -370,6 +420,11 @@ export const GUIAS: Guia[] = [
       'Jogue fora a comida que esquentou, descongelou ou ficou com cheiro ou cor estranha.',
       'Pergunte na farmácia do posto se o remédio de geladeira ainda pode ser usado.',
     ],
+    saude: [
+      'Comida da geladeira com cheiro, cor ou gosto estranho vai para o lixo.',
+      'Remédio que fica na geladeira, como a insulina: pergunte no posto como guardar sem energia.',
+      'Quem usa aparelho de saúde na tomada deve combinar antes com a equipe de saúde o que fazer quando a luz cair.',
+    ],
     sinais: [
       'Várias pessoas da casa com dor de cabeça, tontura e enjoo ao mesmo tempo, com algo queimando dentro de casa: saiam todos e liguem 192.',
       'Pessoa que precisa de aparelho na tomada e ficou sem ele.',
@@ -401,6 +456,10 @@ export const GUIAS: Guia[] = [
     ],
     depois: [
       'Quem engoliu muita água deve ir à UPA, mesmo parecendo bem.',
+    ],
+    saude: [
+      'Quem engoliu água e foi socorrido deve ir ao médico, mesmo parecendo bem. A falta de ar pode aparecer horas depois.',
+      'Medo, choro, falta de sono e tristeza depois do susto são comuns. Converse com alguém de confiança. Se não passar, procure o posto de saúde ou ligue 188 (CVV, de graça).',
     ],
     sinais: [
       'Pessoa tirada da água sem respirar ou sem acordar: ligue 192 ou 193 na hora.',
@@ -434,6 +493,11 @@ export const GUIAS: Guia[] = [
     depois: [
       'Encostou no produto? Vá ao posto de saúde ou à UPA logo.',
       'Só volte ao lugar quando as autoridades liberarem.',
+    ],
+    saude: [
+      'Pele ou olho que encostou no produto: lave com muita água corrente por 15 minutos e procure atendimento.',
+      'Tontura, enjoo, dor de cabeça ou falta de ar depois do cheiro: saia do local e ligue 192.',
+      'Dúvida sobre intoxicação: ligue 0800 722 6001 (Disque-Intoxicação, de graça).',
     ],
     sinais: [
       'Criança bebeu ou comeu produto de limpeza ou veneno: ligue 192. Não faça ela vomitar.',

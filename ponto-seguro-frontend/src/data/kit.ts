@@ -34,6 +34,7 @@ export const ITENS_KIT: ItemKitModelo[] = [
   { id: 'alcool', nome: 'Álcool em gel', categoria: 'Saúde e higiene' },
   { id: 'remedios', nome: 'Remédios que a pessoa toma todo dia', categoria: 'Saúde e higiene', membros: ['cronico', 'idoso'], dica: 'Pergunte no posto de saúde quanto guardar. O app não indica remédio nem dose.' },
   { id: 'receitas', nome: 'Foto das receitas no celular', categoria: 'Documentos', membros: ['cronico', 'idoso', 'gestante'], gratis: true },
+  { id: 'vacinas', nome: 'Carteira de vacinação de todos da casa', categoria: 'Documentos', dica: 'Pode ser foto no celular. Ajuda o posto de saúde a saber se falta vacina, como a do tétano.', gratis: true },
   { id: 'docs', nome: 'Documentos em saco plástico fechado', categoria: 'Documentos', dica: 'RG, CPF, cartão do SUS. Use um saco que já tem em casa.', gratis: true },
   { id: 'dinheiro', nome: 'Dinheiro trocado', categoria: 'Documentos', dica: 'Sem luz, a maquininha e o Pix podem parar.' },
   { id: 'lista-contatos', nome: 'Lista de contatos em papel', categoria: 'Documentos', dica: 'Pode ser escrita à mão.', gratis: true },

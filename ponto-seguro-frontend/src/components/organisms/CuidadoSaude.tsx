@@ -1,0 +1,49 @@
+import { HeartPulse, MapPin } from 'lucide-react';
+import type { Guia } from '../../data/guias';
+import { linkMapa } from '../../lib/local';
+import type { Endereco } from '../../lib/types';
+import { AvisoSaude } from '../molecules/AvisoSaude';
+import { BotaoOuvir } from '../molecules/BotaoOuvir';
+
+const LUGARES = [
+  { busca: 'UBS posto de saúde', rotulo: 'Posto de saúde (UBS)' },
+  { busca: 'UPA pronto atendimento 24 horas', rotulo: 'UPA 24h' },
+];
+
+const mapa = (busca: string, endereco?: Endereco) =>
+  endereco ? linkMapa(busca, endereco) : `https://www.google.com/maps/search/${encodeURIComponent(`${busca} perto de mim`)}`;
+
+export function CuidadoSaude({ guia, endereco }: { guia: Guia; endereco?: Endereco }) {
+  return (
+    <section aria-labelledby="cuide-saude" className="flex flex-col gap-4 rounded-cartao bg-white p-5 shadow-cartao">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="cuide-saude" className="flex items-center gap-2 text-xl">
+          <HeartPulse aria-hidden className="text-perigo" /> Cuide da saúde depois
+        </h2>
+        <BotaoOuvir rotulo="Ouvir" texto={() => `Cuide da saúde depois. ${guia.saude.join(' ')}`} />
+      </div>
+      <ul className="flex flex-col gap-2.5">
+        {guia.saude.map((s) => (
+          <li key={s} className="flex gap-2.5 text-tinta-2">
+            <span aria-hidden className="mt-2 size-2 flex-none rounded-full bg-mato" />
+            <span>{s}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-wrap gap-2 print:hidden">
+        {LUGARES.map((l) => (
+          <a
+            key={l.busca}
+            href={mapa(l.busca, endereco)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-mar-suave px-4 text-sm font-bold text-mar-forte no-underline hover:bg-mar-borda/60"
+          >
+            <MapPin aria-hidden size={16} /> {l.rotulo} perto de você
+          </a>
+        ))}
+      </div>
+      <AvisoSaude compacto />
+    </section>
+  );
+}
