@@ -1,4 +1,4 @@
-# Meu Ponto Seguro: o plano da sua família para desastres
+# Ponto Seguro: o plano da sua família para desastres
 
 > Digite o **CEP** e **quantas pessoas moram com você**. Em 1 minuto, o app monta o **plano da família** para enchentes, deslizamentos, ventanias, calor, frio, seca e queimadas. **Sem cadastro, sem senha** e funciona **sem internet**.
 
@@ -51,7 +51,12 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 - Pedir ao navegador para **não apagar o plano** quando faltar espaço (`navigator.storage.persist`).
 - Letra maior, instalar o app, ver a família de exemplo e apagar os dados.
 
+### Por que, se já existem os alertas oficiais?
+**Os alertas avisam quando o perigo chega. O Ponto Seguro prepara a família semanas antes, do jeito da casa dela, e funciona sem internet.** O app não substitui o SMS 40199 nem a Defesa Civil: ele mostra o alerta oficial do INMET para a cidade da pessoa e usa o tempo de calmaria para montar a mochila, o plano familiar e os cuidados com a saúde.
+
 ### O que diferencia o projeto
+- **Alerta oficial da sua cidade.** Os avisos do INMET (Instituto Nacional de Meteorologia) aparecem no topo da tela quando valem para a cidade da pessoa, com o nível de perigo, o horário e um link para o guia certo.
+- **Saúde depois do desastre.** Cada guia tem o bloco **Cuide da saúde depois**: sinais de leptospirose, desidratação, hipotermia e dengue, vacina contra tétano, remédios que precisam de geladeira, saúde mental (CVV 188) e links para a UBS e a UPA mais perto.
 - **Simples para qualquer pessoa.** São 3 perguntas numa tela só, com frases curtas, a mascote Capi (capivara de capa de chuva, personagem original em SVG) e um botão "Ouvir".
 - **Feito para a família.** A água, a comida e os itens especiais (fraldas, remédios, ração) mudam conforme quem mora na casa.
 - **Antecipação.** Mostra a época de cada desastre e um alerta sazonal com data de publicação. Depois da validade, o alerta aparece como **desatualizado**.
@@ -77,9 +82,10 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 | Build | Vite 8 | Gera arquivos estáticos que rodam na HostGator sem Node no servidor |
 | PWA | vite-plugin-pwa (Workbox) | Manifest, service worker e cache offline gerados automaticamente |
 | Endereço | ViaCEP | API pública e gratuita, sem chave. Só o CEP é enviado |
+| Alertas oficiais | INMET (avisos ativos) | Público, sem chave e liberado para o navegador. Filtrado pela cidade no próprio aparelho |
 | Tempo e ar ao vivo | Open-Meteo (previsão, qualidade do ar e coordenadas da cidade) | Gratuito, sem chave e liberado para o navegador. A última previsão fica guardada para aparecer sem internet |
 | Ícones | lucide-react | Ícones SVG que entram no bundle, então funcionam offline |
-| Testes | Vitest | 37 testes: CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
+| Testes | Vitest | 42 testes: alertas do INMET, saúde nos guias, CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
 | Estado | `useSyncExternalStore` + `localStorage` | Sem backend, com sincronização entre abas |
 | Rotas | Hash router próprio (`#/kit`) | Funciona em qualquer subpasta e offline, sem configurar o servidor |
 
@@ -141,7 +147,8 @@ npm run preview    # serve o build, com o service worker ativo
 
 - **O que fica no aparelho:** o endereço, o número de pessoas, os passos marcados, a mochila e o combinado da família, tudo no `localStorage` do navegador. Nada vai para servidor.
 - **O que sai do aparelho:** o **CEP**, enviado ao ViaCEP só quando a pessoa digita, para descobrir a cidade. Depois, o **nome da cidade** e as **coordenadas da cidade** (não da casa) vão para o Open-Meteo, para buscar a previsão.
-- **Avisos do tempo:** são calculados a partir da previsão com regras simples (por exemplo, chuva de 30 mm ou mais no dia, máxima de 34 °C ou mais, rajadas de 60 km/h ou mais). **Não são avisos oficiais**: o app indica o SMS 40199 da Defesa Civil. A API de avisos do INMET não respondeu ao navegador nos testes. Os links "perto de você" abrem o mapa com o CEP **só quando a pessoa toca**.
+- **Alertas oficiais:** a lista de avisos ativos do INMET é baixada inteira (nenhum dado da pessoa é enviado) e filtrada no aparelho pelo código IBGE da cidade, que vem do ViaCEP, ou pelas coordenadas da cidade dentro da área do aviso. Fica guardada por 30 minutos para funcionar sem internet.
+- **Avisos do tempo:** além dos oficiais, o app calcula avisos a partir da previsão com regras simples (por exemplo, chuva de 30 mm ou mais no dia, máxima de 34 °C ou mais, rajadas de 60 km/h ou mais). Esses **não são oficiais** e aparecem marcados assim. Os links "perto de você" abrem o mapa com o CEP **só quando a pessoa toca**.
 - **Riscos por região:** são uma referência geral inspirada no histórico de desastres de cada região do Brasil, não um mapa de risco da rua. O app indica a Defesa Civil (199) para saber os riscos do bairro.
 - **Família de exemplo:** a cidade (Vale das Águas), os bairros, os postos, os nomes e os telefones são **fictícios**, como pede o regulamento.
 - **Guias:** reúnem orientações gerais da Defesa Civil Nacional e do Ministério da Saúde e mostram a data de revisão. Antes de um uso real, o conteúdo precisa ser validado por profissionais.
@@ -156,4 +163,4 @@ npm run preview    # serve o build, com o service worker ativo
 
 - Usar dados oficiais de áreas de risco por município (CPRM/SGB, Cemaden) para deixar os riscos mais precisos que a média da região.
 - Listar as UBS mais próximas a partir da base pública do CNES/DATASUS, em vez de abrir o mapa.
-- Integrar os boletins oficiais (Inmet, Cemaden) ao alerta do momento quando houver API pública.
+- Somar os alertas do Cemaden (risco de deslizamento e inundação) aos do INMET.
