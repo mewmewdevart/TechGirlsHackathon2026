@@ -4,23 +4,43 @@
 
 Projeto do **1º Hackathon Tech Girls**, com o tema Saúde Pública (dezembro de 2026).
 
+**Por que é saúde pública:** enchentes, calor e frio extremos matam e adoecem todo ano, e quem mais sofre são idosos, crianças e quem tem menos estudo. O Ponto Seguro faz **prevenção**: prepara a família antes, para evitar afogamentos, leptospirose, desidratação e hipotermia, e menos gente precisar do posto ou da UPA depois. [Veja os números com fonte.](#o-problema)
+
 ---
 
 ## O problema
 
-Desastres naturais são um problema de saúde pública. Eles causam afogamentos, ferimentos, hipotermia, desidratação e doenças transmitidas pela água e pelo ar, e ainda interrompem o atendimento nos postos. Cada região do Brasil tem os seus:
+**Desastres climáticos são um problema de saúde pública.** Eles matam, adoecem e lotam o SUS, e quem mais sofre são idosos, crianças e quem tem menos estudo. Os números:
 
-| Desastre | Onde é mais comum | Riscos para a saúde |
-|---|---|---|
-| Enchente e alagamento | Todo o país, com cheias longas no Norte | Afogamento, leptospirose, diarreia |
-| Deslizamento | Encostas e morros ocupados, principalmente no Sudeste e no Sul | Soterramento, ferimentos |
-| Temporal, vendaval, ciclone e granizo | Sul e Sudeste | Ferimentos, falta de energia |
-| Onda de calor | Todo o país | Desidratação, insolação, risco cardiovascular |
-| Frio intenso e geada | Sul e serras do Sudeste | Hipotermia, doenças respiratórias |
-| Seca e estiagem | Nordeste e Norte | Falta de água, doenças diarreicas |
-| Queimadas e fumaça | Norte e Centro-Oeste | Crises respiratórias |
+- **Enchentes do Rio Grande do Sul, 2024:** 173 mortes, 806 pessoas feridas e 423.486 desalojadas até 10 de junho de 2024. ([OPAS/OMS](https://www.paho.org/en/health-emergencies/flooding-brazil-2024))
+- **Leptospirose depois da enchente:** de 2 de maio a 6 de junho de 2024, o Lacen do RS confirmou **242 casos e 15 mortes**. É metade dos casos do ano inteiro de 2023 (477 casos e 25 mortes) em pouco mais de um mês. A doença vem da água da enchente, e boa parte dos casos se evita com informação: não andar na água, usar bota e procurar o posto se tiver febre. ([Secretaria da Saúde do RS](https://saude.rs.gov.br/lacen-ja-analisou-quase-1-7-mil-casos-suspeitos-de-leptospirose), [base de 2023](https://estado.rs.gov.br/confirmado-segundo-obito-por-leptospirose-relacionado-as-enchentes))
+- **Calor:** cerca de **120 mil mortes** no Brasil foram associadas a ondas de calor entre 2000 e 2019, e **80% eram pessoas com 65 anos ou mais**. O risco foi maior em mortes do coração e da respiração, e entre pessoas com menos escolaridade. (Estudo da Fiocruz e da UFBA, divulgado pelo [PNUD](https://www.undp.org/pt/brazil/news/brasil-registrou-120-mil-mortes-associadas-ondas-de-calor-em-20-anos))
+- **Quem mora em área de risco:** **8,27 milhões de pessoas** moravam em áreas com risco de enchente e deslizamento nos 872 municípios monitorados pelo Cemaden. **9,2% eram crianças com menos de 5 anos e 8,5% eram idosos.** É o dado mais recente: vem do Censo de 2010, e o IBGE ainda não publicou a versão com o Censo de 2022. ([IBGE](https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/21565-em-2010-brasil-tinha-8-3-milhoes-de-pessoas-morando-em-areas-com-risco-de-desastres-naturais))
 
-A maioria desses eventos **volta na mesma época todo ano**, e alguns ficam mais prováveis com fenômenos previstos com meses de antecedência, como o **El Niño 2026–2027**. Mesmo assim, os alertas oficiais só avisam **quando o evento já está chegando**. Quase ninguém usa esse tempo para se preparar, principalmente quem tem menos recursos.
+Cada desastre traz riscos diferentes para a saúde, e cada região tem os seus:
+
+| Desastre | Onde é mais comum | Riscos para a saúde | O que o Ponto Seguro faz |
+|---|---|---|---|
+| Enchente e alagamento | Todo o país, com cheias longas no Norte | Afogamento, leptospirose, diarreia, tétano | Guia com sinais da leptospirose e quando ir ao posto; o que fazer no carro ou na rua com a água subindo |
+| Deslizamento | Encostas e morros, principalmente no Sudeste e no Sul | Soterramento, ferimentos | Sinais de que a terra vai ceder; rota de saída no plano da família |
+| Temporal, vendaval e granizo | Sul e Sudeste | Ferimentos, choque elétrico, falta de energia | Alerta do INMET para a cidade; cuidado com fio caído e árvore |
+| Onda de calor | Todo o país | Desidratação, insolação, infarto e AVC | Aviso de calor extremo pela previsão; quem da casa precisa de mais cuidado |
+| Frio intenso | Sul e serras do Sudeste | Hipotermia, doenças respiratórias, intoxicação por braseiro | Aviso de frio; nunca usar braseiro em quarto fechado |
+| Seca e estiagem | Nordeste e Norte | Falta de água, diarreia | Como guardar e tratar a água |
+| Queimadas e fumaça | Norte e Centro-Oeste | Crises de asma e bronquite | Qualidade do ar ao vivo e o que deve fazer quem tem asma |
+
+**O que falta não é alerta, é preparo.** Os alertas oficiais (INMET, Defesa Civil por SMS no 40199) avisam quando o perigo já está chegando. A maior parte desses eventos **volta na mesma época todo ano**, e alguns ficam mais prováveis com fenômenos previstos com meses de antecedência, como o **El Niño 2026–2027**. Mesmo assim, quase ninguém usa esse tempo para preparar a casa, a mochila e a família, principalmente quem tem menos recursos. É esse cuidado **antes** que evita parte das mortes, das doenças e da procura pelos postos e UPAs depois.
+
+O Ponto Seguro trabalha na **prevenção**, que é a base da atenção primária do SUS: informação simples, no celular, mesmo sem internet, para a família se proteger antes, durante e depois.
+
+### Fontes dos números
+1. OPAS/OMS. [Flooding in Brazil – 2024](https://www.paho.org/en/health-emergencies/flooding-brazil-2024): mortes, feridos e desalojados no RS até 10/06/2024.
+2. Secretaria da Saúde do RS. [Lacen já analisou quase 1,7 mil casos suspeitos de leptospirose](https://saude.rs.gov.br/lacen-ja-analisou-quase-1-7-mil-casos-suspeitos-de-leptospirose): casos e mortes de 2/5 a 6/6/2024.
+3. Governo do RS. [Confirmado segundo óbito por leptospirose relacionado às enchentes](https://estado.rs.gov.br/confirmado-segundo-obito-por-leptospirose-relacionado-as-enchentes): casos e mortes de 2023, para comparação.
+4. PNUD. [Brasil registrou 120 mil mortes associadas a ondas de calor em 20 anos](https://www.undp.org/pt/brazil/news/brasil-registrou-120-mil-mortes-associadas-ondas-de-calor-em-20-anos): estudo da Fiocruz e da UFBA, 2000 a 2019.
+5. IBGE. [Em 2010, Brasil tinha 8,3 milhões de pessoas morando em áreas com risco de desastres naturais](https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/21565-em-2010-brasil-tinha-8-3-milhoes-de-pessoas-morando-em-areas-com-risco-de-desastres-naturais): estudo IBGE e Cemaden com o Censo de 2010.
+
+Os números do RS são de boletins de 2024 e podem ter sido revisados depois.
 
 ## A solução: uma promessa, três abas
 
@@ -115,6 +135,25 @@ A página `#/privacidade` explica em linguagem simples o que fica no aparelho, o
 
 ### Conteúdo dos guias
 Os nomes e a estrutura dos guias seguem as orientações da Defesa Civil de São Paulo no [SP Sempre Alerta](https://www.spsemprealerta.sp.gov.br/): cada situação tem **Fique alerta** e **o que fazer antes, durante e depois**. O texto foi reescrito em frases curtas e palavras do dia a dia. São 12 guias: Inundações, Tempestades raios e granizo, Vendaval, Deslizamentos, Calor extremo, Baixas temperaturas, Estiagem, Incêndios florestais, Dengue, Queda de energia, Afogamento e Produtos perigosos.
+
+### A Capi
+A mascote do app é a **Capi**, uma capivara: bicho bem brasileiro que vive perto de rios e lagoas e sabe lidar com a água que sobe. Ela usa capa de chuva e segura o pino da logo do Ponto Seguro, o lugar seguro da família. É calma, como a gente precisa ficar numa emergência. Ela aparece onde tem uma dica útil para dar, sempre com uma pose ligada ao assunto da tela:
+
+| Tela | Pose | O que ela diz |
+|---|---|---|
+| Boas-vindas | acenando / calma | Apresentação e "Em perigo agora?" |
+| Início (missão da semana) | com a mochila | — |
+| O que fazer | lendo um guia | "Leia antes de precisar." |
+| Plano familiar | com prancheta | "Combine hoje, com calma." |
+| Emergência | ao telefone | Como falar ao ligar para o 193/192 |
+| Onde estou (GPS) | segurando o pino da logo | — |
+| Avisos sem alerta | com guarda-chuva | "Nada fora do comum…" |
+| Mochila vazia, busca sem resultado, guia não encontrado | pensando | Orienta o próximo passo |
+| Passos completos | comemorando | Lembrete de revisar em 6 meses |
+| Política de Privacidade | com cadeado | — |
+| Ajustes → Sobre | segurando o pino da logo | "Quem é a Capi?" |
+
+Os balões têm uma ponta que aponta para ela. O pelo tem cores próprias. A roupa e os acessórios usam as cores oficiais do app (`src/lib/cores.ts`), e um teste confere se elas continuam iguais às do CSS.
 
 ### Linguagem simples
 Os textos são escritos para quem tem pouca ou muita escolaridade entender: frases curtas, palavras do dia a dia e termos técnicos trocados ou explicados. Exemplos: "Perigo Potencial" do INMET aparece como **Atenção**; o índice de qualidade do ar virou **"Nota do ar (quanto menor, melhor)"**; a precisão do GPS virou **"Pode errar até 40 metros"**; o hipoclorito é explicado como "um líquido para limpar a água".
