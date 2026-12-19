@@ -22,7 +22,7 @@ export function ResumoCasa({ feitas, totalTarefas, noKit, totalKit, pessoas, fal
           <BotaoStatus
             rota="kit"
             icone={Backpack}
-            cor="bg-pessego text-noite"
+            cor="bg-pessego-suave text-alerta"
             titulo="Mochila de emergência"
             detalhe={`${noKit} de ${totalKit} itens · para ${pessoas} ${pessoas === 1 ? 'pessoa' : 'pessoas'}`}
             valor={porcentagem(noKit, totalKit)}

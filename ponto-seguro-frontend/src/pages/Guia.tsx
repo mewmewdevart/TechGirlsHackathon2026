@@ -69,7 +69,7 @@ export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
         <ul className="flex flex-wrap gap-2">
           {GUIAS.filter((g) => g.id !== guia.id).map((g) => (
             <li key={g.id}>
-              <a href={href(`guias/${g.id}`)} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-bold text-tinta no-underline shadow-cartao hover:bg-mar-suave">
+              <a href={href(`guias/${g.id}`)} className="inline-flex min-h-11 items-center rounded-full border border-borda/80 bg-white px-4 text-sm font-bold text-tinta no-underline shadow-cartao transition hover:border-mar-borda hover:bg-mar-suave hover:shadow-cartao-alto">
                 {g.titulo}
               </a>
             </li>

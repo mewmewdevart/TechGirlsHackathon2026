@@ -30,7 +30,7 @@ export function Avisos({ perfil }: { perfil: Perfil }) {
           clima.estado === 'carregando' ? (
             <Carregando texto="Carregando os avisos do tempo…" className="flex flex-col gap-2.5">
               {[0, 1].map((i) => (
-                <div key={i} className="flex items-start gap-3 rounded-md bg-white px-3.5 py-3 shadow-cartao">
+                <div key={i} className="flex items-start gap-3 rounded-cartao border border-borda/80 bg-white px-3.5 py-3 shadow-cartao">
                   <Osso className="size-5 flex-none rounded-full" />
                   <span className="flex flex-1 flex-col gap-2">
                     <Osso className="h-4 w-40" />

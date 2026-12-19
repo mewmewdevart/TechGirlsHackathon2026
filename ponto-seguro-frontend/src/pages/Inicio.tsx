@@ -14,16 +14,19 @@ import { useAlertasDaCasa } from '../hooks/useAlertasDaCasa';
 import { useClima } from '../lib/clima';
 import { useInstalar, useTituloPagina } from '../lib/hooks';
 import { ehExemplo } from '../lib/local';
-import { gerarKit, gerarTarefas, pendenciasPlano, pessoasNaCasa, semanaDe } from '../lib/plano';
+import { gerarKit, organizarPassos, pendenciasPlano, pessoasNaCasa, semanaDe } from '../lib/plano';
 import { acoes } from '../lib/store';
 
 export function Inicio({ estado, perfil, municipio }: Contexto) {
   useTituloPagina('Minha casa');
-  const tarefas = gerarTarefas(perfil, municipio);
+  const passos = organizarPassos(perfil, municipio, estado);
+  const tarefas = passos.map((p) => p.tarefa);
   const kit = gerarKit(perfil, municipio);
-  const feitas = tarefas.filter((t) => estado.tarefasFeitas[t.id]).length;
+  const feita = (id: string) => passos.some((p) => p.tarefa.id === id && p.situacao === 'feita');
+  const feitas = passos.filter((p) => p.situacao === 'feita').length;
   const noKit = kit.filter((i) => estado.kitTenho[i.id]).length;
-  const proxima = tarefas.find((t) => !estado.tarefasFeitas[t.id]);
+  // A fila já vem por prioridade: o primeiro que não está feito é o próximo passo.
+  const proxima = passos.find((p) => p.situacao !== 'feita')?.tarefa;
   const pessoas = pessoasNaCasa(perfil);
   const { podeInstalar, instalar } = useInstalar();
   const clima = useClima(perfil);
@@ -37,7 +40,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
     if (!missaoValida && proxima) acoes.definirMissao(semana, proxima.id);
   }, [missaoValida, proxima, semana]);
   const missao = missaoValida ? tarefas.find((t) => t.id === salva?.tarefaId) : proxima;
-  const missaoFeita = Boolean(missao && estado.tarefasFeitas[missao.id]);
+  const missaoFeita = Boolean(missao && feita(missao.id));
 
   return (
     <div className="flex flex-col gap-5">

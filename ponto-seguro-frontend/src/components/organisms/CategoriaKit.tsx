@@ -26,7 +26,7 @@ export function CategoriaKit({ categoria, itens, visiveis, tenho, onAlternar }: 
   const Icone = ICONE[categoria];
 
   return (
-    <details open className="group rounded-cartao bg-white shadow-cartao print:break-inside-avoid print:shadow-none">
+    <details open className="group rounded-cartao border border-borda/80 bg-white shadow-cartao print:break-inside-avoid print:border-borda print:shadow-none">
       <summary className="flex min-h-16 items-center gap-3 px-4 py-3 sm:px-5">
         <IconeRedondo className={cx('size-10', completa ? 'bg-mato-suave text-mato' : 'bg-mar-suave text-mar-forte')}>
           <Icone aria-hidden size={20} />

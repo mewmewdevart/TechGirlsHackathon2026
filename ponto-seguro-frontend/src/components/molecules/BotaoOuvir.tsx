@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Square, Volume2 } from 'lucide-react';
 import { cx } from '../../lib/cx';
 import { estaFalando, falaSuportada, falar, pararDeFalar, useFalando } from '../../lib/fala';
+import { classesBotao } from '../atoms/estilos';
 
 let contador = 0;
 
@@ -20,11 +21,14 @@ export function BotaoOuvir({ texto, rotulo = 'Ouvir', compacto = false }: { text
       onClick={() => (falando ? pararDeFalar() : falar(typeof texto === 'function' ? texto() : texto, id))}
       aria-pressed={falando}
       aria-label={falando ? 'Parar de ouvir' : rotulo}
-      className={cx(
-        'inline-flex flex-none items-center justify-center gap-1.5 rounded-full font-bold transition-colors print:hidden',
-        compacto ? 'size-10 text-mar-forte hover:bg-mar-suave' : 'min-h-10 bg-mar-suave px-4 text-sm text-mar-forte hover:bg-mar-borda/60',
-        falando && 'animate-pulsar bg-mar text-white hover:bg-mar-forte',
-      )}
+      className={
+        compacto
+          ? cx(
+              'inline-flex size-10 flex-none items-center justify-center rounded-full font-bold transition active:scale-[0.97] print:hidden',
+              falando ? 'animate-pulsar bg-mar text-white hover:bg-mar-forte' : 'text-mar-forte hover:bg-mar-suave',
+            )
+          : classesBotao(falando ? 'primario' : 'suave', 'pequeno', cx('flex-none print:hidden', falando && 'animate-pulsar'))
+      }
     >
       {falando ? <Square aria-hidden size={16} /> : <Volume2 aria-hidden size={18} />}
       {!compacto && <span>{falando ? 'Parar' : rotulo}</span>}

@@ -10,9 +10,9 @@ export function BotaoAvisos({ perfil, atual }: { perfil: Perfil; atual: boolean 
   const rotulo = naoLidos ? `Avisos do tempo: ${naoLidos} ${naoLidos === 1 ? 'novo' : 'novos'}` : 'Avisos do tempo';
   return (
     <LinkIcone tom="topo" rotulo={rotulo} href={href('avisos')} aria-current={atual ? 'page' : undefined}>
-      <Bell aria-hidden size={20} className={naoLidos ? 'origin-top animate-sacudir' : undefined} />
+      <Bell aria-hidden size={20} />
       {naoLidos > 0 && (
-        <span aria-hidden className="absolute -top-1 -right-1 grid size-5 animate-surgir place-items-center rounded-full bg-dourado text-xs font-bold text-noite ring-2 ring-areia">
+        <span aria-hidden className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-perigo text-[11px] font-bold text-white ring-2 ring-areia">
           {naoLidos}
         </span>
       )}

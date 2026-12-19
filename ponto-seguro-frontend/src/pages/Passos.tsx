@@ -1,44 +1,43 @@
 import { useState } from 'react';
 import type { Contexto } from '../app/contexto';
 import { Cartao } from '../components/atoms/Cartao';
+import { Selo, type TomSelo } from '../components/atoms/Selo';
 import { Fala } from '../components/molecules/Fala';
 import { Instrucao } from '../components/molecules/Instrucao';
 import { Interruptor } from '../components/molecules/Interruptor';
 import { Progresso } from '../components/molecules/Progresso';
 import { TarefaItem } from '../components/molecules/TarefaItem';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
-import { cx } from '../lib/cx';
 import { NOME_RISCO_CURTO } from '../lib/format';
-import { gerarTarefas, moraEmAreaDeRisco, pessoasNaCasa, porcentagem, riscosOrdenados, situacaoTarefa, type SituacaoTarefa, type Tarefa } from '../lib/plano';
+import { moraEmAreaDeRisco, organizarPassos, pessoasNaCasa, porcentagem, riscosOrdenados, type PassoDoPlano } from '../lib/plano';
 import { href } from '../lib/router';
 
+type IdGrupo = 'agora' | 'depois' | 'feita';
+
 interface Grupo {
-  id: SituacaoTarefa;
+  id: IdGrupo;
   titulo: string;
-  itens: { tarefa: Tarefa; situacao: SituacaoTarefa }[];
+  itens: PassoDoPlano[];
 }
 
-const COR_CONTAGEM: Record<SituacaoTarefa, string> = {
-  atrasada: 'bg-perigo-suave text-perigo-forte',
-  'esta-semana': 'bg-alerta-suave text-alerta',
-  depois: 'bg-areia-3 text-tinta-2',
-  feita: 'bg-mato-suave text-mato',
+const TOM_CONTAGEM: Record<IdGrupo, TomSelo> = {
+  agora: 'semana',
+  depois: 'depois',
+  feita: 'feito',
 };
 
 export function Passos({ estado, perfil, municipio }: Contexto) {
-  const tarefas = gerarTarefas(perfil, municipio);
-  const lista = tarefas.map((tarefa) => ({ tarefa, situacao: situacaoTarefa(tarefa, estado.tarefasFeitas) }));
+  const lista = organizarPassos(perfil, municipio, estado);
   const feitas = lista.filter((x) => x.situacao === 'feita');
-  const [mostrarFeitas, setMostrarFeitas] = useState(feitas.length === tarefas.length);
+  const [mostrarFeitas, setMostrarFeitas] = useState(feitas.length === lista.length);
 
-  const da = (s: SituacaoTarefa) => lista.filter((x) => x.situacao === s);
+  const agora = lista.filter((x) => x.situacao === 'agora' || x.situacao === 'repetir');
+  const repetir = agora.filter((x) => x.situacao === 'repetir').length;
   const grupos: Grupo[] = [
-    { id: 'atrasada', titulo: 'Atrasados', itens: da('atrasada') },
-    { id: 'esta-semana', titulo: 'Para esta semana', itens: da('esta-semana') },
-    { id: 'depois', titulo: 'Depois', itens: da('depois') },
+    { id: 'agora', titulo: 'Agora', itens: agora },
+    { id: 'depois', titulo: 'Depois', itens: lista.filter((x) => x.situacao === 'depois') },
     ...(mostrarFeitas ? [{ id: 'feita' as const, titulo: 'Feitos', itens: feitas }] : []),
   ];
-  const atrasados = grupos[0].itens.length;
   const pessoas = pessoasNaCasa(perfil);
   const risco = moraEmAreaDeRisco(perfil, municipio);
   const principais = riscosOrdenados(municipio).filter((r) => r.nivel !== 'baixo').slice(0, 3).map((r) => NOME_RISCO_CURTO[r.risco]).join(', ');
@@ -54,29 +53,33 @@ export function Passos({ estado, perfil, municipio }: Contexto) {
         </>
       }
     >
-      {feitas.length === tarefas.length ? (
-        <Fala pose="festa" tom="menta" titulo="Todos os passos feitos.">Revise a mochila e o plano familiar daqui a 6 meses.</Fala>
-      ) : atrasados > 0 ? (
-        <Instrucao tom="atencao">
-          {atrasados} {atrasados === 1 ? 'passo passou' : 'passos passaram'} do prazo. Não tem problema: faça um de cada vez, começando pelo primeiro.
+      {feitas.length === lista.length ? (
+        <Fala pose="festa" tom="menta" titulo="Todos os passos feitos.">
+          Os passos que se repetem voltam para a lista quando for hora de fazer de novo.
+        </Fala>
+      ) : repetir > 0 ? (
+        <Instrucao>
+          {repetir === 1 ? 'Um passo voltou' : `${repetir} passos voltaram`} porque é hora de fazer de novo. Comece pelo primeiro.
         </Instrucao>
       ) : (
-        <Instrucao>Em ordem de prazo. Pensados para {principais}.</Instrucao>
+        <Instrucao>Faça um de cada vez, começando pelo primeiro. Pensados para {principais}.</Instrucao>
       )}
 
       <Cartao className="flex flex-col gap-4">
-        <Progresso valor={porcentagem(feitas.length, tarefas.length)} rotulo={`${feitas.length} de ${tarefas.length} passos feitos`} />
-        <ul aria-label="Resumo dos passos" className="flex flex-wrap gap-2 text-sm">
-          {atrasados > 0 && (
-            <li className="rounded-full bg-perigo-suave px-3 py-1 text-perigo-forte">
-              <strong>{atrasados}</strong> atrasado{atrasados === 1 ? '' : 's'}
+        <Progresso valor={porcentagem(feitas.length, lista.length)} rotulo={`${feitas.length} de ${lista.length} passos feitos`} />
+        <ul aria-label="Resumo dos passos" className="flex flex-wrap gap-2">
+          <li>
+            <Selo tom="semana">{agora.length} para agora</Selo>
+          </li>
+          {repetir > 0 && (
+            <li>
+              <Selo tom="mar">{repetir} para repetir</Selo>
             </li>
           )}
-          <li className="rounded-full bg-alerta-suave px-3 py-1 text-alerta">
-            <strong>{grupos[1].itens.length}</strong> nesta semana
-          </li>
-          <li className="rounded-full bg-mato-suave px-3 py-1 text-mato">
-            <strong>{feitas.length}</strong> feito{feitas.length === 1 ? '' : 's'}
+          <li>
+            <Selo tom="feito">
+              {feitas.length} feito{feitas.length === 1 ? '' : 's'}
+            </Selo>
           </li>
         </ul>
         <Interruptor marcado={mostrarFeitas} onChange={setMostrarFeitas}>
@@ -89,10 +92,10 @@ export function Passos({ estado, perfil, municipio }: Contexto) {
           <section key={g.id} aria-labelledby={`grupo-${g.id}`} className="flex flex-col gap-3">
             <h2 id={`grupo-${g.id}`} className="flex items-center gap-2 text-xl">
               {g.titulo}
-              <span className={cx('rounded-full px-2.5 py-0.5 text-sm', COR_CONTAGEM[g.id])}>{g.itens.length}</span>
+              <Selo tom={TOM_CONTAGEM[g.id]}>{g.itens.length}</Selo>
             </h2>
             <ol className="flex flex-col">
-              {g.itens.map(({ tarefa, situacao }) => <TarefaItem key={tarefa.id} tarefa={tarefa} situacao={situacao} />)}
+              {g.itens.map((passo) => <TarefaItem key={passo.tarefa.id} passo={passo} />)}
             </ol>
           </section>
         ),

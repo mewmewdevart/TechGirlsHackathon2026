@@ -132,7 +132,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
         </li>
       </Grupo>
 
-      <details className="group rounded-cartao bg-white shadow-cartao">
+      <details className="group rounded-cartao border border-borda/80 bg-white shadow-cartao">
         <summary className="flex min-h-12 items-center justify-between px-5 py-3 font-bold">
           Sobre o Ponto Seguro
           <ChevronDown aria-hidden size={18} className="text-tinta-3 transition-transform group-open:rotate-180" />

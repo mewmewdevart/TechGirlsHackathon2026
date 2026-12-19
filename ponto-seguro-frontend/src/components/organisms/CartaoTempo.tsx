@@ -32,7 +32,7 @@ function TempoCarregando({ local }: { local: string }) {
             <Osso claro className="h-7 w-32 rounded-full" />
           </div>
         </div>
-        <div className="relative mx-3 -mt-10 flex flex-col gap-4 rounded-cartao bg-white p-4 shadow-cartao-alto sm:mx-5 sm:p-5">
+        <div className="relative mx-3 -mt-10 flex flex-col gap-4 rounded-cartao border border-borda/80 bg-white p-4 shadow-cartao-alto sm:mx-5 sm:p-5">
           <div className="flex items-center gap-4">
             <Osso className="h-15 w-24 rounded-lg" />
             <span className="flex flex-col gap-2">
@@ -106,7 +106,7 @@ export function CartaoTempo({ s, local }: { s: Situacao; local: string }) {
           <span className="rounded-full bg-white/85 px-3 py-1 text-sm font-bold backdrop-blur-sm">{dataHora(c.agora.hora)}</span>
         </div>
       </div>
-      <div className="relative mx-3 -mt-10 flex flex-col gap-4 rounded-cartao bg-white p-4 shadow-cartao-alto sm:mx-5 sm:p-5">
+      <div className="relative mx-3 -mt-10 flex flex-col gap-4 rounded-cartao border border-borda/80 bg-white p-4 shadow-cartao-alto sm:mx-5 sm:p-5">
         <div className="flex items-center gap-4">
           <span className="text-6xl leading-none font-bold tracking-tighter">{Math.round(c.agora.temp)}°</span>
           <span className="flex flex-col gap-0.5">

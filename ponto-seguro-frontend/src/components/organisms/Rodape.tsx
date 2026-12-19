@@ -1,5 +1,6 @@
 import { Phone, ShieldCheck } from 'lucide-react';
 import { href } from '../../lib/router';
+import { LinkBotao } from '../atoms/Botao';
 
 export function Rodape() {
   return (
@@ -19,7 +20,7 @@ export function Rodape() {
               />
               <span className="flex flex-col leading-tight">
                 <strong className="text-base text-tinta">Ponto Seguro</strong>
-                <span className="text-xs text-tinta-3">O plano da sua família para desastres</span>
+                <span className="text-xs text-tinta-3">Calma, nós temos um plano.</span>
               </span>
             </a>
             <p className="leading-relaxed text-tinta-2">
@@ -41,13 +42,10 @@ export function Rodape() {
               <ShieldCheck aria-hidden size={16} />
               Política de Privacidade
             </a>
-            <a
-              href={href('emergencia')}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-perigo-suave px-4 font-bold text-perigo-forte no-underline transition hover:bg-perigo hover:text-white"
-            >
+            <LinkBotao href={href('emergencia')} variante="perigoSuave" tamanho="pequeno">
               <Phone aria-hidden size={15} />
               Emergência
-            </a>
+            </LinkBotao>
           </nav>
         </div>
 

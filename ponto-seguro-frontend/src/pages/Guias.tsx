@@ -1,4 +1,5 @@
 import { ChevronRight, ExternalLink } from 'lucide-react';
+import { LinkBotao } from '../components/atoms/Botao';
 import { CartaoGuia } from '../components/molecules/CartaoGuia';
 import { CartaoRisco } from '../components/molecules/CartaoRisco';
 import { SaibaMais } from '../components/molecules/SaibaMais';
@@ -38,7 +39,7 @@ export function Guias({ municipio }: { municipio?: Municipio }) {
       {relevantes.length > 0 && <GradeGuias id="g-rel" titulo={`Mais prováveis em ${municipio?.nome}`} guias={relevantes} />}
       <GradeGuias id="g-out" titulo={relevantes.length > 0 ? 'Outras situações' : 'Todas as situações'} guias={outros} />
 
-      <section aria-labelledby="g-plano" className="rounded-cartao bg-mar-suave p-5 shadow-cartao">
+      <section aria-labelledby="g-plano" className="rounded-cartao border border-mar-borda/70 bg-mar-suave p-5 shadow-cartao">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-col gap-1">
             <h2 id="g-plano" className="text-lg text-tinta">Plano familiar de emergência</h2>
@@ -47,20 +48,12 @@ export function Guias({ municipio }: { municipio?: Municipio }) {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <a
-              href={href('plano')}
-              className="inline-flex min-h-11 items-center gap-1 rounded-campo bg-mar px-4 py-2 text-sm font-bold text-white no-underline transition hover:bg-mar-forte"
-            >
+            <LinkBotao href={href('plano')} tamanho="pequeno">
               Montar meu plano <ChevronRight aria-hidden size={16} />
-            </a>
-            <a
-              href={URL_PLANO_FAMILIAR_SP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-campo bg-white px-3.5 py-2 text-sm font-bold text-mar-forte no-underline shadow-cartao transition hover:bg-areia"
-            >
+            </LinkBotao>
+            <LinkBotao href={URL_PLANO_FAMILIAR_SP} target="_blank" rel="noopener noreferrer" variante="secundario" tamanho="pequeno">
               Guia oficial <ExternalLink aria-hidden size={14} />
-            </a>
+            </LinkBotao>
           </div>
         </div>
       </section>
@@ -73,7 +66,7 @@ export function Guias({ municipio }: { municipio?: Municipio }) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center gap-3 rounded-campo border border-borda bg-white px-3 py-2 text-sm font-bold text-tinta no-underline transition hover:border-mar-borda hover:bg-mar-suave/50"
+                className="flex min-h-12 items-center gap-3 rounded-campo border border-borda/80 bg-white px-3 py-2 text-sm font-bold text-tinta no-underline shadow-cartao transition hover:border-mar-borda hover:bg-mar-suave/50 hover:shadow-cartao-alto"
               >
                 <img
                   src={item.iconeUrl}

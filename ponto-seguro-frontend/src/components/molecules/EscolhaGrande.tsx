@@ -21,7 +21,7 @@ export function EscolhaGrande<T extends string>({ opcoes, valor, onChange, rotul
               onClick={() => onChange(id)}
               className={cx(
                 'relative flex h-full min-h-24 w-full flex-col items-start gap-1.5 rounded-cartao border-2 p-3.5 text-left transition active:scale-[0.98]',
-                marcado ? 'border-mar bg-mar text-white shadow-cartao-alto' : 'border-borda bg-white text-tinta shadow-cartao hover:border-mar',
+                marcado ? 'border-mar bg-mar text-white shadow-cartao-alto' : 'border-borda/80 bg-white text-tinta shadow-cartao hover:border-mar hover:shadow-cartao-alto',
               )}
             >
               <Icone aria-hidden size={26} className={marcado ? 'text-white' : 'text-mar'} />

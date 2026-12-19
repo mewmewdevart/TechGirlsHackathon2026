@@ -1,5 +1,6 @@
 import { ExternalLink, MessageCircle, MessageSquare, Phone } from 'lucide-react';
 import { ALERTAS_DEFESA_CIVIL_SP, canaisDefesaCivilPorUf, linkSmsDefesaCivil } from '../../data/spSempreAlerta';
+import { LinkBotao } from '../atoms/Botao';
 import { Cartao } from '../atoms/Cartao';
 
 type Props = {
@@ -94,12 +95,9 @@ export function CanaisAlertasOficiais({ cep, uf, compacto = false }: Props) {
             <p className="text-xs text-tinta-3">{sms.rotulo}</p>
             <strong className="text-3xl tracking-tight text-mar-forte tabular-nums">{sms.numero}</strong>
           </div>
-          <a
-            href={smsHref}
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-campo bg-mar-suave px-3 py-2 text-sm font-bold text-mar-forte no-underline transition hover:bg-mar-borda/50"
-          >
+          <LinkBotao href={smsHref} variante="suave" tamanho="pequeno" className="w-full">
             {cepLimpo.length === 8 ? `Enviar CEP ${cep}` : 'Enviar SMS grátis'}
-          </a>
+          </LinkBotao>
         </Cartao>
 
         <Cartao as="article" className="flex flex-col justify-between gap-3">
@@ -114,12 +112,9 @@ export function CanaisAlertasOficiais({ cep, uf, compacto = false }: Props) {
               {telefones.itens.map((item) => (
                 <li key={item.numero} className="flex items-center justify-between gap-2 py-2 first:pt-1 last:pb-0">
                   <span className="text-sm text-tinta-2">{item.nome}</span>
-                  <a
-                    href={`tel:${item.numero}`}
-                    className="inline-flex min-h-9 items-center rounded-campo bg-perigo-suave px-3 text-lg font-bold text-perigo-forte no-underline tabular-nums transition hover:bg-perigo hover:text-white"
-                  >
+                  <LinkBotao href={`tel:${item.numero}`} variante="perigoSuave" tamanho="pequeno" className="text-base tabular-nums">
                     {item.numero}
-                  </a>
+                  </LinkBotao>
                 </li>
               ))}
             </ul>
@@ -136,15 +131,10 @@ export function CanaisAlertasOficiais({ cep, uf, compacto = false }: Props) {
             </div>
             <p className="text-sm text-tinta-2">{regional.whatsapp.descricao}</p>
           </div>
-          <a
-            href={regional.whatsapp.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-campo bg-mato px-4 py-2 text-sm font-bold text-white no-underline transition hover:brightness-95"
-          >
+          <LinkBotao href={regional.whatsapp.url} target="_blank" rel="noopener noreferrer" variante="sucesso" tamanho="pequeno" className="w-full">
             {regional.whatsapp.rotuloBotao}
             <ExternalLink aria-hidden size={15} />
-          </a>
+          </LinkBotao>
         </Cartao>
       </div>
     </section>

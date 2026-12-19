@@ -15,7 +15,7 @@ export function BotaoStatus({ rota, icone: Icone, cor, titulo, detalhe, valor }:
   return (
     <a
       href={href(rota)}
-      className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3.5 gap-y-2 rounded-cartao bg-white p-4 text-tinta no-underline shadow-cartao transition hover:shadow-cartao-alto sm:grid-cols-[auto_1fr_8rem_auto]"
+      className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3.5 gap-y-2 rounded-cartao border border-borda/80 bg-white p-4 text-tinta no-underline shadow-cartao transition hover:border-mar-borda hover:shadow-cartao-alto sm:grid-cols-[auto_1fr_8rem_auto]"
     >
       <IconeRedondo className={cx('size-12 rounded-md', cor)}>
         <Icone aria-hidden size={24} />

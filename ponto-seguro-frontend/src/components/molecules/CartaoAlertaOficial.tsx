@@ -2,6 +2,7 @@ import { ChevronRight, ExternalLink, Siren } from 'lucide-react';
 import { cx } from '../../lib/cx';
 import { periodoDoAlerta, URL_PORTAL_INMET, type AlertaOficial } from '../../lib/inmet';
 import { href } from '../../lib/router';
+import { IconeRedondo } from '../atoms/IconeRedondo';
 import { Selo } from '../atoms/Selo';
 
 /** O INMET usa "Perigo Potencial", "Perigo" e "Grande Perigo". Mostramos em palavras do dia a dia. */
@@ -17,28 +18,35 @@ export function CartaoAlertaOficial({ alerta }: { alerta: AlertaOficial }) {
   return (
     <article
       aria-label={`Alerta oficial: ${alerta.evento}, ${nivel}`}
-      className={cx('flex flex-col gap-1.5 rounded-md  px-3.5 py-3', perigo ? 'border-perigo bg-perigo-suave' : 'border-alerta bg-alerta-suave')}
+      className={cx(
+        'flex items-start gap-3.5 rounded-cartao border p-4 shadow-cartao',
+        perigo ? 'border-perigo/25 bg-perigo-suave' : 'border-alerta/25 bg-alerta-suave',
+      )}
     >
-      <div className="flex flex-wrap items-center gap-2">
-        <Siren aria-hidden size={17} className={cx('flex-none', perigo ? 'text-perigo' : 'text-alerta')} />
-        <strong className="text-sm">{alerta.evento}</strong>
-        <Selo tom={perigo ? 'perigo' : 'semana'}>{nivel}</Selo>
-      </div>
-      <p className="text-xs text-tinta-2">{periodoDoAlerta(alerta.inicio, alerta.fim)}</p>
-      <div className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <a
-          href={URL_PORTAL_INMET}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-mar-forte no-underline hover:underline"
-        >
-          Ver no INMET <ExternalLink aria-hidden size={13} />
-        </a>
-        {alerta.guia && (
-          <a href={href(`guias/${alerta.guia}`)} className="inline-flex min-h-8 items-center gap-0.5 text-xs font-bold text-tinta-2 no-underline hover:text-mar-forte hover:underline">
-            O que fazer <ChevronRight aria-hidden size={14} />
+      <IconeRedondo className={cx('size-10 bg-white/80', perigo ? 'text-perigo' : 'text-alerta')}>
+        <Siren aria-hidden size={18} />
+      </IconeRedondo>
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <strong className="text-base leading-snug text-tinta">{alerta.evento}</strong>
+          <Selo tom={perigo ? 'perigo' : 'pessego'}>{nivel}</Selo>
+        </div>
+        <p className="text-xs text-tinta-2">{periodoDoAlerta(alerta.inicio, alerta.fim)} · INMET</p>
+        <div className={cx('mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 border-t pt-2', perigo ? 'border-perigo/15' : 'border-alerta/15')}>
+          {alerta.guia && (
+            <a href={href(`guias/${alerta.guia}`)} className="inline-flex min-h-8 items-center gap-0.5 text-sm font-bold text-mar-forte no-underline hover:underline">
+              O que fazer <ChevronRight aria-hidden size={15} />
+            </a>
+          )}
+          <a
+            href={URL_PORTAL_INMET}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-tinta-2 no-underline hover:text-mar-forte hover:underline"
+          >
+            Ver no INMET <ExternalLink aria-hidden size={13} />
           </a>
-        )}
+        </div>
       </div>
     </article>
   );

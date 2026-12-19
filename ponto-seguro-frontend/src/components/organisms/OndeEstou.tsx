@@ -97,18 +97,18 @@ export function OndeEstou() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              <LinkBotao href={linkSmsPosicao(situacao.posicao)} variante="primario">
-                <MessageSquare aria-hidden size={18} /> Mandar por SMS
+              <LinkBotao href={linkSmsPosicao(situacao.posicao)} variante="primario" tamanho="pequeno">
+                <MessageSquare aria-hidden size={16} /> Mandar por SMS
               </LinkBotao>
               <BotaoOuvir rotulo="Ouvir os números" texto={() => posicaoEmVoz(situacao.posicao)} />
-              <Botao variante="secundario" onClick={() => void copiar(situacao.posicao)}>
-                <Copy aria-hidden size={18} /> Copiar
+              <Botao variante="secundario" tamanho="pequeno" onClick={() => void copiar(situacao.posicao)}>
+                <Copy aria-hidden size={16} /> Copiar
               </Botao>
-              <LinkBotao href={linkMapaPosicao(situacao.posicao)} target="_blank" rel="noopener noreferrer" variante="secundario">
-                <ExternalLink aria-hidden size={18} /> Ver no mapa
+              <LinkBotao href={linkMapaPosicao(situacao.posicao)} target="_blank" rel="noopener noreferrer" variante="secundario" tamanho="pequeno">
+                <ExternalLink aria-hidden size={16} /> Ver no mapa
               </LinkBotao>
-              <Botao variante="fantasma" onClick={localizar}>
-                <LocateFixed aria-hidden size={18} /> Atualizar
+              <Botao variante="fantasma" tamanho="pequeno" onClick={localizar}>
+                <LocateFixed aria-hidden size={16} /> Atualizar
               </Botao>
             </div>
             <p className="text-sm text-tinta-2">SMS funciona sem internet: escolha alguém da família e envie. O atendente do 193 também entende esses números.</p>

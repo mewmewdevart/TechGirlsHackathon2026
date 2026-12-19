@@ -3,7 +3,11 @@ import { cx } from '../../lib/cx';
 import { fecharToast, pausarToast, retomarToast, type Toast } from '../../lib/toast';
 
 const ICONE = { sucesso: CheckCircle2, info: Info, erro: AlertCircle };
-const COR = { sucesso: 'text-oliva', info: 'text-dourado', erro: 'text-perigo-suave' };
+const TOM = {
+  sucesso: 'bg-mato-suave text-mato',
+  info: 'bg-mar-suave text-mar-forte',
+  erro: 'bg-perigo-suave text-perigo',
+};
 
 export function ItemToast({ toast }: { toast: Toast }) {
   const Icone = ICONE[toast.tipo];
@@ -15,10 +19,12 @@ export function ItemToast({ toast }: { toast: Toast }) {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) retomarToast(toast.id);
       }}
-      className="pointer-events-auto flex w-full animate-subir items-center gap-3 rounded-md bg-noite py-2 pr-2 pl-4 text-white shadow-flutuante"
+      className="pointer-events-auto flex w-full animate-subir items-center gap-3 rounded-cartao border border-borda/80 bg-white py-2.5 pr-2.5 pl-3.5 text-tinta shadow-flutuante"
     >
-      <Icone aria-hidden size={20} className={cx('flex-none', COR[toast.tipo])} />
-      <span className="flex-1 py-1.5 text-sm">{toast.texto}</span>
+      <span aria-hidden className={cx('grid size-8 flex-none place-items-center rounded-full', TOM[toast.tipo])}>
+        <Icone size={17} />
+      </span>
+      <span className="flex-1 py-1 text-sm leading-snug font-medium text-tinta">{toast.texto}</span>
       {toast.acao && (
         <button
           type="button"
@@ -26,12 +32,17 @@ export function ItemToast({ toast }: { toast: Toast }) {
             toast.acao!.fn();
             fecharToast(toast.id);
           }}
-          className="min-h-10 rounded-full px-3 text-sm font-bold text-pessego underline hover:bg-white/10"
+          className="min-h-9 rounded-full bg-mar-suave px-3.5 text-xs font-bold text-mar-forte transition hover:bg-mar-borda/60 active:scale-[0.97]"
         >
           {toast.acao.rotulo}
         </button>
       )}
-      <button type="button" onClick={() => fecharToast(toast.id)} aria-label="Fechar aviso" className="grid size-10 flex-none place-items-center rounded-full hover:bg-white/10">
+      <button
+        type="button"
+        onClick={() => fecharToast(toast.id)}
+        aria-label="Fechar aviso"
+        className="grid size-9 flex-none place-items-center rounded-full text-tinta-3 transition hover:bg-areia-2 hover:text-tinta"
+      >
         <X aria-hidden size={16} />
       </button>
     </div>

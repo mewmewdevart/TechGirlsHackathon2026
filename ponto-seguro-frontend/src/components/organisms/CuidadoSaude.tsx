@@ -3,6 +3,7 @@ import type { Guia } from '../../data/guias';
 import { linkMapa } from '../../lib/local';
 import type { Endereco } from '../../lib/types';
 import { AvisoMapaOffline } from '../molecules/AvisoMapaOffline';
+import { LinkBotao } from '../atoms/Botao';
 import { AvisoSaude } from '../molecules/AvisoSaude';
 import { BotaoOuvir } from '../molecules/BotaoOuvir';
 
@@ -16,7 +17,7 @@ const mapa = (busca: string, endereco?: Endereco) =>
 
 export function CuidadoSaude({ guia, endereco }: { guia: Guia; endereco?: Endereco }) {
   return (
-    <section aria-labelledby="cuide-saude" className="flex flex-col gap-4 rounded-cartao bg-white p-5 shadow-cartao">
+    <section aria-labelledby="cuide-saude" className="flex flex-col gap-4 rounded-cartao border border-borda/80 bg-white p-5 shadow-cartao print:border-borda print:shadow-none">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="cuide-saude" className="flex items-center gap-2 text-xl">
           <HeartPulse aria-hidden className="text-perigo" /> Cuide da saúde depois
@@ -34,15 +35,16 @@ export function CuidadoSaude({ guia, endereco }: { guia: Guia; endereco?: Endere
       <AvisoMapaOffline />
       <div className="flex flex-wrap gap-2 print:hidden">
         {LUGARES.map((l) => (
-          <a
+          <LinkBotao
             key={l.busca}
             href={mapa(l.busca, endereco)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-mar-suave px-4 text-sm font-bold text-mar-forte no-underline hover:bg-mar-borda/60"
+            variante="suave"
+            tamanho="pequeno"
           >
             <MapPin aria-hidden size={16} /> {l.rotulo} perto de você
-          </a>
+          </LinkBotao>
         ))}
       </div>
       <AvisoSaude compacto />

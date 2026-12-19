@@ -7,7 +7,7 @@ export function LinkLista({ href, titulo, detalhe, icone: Icone, externo }: { hr
       <a
         href={href}
         {...(externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        className="group flex min-h-14 items-center gap-3 rounded-cartao bg-white px-4 py-3 text-tinta no-underline shadow-cartao transition hover:shadow-cartao-alto"
+        className="group flex min-h-14 items-center gap-3 rounded-cartao border border-borda/80 bg-white px-4 py-3 text-tinta no-underline shadow-cartao transition hover:border-mar-borda hover:shadow-cartao-alto"
       >
         {Icone && <Icone aria-hidden size={22} className="flex-none text-mar" />}
         <span className="flex min-w-0 flex-1 flex-col">

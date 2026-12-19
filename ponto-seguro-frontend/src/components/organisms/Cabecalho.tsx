@@ -5,6 +5,7 @@ import { abaDaRota, href, type Aba, type Rota } from '../../lib/router';
 import type { Perfil } from '../../lib/types';
 import { LinkIcone } from '../atoms/BotaoIcone';
 import { Marca } from '../atoms/Marca';
+import { Selo } from '../atoms/Selo';
 import { BotaoAvisos } from './BotaoAvisos';
 
 const NAV: { rota: Aba; rotulo: string; icone: LucideIcon }[] = [
@@ -17,7 +18,7 @@ function Navegacao({ atual }: { atual: Aba }) {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-[10px] bg-white/95 p-1.5 shadow-flutuante backdrop-blur-xs lg:static lg:inset-auto lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none print:hidden"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-[10px] border border-borda/80 bg-white/95 p-1.5 shadow-flutuante backdrop-blur-xs lg:static lg:inset-auto lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none print:hidden"
     >
       <ul className="grid grid-cols-3 gap-1">
         {NAV.map(({ rota, rotulo, icone: Icone }) => {
@@ -61,8 +62,10 @@ export function Cabecalho({ rota, local, perfil }: { rota: Rota; local?: string;
         </div>
         <div className="flex flex-none items-center gap-2">
           {!online && (
-            <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-alerta-suave px-3 py-1.5 text-xs font-bold text-alerta">
-              <WifiOff aria-hidden size={16} /> <span className="hidden sm:inline">Sem internet</span>
+            <span role="status">
+              <Selo tom="semana" className="py-1">
+                <WifiOff aria-hidden size={14} /> <span className="hidden sm:inline">Sem internet</span>
+              </Selo>
             </span>
           )}
           <LinkIcone tom="topo" rotulo="Pesquisar" href={href('pesquisar')} aria-current={rota.nome === 'pesquisar' ? 'page' : undefined}>

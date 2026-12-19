@@ -5,7 +5,7 @@ type Tom = 'neutro' | 'topo' | 'perigo';
 
 const TONS: Record<Tom, string> = {
   neutro: 'text-tinta-2 hover:bg-areia-2',
-  topo: 'border border-borda bg-white text-tinta shadow-cartao hover:border-mar-borda hover:bg-mar-suave/50 hover:shadow-cartao-alto aria-[current=page]:border-mar aria-[current=page]:bg-mar aria-[current=page]:text-white',
+  topo: 'border border-borda/80 bg-white text-tinta shadow-cartao hover:border-mar-borda hover:bg-mar-suave/50 hover:shadow-cartao-alto aria-[current=page]:border-mar aria-[current=page]:bg-mar aria-[current=page]:text-white',
   perigo: 'text-perigo hover:bg-perigo-suave',
 };
 
