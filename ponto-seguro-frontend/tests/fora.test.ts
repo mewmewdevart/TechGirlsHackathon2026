@@ -142,3 +142,17 @@ describe('Pesquisa e avisos em página própria', () => {
     expect(contarNaoLidos(['tempo-chuva-2026-12-21'])).toBe(1);
   });
 });
+
+describe('Cores da Capi', () => {
+  it('a roupa da Capi usa exatamente as cores oficiais do app', async () => {
+    const { COR } = await import('../src/lib/cores');
+    // Lê o CSS direto do disco (o Vitest devolve o CSS vazio quando ele é importado). O projeto não tem os tipos do Node.
+    // @ts-expect-error módulo do Node sem tipos instalados
+    const { readFileSync } = (await import('node:fs')) as { readFileSync: (p: URL, c: string) => string };
+    const css = readFileSync(new URL('../src/styles/index.css', import.meta.url), 'utf-8');
+    const nomeCss = (k: string) => k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+    for (const [nome, valor] of Object.entries(COR)) {
+      expect(css, nome).toContain(`--color-${nomeCss(nome)}: ${valor};`);
+    }
+  });
+});
