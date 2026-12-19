@@ -38,23 +38,46 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 |---|---|
 | **Minha casa** | **Tempo ao vivo da cidade**: uma ilustração muda conforme o tempo (céu limpo, nublado, chuva, temporal, calor, frio) e a hora do dia (manhã, tarde, noite), num total de 18 cenas e mostra temperatura, sensação, chuva, vento e umidade. Abaixo, a previsão de **8 dias**. Na lateral, os **avisos dos próximos dias** (chuva forte, temporal, ventania, calor, frio, ar seco, sol extremo, ar poluído), cada um levando ao guia certo, e a **qualidade do ar**. Também traz o resumo da casa, o progresso, a missão da semana e o alerta do momento. Também dá acesso a três partes do plano: **Passos** (tarefas com prazo), **Mochila de emergência** (quantidades calculadas pelo número de pessoas) e **Plano familiar de emergência** (contatos, pontos de encontro e quem cuida de quem, para imprimir). |
 | **O que fazer** | Guias de enchente, temporal, deslizamento, calor, frio, seca, queimadas, dengue e falta de energia. Cada um explica o que fazer **antes, durante e depois** e lista os **sinais de alerta** que pedem socorro imediato. Com o plano criado, mostra no topo os **riscos mais comuns da região** da casa. Os guias abrem mesmo sem plano criado. |
-| **Emergência** | Abre sempre, mesmo sem plano. Tem os números 192, 193, 199 e 190 em botões grandes e links para procurar **posto de saúde, UPA 24h e abrigos perto do CEP** no mapa. |
+| **Emergência** | Abre sempre, mesmo sem plano. Tem os números 192, 193, 199 e 190 em botões grandes e links para procurar **posto de saúde, UPA 24h e abrigos perto do CEP** no mapa. Também leva ao modo **Estou fora de casa** (veja abaixo). |
 
-### 3. Barra do topo
-- **Pesquisar** abre um painel pela esquerda que procura em guias, passos e itens da mochila, sem ligar para acentos.
-- **Sino**: avisos do tempo dos próximos dias.
+### 3. Estou fora de casa (`#/fora`)
+O perigo nem sempre pega a pessoa em casa. Nesta tela, que abre sem plano e sem internet, ela responde com dois toques:
+- **Onde você está?** Na rua a pé, no carro ou na moto, no ônibus, trem ou metrô, ou num prédio (escola, trabalho, loja).
+- **O que está acontecendo?** Água subindo, temporal com vento forte, raios, ou terra e muro cedendo.
+
+O app mostra de 3 a 6 passos para aquela combinação (são 16), com botão **Ouvir** e link para o guia completo. Exemplo, no carro com a água subindo: não entrar na rua alagada, não religar o carro parado, sair cedo enquanto a porta abre e, se ela não abrir, sair pela janela.
+
+**Não sabe onde está?** O botão **Mostrar onde estou** usa o GPS do celular, que funciona sem internet, e mostra a latitude e a longitude grandes na tela. A pessoa pode **mandar por SMS** para a família (SMS também funciona sem internet), **ouvir os números** para ditar ao 193, copiar ou abrir no mapa. Há um roteiro do que dizer ao ligar: rua, número, ponto de referência e de que lado da rua está. A posição **não é salva nem enviada** a nenhum servidor.
+
+Com a posição, o app mostra os **alertas oficiais do INMET que valem para aquele ponto**. O filtro é feito no próprio aparelho, pela área do alerta. Para a apresentação, o botão **Simular (demonstração)** usa um ponto público no centro de Porto Alegre, sem usar a localização real de ninguém.
+
+### 4. Barra do topo
+- **Pesquisar** abre a página `#/pesquisar`, com o campo já pronto para digitar. Procura em guias, passos e itens da mochila, sem ligar para acentos.
+- **Sino** abre a página `#/avisos`, com os alertas oficiais e os avisos do tempo. O número no sino conta só os avisos que a pessoa ainda não viu: some depois que ela abre a página e volta quando chega um aviso novo.
+
+Pesquisa e avisos são páginas comuns, não painéis que deslizam da lateral: o botão Voltar do celular funciona e o leitor de tela trata como qualquer outra página.
 - **Engrenagem**: Ajustes.
 
-### 4. Ajustes
+### 5. Ajustes
 - Mudar o endereço ou as pessoas da casa. Os passos e itens já marcados continuam marcados.
 - **Salvar uma cópia** do plano num arquivo `.json` e **abrir a cópia** em outro celular, sem precisar de conta.
 - Pedir ao navegador para **não apagar o plano** quando faltar espaço (`navigator.storage.persist`).
-- Letra maior, instalar o app, ver a família de exemplo e apagar os dados.
+- Letra maior, instalar o app, ver a família de exemplo e apagar os dados. Apagar remove o plano e também a cópia guardada do tempo e dos alertas.
+
+### 6. Sem internet
+Quando a conexão cai, uma faixa no topo avisa que o tempo e os alertas mostram a última atualização e podem estar desatualizados, e que guias, mochila, plano e números de emergência continuam funcionando. Cada cartão (tempo, qualidade do ar, alertas oficiais) diz quando foi atualizado em palavras simples: "há 25 minutos", "ontem às 21:52". O aviso também aparece com internet quando a busca falha e o dado tem mais de 3 horas. Sem internet, alertas do INMET que já terminaram somem da lista e a previsão começa no dia de hoje.
+
+### Carregamento
+Enquanto o app busca dados na internet, aparecem **skeletons**: blocos cinza com um brilho suave, no mesmo formato do conteúdo que vai chegar (cartão do tempo, previsão da semana, qualidade do ar, alertas do INMET, avisos e endereço do CEP). Assim nada "pula" quando os dados chegam. O leitor de tela ouve "Carregando a previsão do tempo…" em vez dos blocos, e quem pede menos movimento vê os blocos parados.
+
+### 7. Política de Privacidade e rodapé
+A página `#/privacidade` explica em linguagem simples o que fica no aparelho, o que sai e para qual serviço (tabela com ViaCEP, BrasilAPI, Open-Meteo, INMET e Google Maps), o uso do GPS, a leitura em voz alta e como apagar tudo. Todas as telas têm um rodapé com o link para ela e a frase de que o projeto foi criado para o 1º Hackathon Tech Girls.
 
 ### Por que, se já existem os alertas oficiais?
 **Os alertas avisam quando o perigo chega. O Ponto Seguro prepara a família semanas antes, do jeito da casa dela, e funciona sem internet.** O app não substitui o SMS 40199 nem a Defesa Civil: ele mostra o alerta oficial do INMET para a cidade da pessoa e usa o tempo de calmaria para montar a mochila, o plano familiar e os cuidados com a saúde.
 
 ### O que diferencia o projeto
+- **Ajuda também fora de casa.** Na rua, no carro ou no transporte, dois toques mostram o que fazer agora, e o GPS mostra onde a pessoa está, sem internet, para ditar ao 193 ou mandar por SMS.
 - **Alerta oficial da sua cidade.** Os avisos do INMET (Instituto Nacional de Meteorologia) aparecem no topo da tela quando valem para a cidade da pessoa, com o nível de perigo, o horário e um link para o guia certo.
 - **Saúde depois do desastre.** Cada guia tem o bloco **Cuide da saúde depois**: sinais de leptospirose, desidratação, hipotermia e dengue, vacina contra tétano, remédios que precisam de geladeira, saúde mental (CVV 188) e links para a UBS e a UPA mais perto.
 - **Simples para qualquer pessoa.** São 3 perguntas numa tela só, com frases curtas, a mascote Capi (capivara de capa de chuva, personagem original em SVG) e um botão "Ouvir".
@@ -71,7 +94,8 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 3. Abra **Emergência** e toque em "Posto de saúde (UBS)" para abrir o mapa perto do CEP.
 4. Em **Ajustes**, toque em **Salvar uma cópia**: é assim que o plano vai para outro celular sem cadastro.
 5. Ou toque em **"Ver com uma família de exemplo"** para uma família fictícia em Vale das Águas, com postos e abrigos fictícios.
-6. **Ative o modo avião** e recarregue a página: tudo continua funcionando.
+6. Na **Emergência**, toque em **"Está na rua, no carro ou no transporte?"**, escolha **No carro** e **A água está subindo**. Depois toque em **Simular (demonstração)** para ver a posição e os alertas oficiais daquele ponto.
+7. **Ative o modo avião** e recarregue a página: tudo continua funcionando, e o app avisa que o tempo e os alertas podem estar desatualizados, com o horário da última atualização.
 
 ## Tecnologias
 
@@ -85,12 +109,15 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 | Alertas oficiais | INMET (avisos ativos) | Público, sem chave e liberado para o navegador. Filtrado pela cidade no próprio aparelho |
 | Tempo e ar ao vivo | Open-Meteo (previsão, qualidade do ar e coordenadas da cidade) | Gratuito, sem chave e liberado para o navegador. A última previsão fica guardada para aparecer sem internet |
 | Ícones | lucide-react | Ícones SVG que entram no bundle, então funcionam offline |
-| Testes | Vitest | 45 testes: alertas do INMET, saúde nos guias, CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
+| Testes | Vitest | 61 testes: avisos lidos no sino, rotas de pesquisa e avisos, dados desatualizados, rota da privacidade, modo fora de casa (passos, posição, SMS e alerta pelo ponto), alertas do INMET, saúde nos guias, CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
 | Estado | `useSyncExternalStore` + `localStorage` | Sem backend, com sincronização entre abas |
 | Rotas | Hash router próprio (`#/kit`) | Funciona em qualquer subpasta e offline, sem configurar o servidor |
 
 ### Conteúdo dos guias
 Os nomes e a estrutura dos guias seguem as orientações da Defesa Civil de São Paulo no [SP Sempre Alerta](https://www.spsemprealerta.sp.gov.br/): cada situação tem **Fique alerta** e **o que fazer antes, durante e depois**. O texto foi reescrito em frases curtas e palavras do dia a dia. São 12 guias: Inundações, Tempestades raios e granizo, Vendaval, Deslizamentos, Calor extremo, Baixas temperaturas, Estiagem, Incêndios florestais, Dengue, Queda de energia, Afogamento e Produtos perigosos.
+
+### Linguagem simples
+Os textos são escritos para quem tem pouca ou muita escolaridade entender: frases curtas, palavras do dia a dia e termos técnicos trocados ou explicados. Exemplos: "Perigo Potencial" do INMET aparece como **Atenção**; o índice de qualidade do ar virou **"Nota do ar (quanto menor, melhor)"**; a precisão do GPS virou **"Pode errar até 40 metros"**; o hipoclorito é explicado como "um líquido para limpar a água".
 
 ### Visual e acessibilidade
 - Fonte **Atkinson Hyperlegible Next**, criada pelo Braille Institute para ser fácil de ler por pessoas com baixa visão.
@@ -114,11 +141,11 @@ ponto-seguro-frontend/
 │   ├── components/
 │   │   ├── atoms/              Botao, BotaoIcone, Cartao, Selo, Campos, Checar, BarraProgresso, Dialogo, Mascote, FundoTempo, ImagemGuia, MedidorAr…
 │   │   ├── molecules/          BotaoOuvir, Fala, Campo, Contador, Segmentado, TarefaItem, ItemKit, CartaoGuia, BotaoStatus…
-│   │   ├── organisms/          Cabecalho, PainelBusca, CartaoTempo, PrevisaoSemana, PassosGuia, CategoriaKit, FolhaImpressao…
+│   │   ├── organisms/          Cabecalho, BotaoAvisos, Rodape, CartaoTempo, PrevisaoSemana, PassosGuia, CategoriaKit, FolhaImpressao…
 │   │   └── templates/          ModeloApp (cabeçalho, navegação e avisos) e ModeloPagina (título, voltar e ações)
-│   ├── pages/                  BoasVindas, Inicio, Passos, Mochila, PlanoFamiliar, Guias, Guia, Emergencia, Ajustes
+│   ├── pages/                  BoasVindas, Inicio, Passos, Mochila, PlanoFamiliar, Guias, Guia, Emergencia, ForaDeCasa, Avisos, Pesquisar, Privacidade, Ajustes
 │   ├── hooks/                  useEnderecoPorCep (busca do CEP no cadastro)
-│   ├── data/                   guias, passos, itens da mochila, alertas sazonais e a cidade fictícia do exemplo
+│   ├── data/                   guias, passos, itens da mochila, passos fora de casa, alertas sazonais e a cidade fictícia do exemplo
 │   ├── lib/                    regras sem interface: plano, clima, CEP, rotas, estado, busca, fala, toasts
 │   └── styles/index.css        Tailwind, tokens da identidade (@theme) e base
 ├── tests/                      testes com Vitest
@@ -147,7 +174,8 @@ npm run preview    # serve o build, com o service worker ativo
 ## Dados e privacidade
 
 - **O que fica no aparelho:** o endereço, o número de pessoas, os passos marcados, a mochila e o combinado da família, tudo no `localStorage` do navegador. Nada vai para servidor.
-- **O que sai do aparelho:** o **CEP**, enviado ao ViaCEP (para descobrir a cidade) e à BrasilAPI (para achar a posição do CEP) só quando a pessoa digita. Antes de buscar a previsão no Open-Meteo, o app **arredonda a posição para cerca de 1 km**, então a localização exata da casa não sai do aparelho. Sem CEP, vai só o **nome da cidade**.
+- **O que sai do aparelho:** o **CEP**, enviado ao ViaCEP (para descobrir a cidade) e à BrasilAPI (para achar a posição do CEP) só quando a pessoa digita. Antes de buscar a previsão no Open-Meteo, o app **arredonda a posição para cerca de 1 km**, então a localização exata da casa não sai do aparelho. Sem CEP, vai só o **nome da cidade**. A [Política de Privacidade](#7-política-de-privacidade-e-rodapé) do app explica tudo isso para quem usa.
+- **Localização do GPS (Estou fora de casa):** só é pedida quando a pessoa toca em **Mostrar onde estou**. Fica apenas na tela, não é salva e não vai para nenhum servidor. Só sai do aparelho se a própria pessoa mandar por SMS ou abrir no mapa.
 - **Alertas oficiais:** a lista de avisos ativos do INMET é baixada inteira (nenhum dado da pessoa é enviado) e filtrada no aparelho pelo código IBGE da cidade, que vem do ViaCEP, ou pelas coordenadas da cidade dentro da área do aviso. Fica guardada por 30 minutos para funcionar sem internet.
 - **Avisos do tempo:** além dos oficiais, o app calcula avisos a partir da previsão com regras simples (por exemplo, chuva de 30 mm ou mais no dia, máxima de 34 °C ou mais, rajadas de 60 km/h ou mais). Esses **não são oficiais** e aparecem marcados assim. Os links "perto de você" abrem o mapa com o CEP **só quando a pessoa toca**.
 - **Riscos por região:** são uma referência geral inspirada no histórico de desastres de cada região do Brasil, não um mapa de risco da rua. O app indica a Defesa Civil (199) para saber os riscos do bairro.
@@ -162,6 +190,6 @@ npm run preview    # serve o build, com o service worker ativo
 
 ## Próximos passos
 
-- Usar dados oficiais de áreas de risco por município (CPRM/SGB, Cemaden) para deixar os riscos mais precisos que a média da região.
+- Usar dados oficiais de áreas de risco por município para deixar os riscos mais precisos que a média da região, e avisar no modo **Estou fora de casa** quando a pessoa estiver perto de uma área de risco. O Serviço Geológico do Brasil (SGB/CPRM) publica a setorização das áreas de risco geológico alto e muito alto por município (WMS, shapefile e KML), e o Cemaden monitora cerca de mil municípios. O IBGE estimou 8,3 milhões de pessoas morando em áreas de risco em 2010. Não há uma API nacional única, e os pontos de alagamento de rua ficam com cada prefeitura, então o plano é começar por algumas cidades, com os dados guardados no app para funcionar offline.
 - Listar as UBS mais próximas a partir da base pública do CNES/DATASUS, em vez de abrir o mapa.
 - Somar os alertas do Cemaden (risco de deslizamento e inundação) aos do INMET.
