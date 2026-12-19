@@ -3,7 +3,9 @@ import { cx } from '../../lib/cx';
 
 /** Um bloco cinza do skeleton. Use classes de tamanho (h-4 w-24…) para imitar o conteúdo que vai chegar. */
 export function Osso({ className, claro }: { className?: string; claro?: boolean }) {
-  return <span aria-hidden className={cx('esqueleto block rounded-md', claro && 'esqueleto-claro', className)} />;
+  // Arredonda pouco por padrão; se a classe pedir outro arredondamento (rounded-full…), vale o dela.
+  const arredondado = /\brounded-/.test(className ?? '');
+  return <span aria-hidden className={cx('esqueleto block', !arredondado && 'rounded-md', claro && 'esqueleto-claro', className)} />;
 }
 
 /**
