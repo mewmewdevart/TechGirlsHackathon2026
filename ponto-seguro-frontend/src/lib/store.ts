@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Estado, PlanoFamiliar } from './types';
 import { semFalhar } from './seguro';
+import { esquecerLidos } from './avisosLidos';
 
 const CHAVE = 'meu-ponto-seguro:v1';
 
@@ -64,7 +65,12 @@ export function atualizar(fn: (e: Estado) => Estado) {
 
 export function apagarTudo() {
   estado = ESTADO_INICIAL;
-  semFalhar(() => localStorage.removeItem(CHAVE));
+  semFalhar(() => {
+    // Apaga o plano e também os dados guardados do tempo e dos alertas (todas as chaves do app).
+    const chaves = Object.keys(localStorage).filter((k) => k === CHAVE || k.startsWith('meu-ponto-seguro:'));
+    chaves.forEach((k) => localStorage.removeItem(k));
+  });
+  esquecerLidos();
   ouvintes.forEach((o) => o());
 }
 

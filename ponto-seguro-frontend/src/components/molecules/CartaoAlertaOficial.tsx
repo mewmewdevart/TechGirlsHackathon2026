@@ -4,17 +4,25 @@ import { periodoDoAlerta, URL_PORTAL_INMET, type AlertaOficial } from '../../lib
 import { href } from '../../lib/router';
 import { Selo } from '../atoms/Selo';
 
+/** O INMET usa "Perigo Potencial", "Perigo" e "Grande Perigo". Mostramos em palavras do dia a dia. */
+const NIVEL_SIMPLES: Record<string, string> = {
+  'Perigo Potencial': 'Atenção',
+  Perigo: 'Perigo',
+  'Grande Perigo': 'Perigo muito grande',
+};
+
 export function CartaoAlertaOficial({ alerta }: { alerta: AlertaOficial }) {
+  const nivel = NIVEL_SIMPLES[alerta.severidade] ?? alerta.severidade;
   const perigo = alerta.nivel === 'perigo';
   return (
     <article
-      aria-label={`Alerta oficial: ${alerta.evento}, ${alerta.severidade}`}
+      aria-label={`Alerta oficial: ${alerta.evento}, ${nivel}`}
       className={cx('flex flex-col gap-1.5 rounded-md  px-3.5 py-3', perigo ? 'border-perigo bg-perigo-suave' : 'border-alerta bg-alerta-suave')}
     >
       <div className="flex flex-wrap items-center gap-2">
         <Siren aria-hidden size={17} className={cx('flex-none', perigo ? 'text-perigo' : 'text-alerta')} />
         <strong className="text-sm">{alerta.evento}</strong>
-        <Selo tom={perigo ? 'perigo' : 'semana'}>{alerta.severidade}</Selo>
+        <Selo tom={perigo ? 'perigo' : 'semana'}>{nivel}</Selo>
       </div>
       <p className="text-xs text-tinta-2">{periodoDoAlerta(alerta.inicio, alerta.fim)}</p>
       <div className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">

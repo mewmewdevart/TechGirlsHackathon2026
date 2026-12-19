@@ -21,7 +21,7 @@ const TAMANHOS: Record<TamanhoBotao, string> = {
 
 export function classesBotao(variante: VarianteBotao = 'primario', tamanho: TamanhoBotao = 'medio', extra?: string) {
   return cx(
-    'inline-flex items-center justify-center gap-2 rounded-full font-bold no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-55',
+    'inline-flex items-center justify-center gap-2 rounded-full font-bold no-underline transition-[color,background-color,box-shadow,transform] duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-55 disabled:active:scale-100',
     VARIANTES[variante],
     TAMANHOS[tamanho],
     extra,

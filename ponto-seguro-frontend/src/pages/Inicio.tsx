@@ -59,7 +59,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
             />
           </div>
           <div className="order-4 lg:order-2">
-            <PrevisaoSemana clima={clima.clima} />
+            <PrevisaoSemana clima={clima.clima} carregando={clima.estado === 'carregando'} />
           </div>
           {missao && !missaoFeita && (
             <div className="order-3">
@@ -80,7 +80,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
         </div>
         <aside aria-label="Avisos e alertas" className="flex flex-col gap-4">
           <CartaoAvisos oficiais={oficiais} cidade={exemplo ? `uma cidade real do ${perfil.endereco.uf}` : perfil.endereco.cidade} cep={perfil.endereco.cep} uf={perfil.endereco.uf} />
-          <CartaoAr clima={clima.clima} />
+          <CartaoAr clima={clima.clima} carregando={clima.estado === 'carregando'} />
           <AlertaEstacao municipio={municipio} uf={perfil.endereco.uf} />
           {podeInstalar && <CartaoInstalar onInstalar={instalar} />}
         </aside>

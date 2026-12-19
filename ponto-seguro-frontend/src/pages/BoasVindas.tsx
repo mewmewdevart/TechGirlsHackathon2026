@@ -13,7 +13,7 @@ import { familiaExemplo } from '../data/exemplo';
 import { useEnderecoPorCep } from '../hooks/useEnderecoPorCep';
 import { NOME_MEMBRO, ORDEM_MEMBROS } from '../lib/format';
 import { regiaoDaUf, soDigitos } from '../lib/local';
-import { irPara } from '../lib/router';
+import { href, irPara } from '../lib/router';
 import { atualizar, pedirArmazenamentoFixo } from '../lib/store';
 import { avisar } from '../lib/toast';
 import type { MembroTipo, Perfil } from '../lib/types';
@@ -143,7 +143,11 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
       <p className="flex items-start gap-2.5 text-tinta-2">
         <Lock aria-hidden size={18} className="mt-0.5 flex-none text-mar" />
         <span>
-          <strong className="text-tinta">Sem cadastro e sem senha.</strong> Fica salvo só neste aparelho. Ninguém mais vê.
+          <strong className="text-tinta">Sem cadastro e sem senha.</strong> Fica salvo só neste aparelho. Ninguém mais vê.{' '}
+          <a href={href('privacidade')} className="font-bold text-mar-forte underline">
+            Ler Política de Privacidade
+          </a>
+          .
         </span>
       </p>
 
@@ -161,7 +165,7 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
       {!editando && (
         <>
           <Fala pose="calma" tamanho={56} titulo="Em perigo agora?">
-            <a href="#/emergencia">Abrir a Emergência</a> sem responder nada.
+            <a href="#/emergencia">Abrir a Emergência</a> sem responder nada. Está na rua ou no carro? <a href="#/fora">Veja o que fazer fora de casa</a>.
           </Fala>
           <p className="text-center text-sm text-tinta-3">Este app não substitui médico, posto de saúde nem Defesa Civil.</p>
         </>

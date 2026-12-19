@@ -6,6 +6,10 @@ import { useEstado } from '../lib/store';
 import { Ajustes } from '../pages/Ajustes';
 import { BoasVindas } from '../pages/BoasVindas';
 import { Emergencia } from '../pages/Emergencia';
+import { ForaDeCasa } from '../pages/ForaDeCasa';
+import { Privacidade } from '../pages/Privacidade';
+import { Pesquisar } from '../pages/Pesquisar';
+import { Avisos } from '../pages/Avisos';
 import { Guia } from '../pages/Guia';
 import { Guias } from '../pages/Guias';
 import { Inicio } from '../pages/Inicio';
@@ -33,6 +37,22 @@ export function App() {
     );
   }
 
+  if (rota.nome === 'privacidade' || rota.nome === 'pesquisar') {
+    return (
+      <ModeloApp rota={rota} local={local} perfil={perfil}>
+        {rota.nome === 'privacidade' ? <Privacidade /> : <Pesquisar />}
+      </ModeloApp>
+    );
+  }
+
+  if (rota.nome === 'fora') {
+    return (
+      <ModeloApp rota={rota} local={local} perfil={perfil}>
+        <ForaDeCasa />
+      </ModeloApp>
+    );
+  }
+
   if (!perfil && (rota.nome === 'guias' || rota.nome === 'guia')) {
     return <ModeloApp rota={rota}>{rota.nome === 'guia' ? <Guia id={rota.id} /> : <Guias />}</ModeloApp>;
   }
@@ -53,6 +73,7 @@ export function App() {
     guias: () => <Guias municipio={municipio} />,
     guia: () => (rota.nome === 'guia' ? <Guia id={rota.id} endereco={perfil.endereco} /> : null),
     ajustes: () => <Ajustes {...ctx} />,
+    avisos: () => <Avisos perfil={perfil} />,
   } as const;
   const pagina = rota.nome in paginas ? paginas[rota.nome as keyof typeof paginas]() : <Inicio {...ctx} />;
 

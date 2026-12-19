@@ -8,6 +8,10 @@ export type Rota =
   | { nome: 'guias' }
   | { nome: 'guia'; id: string }
   | { nome: 'emergencia' }
+  | { nome: 'fora' }
+  | { nome: 'privacidade' }
+  | { nome: 'pesquisar' }
+  | { nome: 'avisos' }
   | { nome: 'ajustes' }
   | { nome: 'perfil' };
 
@@ -19,6 +23,10 @@ export function lerRota(hash = window.location.hash): Rota {
     case 'kit':
     case 'plano':
     case 'emergencia':
+    case 'fora':
+    case 'privacidade':
+    case 'pesquisar':
+    case 'avisos':
     case 'ajustes':
     case 'perfil':
       return { nome: a };
@@ -33,6 +41,8 @@ export function lerRota(hash = window.location.hash): Rota {
       return { nome: 'ajustes' };
     case 'quiz':
       return { nome: 'guias' };
+    case 'busca':
+      return { nome: 'pesquisar' };
     default:
       return { nome: 'inicio' };
   }
@@ -46,6 +56,7 @@ export function abaDaRota(rota: Rota): Aba {
     case 'guia':
       return 'guias';
     case 'emergencia':
+    case 'fora':
       return 'emergencia';
     default:
       return 'inicio';

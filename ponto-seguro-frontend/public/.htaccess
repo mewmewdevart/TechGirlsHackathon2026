@@ -24,7 +24,7 @@ AddType application/manifest+json .webmanifest
   Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://viacep.com.br https://brasilapi.com.br https://geocoding-api.open-meteo.com https://api.open-meteo.com https://air-quality-api.open-meteo.com https://apiprevmet3.inmet.gov.br; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "no-referrer"
-  Header set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+  Header set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
 </IfModule>
 
 # 4. Compressão

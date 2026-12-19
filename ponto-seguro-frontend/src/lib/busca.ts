@@ -21,6 +21,8 @@ const PAGINAS: Resultado[] = [
   { id: 'p-mochila', titulo: 'Mochila de emergência', onde: 'Página', rota: 'kit', tipo: 'pagina', texto: 'kit mochila itens agua lanterna' },
   { id: 'p-familia', titulo: 'Plano familiar de emergência', onde: 'Página', rota: 'plano', tipo: 'pagina', texto: 'contatos ponto de encontro rota saida imprimir' },
   { id: 'p-emergencia', titulo: 'Emergência', onde: 'Página', rota: 'emergencia', tipo: 'pagina', texto: 'samu 192 bombeiros 193 defesa civil 199 policia 190 ubs upa abrigo posto' },
+  { id: 'p-fora', titulo: 'Estou fora de casa', onde: 'Página', rota: 'fora', tipo: 'pagina', texto: 'rua carro moto onibus trem metro estacao alagamento enchente arvore fio raio onde estou localizacao gps' },
+  { id: 'p-privacidade', titulo: 'Política de Privacidade', onde: 'Página', rota: 'privacidade', tipo: 'pagina', texto: 'privacidade dados lgpd cep localizacao gps apagar cookies' },
   { id: 'p-ajustes', titulo: 'Ajustes', onde: 'Página', rota: 'ajustes', tipo: 'pagina', texto: 'cep endereco pessoas copia backup apagar letra maior instalar' },
 ];
 

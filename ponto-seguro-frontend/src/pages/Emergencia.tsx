@@ -1,4 +1,4 @@
-import { Info, MapPin } from 'lucide-react';
+import { Info, MapPin, Navigation } from 'lucide-react';
 import { AvisoMapaOffline } from '../components/molecules/AvisoMapaOffline';
 import { BotaoEmergencia } from '../components/molecules/BotaoEmergencia';
 import { BotaoOuvir } from '../components/molecules/BotaoOuvir';
@@ -40,6 +40,15 @@ export function Emergencia({ municipio, perfil }: { municipio?: Municipio; perfi
             <BotaoEmergencia numero={n.numero} nome={n.nome} descricao={n.descricao} />
           </li>
         ))}
+      </ul>
+
+      <ul>
+        <LinkLista
+          href={href('fora')}
+          icone={Navigation}
+          titulo="Está na rua, no carro ou no transporte?"
+          detalhe="Veja o que fazer agora e descubra onde você está pelo GPS"
+        />
       </ul>
 
       <Instrucao>

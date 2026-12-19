@@ -1,4 +1,5 @@
 import { Loader2, MapPin, Pencil, Search, WifiOff } from 'lucide-react';
+import { Carregando, Osso } from '../atoms/Esqueleto';
 import type { useEnderecoPorCep, SituacaoBusca } from '../../hooks/useEnderecoPorCep';
 import { enderecoCurto, soDigitos, UFS } from '../../lib/local';
 import { Botao } from '../atoms/Botao';
@@ -57,7 +58,15 @@ export function PerguntaEndereco({ estado, invalido, erroId }: {
       </Campo>
 
       <div id="cep-status" aria-live="polite">
-        {busca === 'buscando' && <p className="text-tinta-2">Procurando o endereço…</p>}
+        {busca === 'buscando' && (
+          <Carregando texto="Procurando o endereço…" className="flex items-center gap-3 rounded-md bg-mar-suave p-3">
+            <Osso claro className="size-5 flex-none rounded-full" />
+            <span className="flex flex-1 flex-col gap-1.5">
+              <Osso claro className="h-4 w-3/4" />
+              <Osso claro className="h-3 w-1/3" />
+            </span>
+          </Carregando>
+        )}
         {achou && (
           <div className="flex items-center gap-3 rounded-md bg-mar-suave p-3">
             <MapPin aria-hidden size={20} className="flex-none text-mar-forte" />

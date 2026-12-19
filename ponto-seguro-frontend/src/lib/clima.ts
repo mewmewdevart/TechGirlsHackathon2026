@@ -80,8 +80,8 @@ export function cenaAgora(c: Clima): Cena {
 
 export function qualidadeDoAr(aqi: number): { texto: string; nivel: 'bom' | 'medio' | 'ruim' | 'perigo' } {
   if (aqi <= 50) return { texto: 'Boa', nivel: 'bom' };
-  if (aqi <= 100) return { texto: 'Moderada', nivel: 'medio' };
-  if (aqi <= 150) return { texto: 'Ruim para grupos sensíveis', nivel: 'ruim' };
+  if (aqi <= 100) return { texto: 'Mais ou menos', nivel: 'medio' };
+  if (aqi <= 150) return { texto: 'Ruim para quem tem asma, idosos e crianças', nivel: 'ruim' };
   if (aqi <= 200) return { texto: 'Ruim', nivel: 'ruim' };
   return { texto: 'Muito ruim', nivel: 'perigo' };
 }
@@ -122,8 +122,8 @@ export function avisosDoTempo(c: Clima): AvisoTempo[] {
     avisos.push({
       id: 'chuva',
       nivel: chuva.chuvaMm >= 50 ? 'perigo' : 'atencao',
-      titulo: `Chuva forte ${quando(chuva)}: ${Math.round(chuva.chuvaMm)} mm`,
-      texto: 'Pode alagar ruas e encher córregos. Não atravesse água.',
+      titulo: `Chuva forte ${quando(chuva)}`,
+      texto: `Previsão de ${Math.round(chuva.chuvaMm)} mm, muita água em pouco tempo. Pode alagar ruas e encher córregos. Não atravesse água.`,
       data: chuva.data,
       guia: 'enchente',
     });
@@ -163,11 +163,11 @@ export function avisosDoTempo(c: Clima): AvisoTempo[] {
   }
   const seco = primeiro((d) => d.umidadeMin > 0 && d.umidadeMin <= 30);
   if (seco) {
-    avisos.push({ id: 'seco', nivel: seco.umidadeMin <= 20 ? 'perigo' : 'atencao', titulo: `Ar muito seco ${quando(seco)}: ${Math.round(seco.umidadeMin)}%`, texto: 'Beba água e evite exercício no meio do dia.', data: seco.data, guia: 'seca' });
+    avisos.push({ id: 'seco', nivel: seco.umidadeMin <= 20 ? 'perigo' : 'atencao', titulo: `Ar muito seco ${quando(seco)}`, texto: `Só ${Math.round(seco.umidadeMin)}% de umidade. Beba água e evite exercício no meio do dia.`, data: seco.data, guia: 'seca' });
   }
   const uv = primeiro((d) => d.uv >= 11);
   if (uv && !calor) {
-    avisos.push({ id: 'uv', nivel: 'atencao', titulo: `Sol muito forte ${quando(uv)}`, texto: 'Índice UV extremo. Evite o sol das 10h às 16h.', data: uv.data, guia: 'calor' });
+    avisos.push({ id: 'uv', nivel: 'atencao', titulo: `Sol muito forte ${quando(uv)}`, texto: 'O sol pode queimar a pele em poucos minutos. Evite o sol das 10h às 16h.', data: uv.data, guia: 'calor' });
   }
   if (c.ar && c.ar.aqi > 100) {
     avisos.push({ id: 'ar', nivel: c.ar.aqi > 150 ? 'perigo' : 'atencao', titulo: `Ar ${qualidadeDoAr(c.ar.aqi).texto.toLowerCase()}`, texto: 'Feche janelas. Quem tem asma deve evitar sair.', data: hoje, guia: 'fumaca' });

@@ -147,6 +147,9 @@ export function Ajustes({ estado, perfil }: Contexto) {
             Nacional e do Ministério da Saúde, revisados em {REVISADO_EM}. A família, a cidade e os postos do exemplo são fictícios.
           </p>
           <p>Projeto criado para o 1º Hackathon Tech Girls (tema Saúde Pública), dezembro de 2026.</p>
+          <p>
+            <a href={href('privacidade')} className="font-bold text-mar-forte underline">Ler a Política de Privacidade completa</a>
+          </p>
         </div>
       </details>
 
@@ -165,7 +168,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
       <DialogoConfirmar
         dialogo={dialogo}
         titulo="Apagar todos os dados?"
-        texto="O endereço, os passos, a mochila e o plano familiar serão removidos deste aparelho. Não dá para desfazer."
+        texto="O endereço, os passos, a mochila, o plano familiar e o tempo e os alertas guardados serão removidos deste aparelho. Não dá para desfazer."
         confirmar="Apagar tudo"
         onConfirmar={() => {
           apagarTudo();

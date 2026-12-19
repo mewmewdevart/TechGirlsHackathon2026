@@ -85,10 +85,16 @@ function valeParaOLocal(aviso: AvisoInmet, local: LocalAlerta): boolean {
   return Boolean(local.coords && pontoNaArea(local.coords.lat, local.coords.lng, aviso.poligono));
 }
 
-export function alertasDoLocal(resposta: RespostaInmet, local: LocalAlerta): AlertaOficial[] {
+/** Com `agora`, tira os alertas que já terminaram (importante quando a lista guardada é antiga). */
+export function alertasDoLocal(resposta: RespostaInmet, local: LocalAlerta, agora?: Date): AlertaOficial[] {
   const vistos = new Set<string>();
+  const terminou = (fim: string) => {
+    if (!agora) return false;
+    const t = new Date(fim.trim().replace(' ', 'T')).getTime();
+    return Number.isFinite(t) && t < agora.getTime();
+  };
   return [...(resposta.hoje ?? []), ...(resposta.futuro ?? [])]
-    .filter((a) => !a.encerrado && valeParaOLocal(a, local))
+    .filter((a) => !a.encerrado && !terminou(a.fim) && valeParaOLocal(a, local))
     .map(
       (a): AlertaOficial => ({
         id: String(a.id_aviso ?? a.id),
@@ -115,7 +121,7 @@ export function periodoDoAlerta(inicio: string, fim: string): string {
   return `De ${curto(inicio)} até ${curto(fim)}`;
 }
 
-export type SituacaoInmet = { estado: 'carregando' | 'pronto' | 'offline'; resposta: RespostaInmet | null };
+export type SituacaoInmet = { estado: 'carregando' | 'pronto' | 'offline'; resposta: RespostaInmet | null; buscadoEm: number | null };
 
 interface Cache {
   buscadoEm: number;
@@ -133,7 +139,7 @@ function lerCache(): Cache | null {
 
 const recente = (c: Cache | null) => Boolean(c && Date.now() - c.buscadoEm < VALIDADE_MS);
 const guardado = typeof localStorage === 'undefined' ? null : lerCache();
-let situacao: SituacaoInmet = { estado: recente(guardado) ? 'pronto' : 'carregando', resposta: guardado?.resposta ?? null };
+let situacao: SituacaoInmet = { estado: recente(guardado) ? 'pronto' : 'carregando', resposta: guardado?.resposta ?? null, buscadoEm: guardado?.buscadoEm ?? null };
 let buscando = false;
 const ouvintes = new Set<() => void>();
 
@@ -153,16 +159,17 @@ async function carregar(forcar = false) {
   buscando = true;
   try {
     const resposta = await buscarAlertasOficiais();
-    semFalhar(() => localStorage.setItem(CHAVE_CACHE, JSON.stringify({ buscadoEm: Date.now(), resposta })));
-    definir({ estado: 'pronto', resposta });
+    const buscadoEm = Date.now();
+    semFalhar(() => localStorage.setItem(CHAVE_CACHE, JSON.stringify({ buscadoEm, resposta })));
+    definir({ estado: 'pronto', resposta, buscadoEm });
   } catch {
-    definir({ estado: 'offline', resposta: situacao.resposta });
+    definir({ estado: 'offline', resposta: situacao.resposta, buscadoEm: situacao.buscadoEm });
   } finally {
     buscando = false;
   }
 }
 
-export function useAlertasOficiais(local: LocalAlerta | null): { estado: SituacaoInmet['estado']; alertas: AlertaOficial[] } {
+export function useAlertasOficiais(local: LocalAlerta | null): { estado: SituacaoInmet['estado']; alertas: AlertaOficial[]; buscadoEm: number | null } {
   const s = useSyncExternalStore(
     (o) => {
       ouvintes.add(o);
@@ -179,5 +186,5 @@ export function useAlertasOficiais(local: LocalAlerta | null): { estado: Situaca
     window.addEventListener('online', voltou);
     return () => window.removeEventListener('online', voltou);
   }, [ativo]);
-  return { estado: s.estado, alertas: s.resposta && local ? alertasDoLocal(s.resposta, local) : [] };
+  return { estado: s.estado, alertas: s.resposta && local ? alertasDoLocal(s.resposta, local, new Date()) : [], buscadoEm: s.buscadoEm };
 }

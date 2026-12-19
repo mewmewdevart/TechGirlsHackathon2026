@@ -1,13 +1,11 @@
-import { useRef } from 'react';
 import { BookOpen, Home, Phone, Search, Settings, WifiOff, type LucideIcon } from 'lucide-react';
 import { cx } from '../../lib/cx';
 import { useOnline } from '../../lib/hooks';
 import { abaDaRota, href, type Aba, type Rota } from '../../lib/router';
 import type { Perfil } from '../../lib/types';
-import { BotaoIcone, LinkIcone } from '../atoms/BotaoIcone';
+import { LinkIcone } from '../atoms/BotaoIcone';
 import { Marca } from '../atoms/Marca';
-import { BotaoAvisos } from './PainelAvisos';
-import { PainelBusca } from './PainelBusca';
+import { BotaoAvisos } from './BotaoAvisos';
 
 const NAV: { rota: Aba; rotulo: string; icone: LucideIcon }[] = [
   { rota: 'inicio', rotulo: 'Minha casa', icone: Home },
@@ -51,7 +49,6 @@ function Navegacao({ atual }: { atual: Aba }) {
 
 export function Cabecalho({ rota, local, perfil }: { rota: Rota; local?: string; perfil?: Perfil | null }) {
   const online = useOnline();
-  const busca = useRef<HTMLDialogElement>(null);
 
   return (
     <header className="sticky top-0 z-30 [@media(max-height:480px)]:static border-b border-borda/70 before:absolute before:inset-0 before:-z-10 before:bg-areia/95 before:backdrop-blur-xs print:hidden">
@@ -68,17 +65,10 @@ export function Cabecalho({ rota, local, perfil }: { rota: Rota; local?: string;
               <WifiOff aria-hidden size={16} /> <span className="hidden sm:inline">Sem internet</span>
             </span>
           )}
-          <BotaoIcone
-            tom="topo"
-            rotulo="Pesquisar"
-            onClick={() => {
-              busca.current?.showModal();
-              document.getElementById('busca-campo')?.focus();
-            }}
-          >
+          <LinkIcone tom="topo" rotulo="Pesquisar" href={href('pesquisar')} aria-current={rota.nome === 'pesquisar' ? 'page' : undefined}>
             <Search aria-hidden size={20} />
-          </BotaoIcone>
-          {perfil && <BotaoAvisos perfil={perfil} />}
+          </LinkIcone>
+          {perfil && <BotaoAvisos perfil={perfil} atual={rota.nome === 'avisos'} />}
           {perfil && (
             <LinkIcone tom="topo" rotulo="Ajustes" href={href('ajustes')} aria-current={rota.nome === 'ajustes' ? 'page' : undefined}>
               <Settings aria-hidden size={20} />
@@ -86,7 +76,6 @@ export function Cabecalho({ rota, local, perfil }: { rota: Rota; local?: string;
           )}
         </div>
       </div>
-      <PainelBusca dialogo={busca} />
     </header>
   );
 }

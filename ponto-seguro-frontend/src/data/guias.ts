@@ -72,7 +72,7 @@ export const GUIAS: Guia[] = [
       'Diarreia ou vômito: beba bastante líquido e peça soro de reidratação no posto ou na farmácia. Bebê, idoso ou quem não melhora deve ir ao posto.',
       'Machucado que encostou na água suja: lave com água limpa e sabão. Pergunte no posto se a vacina contra tétano está em dia.',
       'Comida e remédio que encostaram na água da enchente vão para o lixo.',
-      'Para beber e cozinhar, use água fervida ou tratada. O posto de saúde dá hipoclorito de graça: siga o que está escrito no frasco.',
+      'Para beber e cozinhar, use água fervida ou tratada. O posto de saúde dá de graça um líquido para limpar a água (hipoclorito): siga o que está escrito no frasco.',
       'Medo, choro, falta de sono e tristeza depois do susto são comuns. Converse com alguém de confiança. Se não passar, procure o posto de saúde ou ligue 188 (CVV, de graça).',
     ],
     sinais: [

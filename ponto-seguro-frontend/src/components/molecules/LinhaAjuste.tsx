@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ChevronRight, type LucideIcon } from 'lucide-react';
 import { cx } from '../../lib/cx';
 
-const base = 'flex min-h-16 w-full items-center gap-3.5 px-5 py-3 text-left text-tinta no-underline';
+const base = 'group flex min-h-16 w-full items-center gap-3.5 px-5 py-3 text-left text-tinta no-underline';
 
 function Conteudo({ icone: Icone, titulo, detalhe, perigo }: { icone: LucideIcon; titulo: ReactNode; detalhe?: ReactNode; perigo?: boolean }) {
   return (
@@ -27,7 +27,7 @@ export function LinhaAjusteBotao({ onClick, ...props }: Props & { onClick: () =>
   return (
     <button type="button" onClick={onClick} className={cx(base, 'hover:bg-areia-2')}>
       <Conteudo {...props} />
-      {!props.perigo && <ChevronRight aria-hidden size={18} className="flex-none text-tinta-3" />}
+      {!props.perigo && <ChevronRight aria-hidden size={18} className="flex-none text-tinta-3 transition-transform group-hover:translate-x-0.5" />}
     </button>
   );
 }
@@ -36,7 +36,7 @@ export function LinhaAjusteLink({ href, ...props }: Props & { href: string }) {
   return (
     <a href={href} className={cx(base, 'hover:bg-areia-2')}>
       <Conteudo {...props} />
-      <ChevronRight aria-hidden size={18} className="flex-none text-tinta-3" />
+      <ChevronRight aria-hidden size={18} className="flex-none text-tinta-3 transition-transform group-hover:translate-x-0.5" />
     </a>
   );
 }
