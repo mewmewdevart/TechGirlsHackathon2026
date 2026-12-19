@@ -2,35 +2,35 @@ import type { GuiaId } from '../../data/guias';
 import type { Tema } from '../../lib/clima';
 
 const C = {
-  areia: '#f6f1e7',
+  areia: '#f5f6f2',
   branco: '#ffffff',
-  verdeAgua: '#177a7a',
-  verdeAguaClaro: '#7fcfc8',
-  mato: '#6bb35a',
-  matoEscuro: '#3f8a4a',
-  montanha: '#3f6fb5',
-  montanhaClara: '#7ea6dc',
-  laranja: '#f07a3a',
-  pessego: '#ffd9bf',
-  sol: '#ffcf4d',
-  agua: '#3f8fd1',
-  aguaClara: '#a9d4f5',
-  terra: '#b0703c',
-  terraClara: '#d9a06b',
-  cinza: '#8a94a6',
-  cinzaClaro: '#d9dee6',
-  noite: '#24305a',
-  vermelho: '#d9412b',
-  roxo: '#7a5bb5',
+  verdeAgua: '#658e9c',
+  verdeAguaClaro: '#a9c4cc',
+  mato: '#8cba80',
+  matoEscuro: '#5f8f55',
+  montanha: '#4d5382',
+  montanhaClara: '#8a8fbf',
+  laranja: '#c98a6b',
+  pessego: '#f4f5df',
+  sol: '#e3d77a',
+  agua: '#658e9c',
+  aguaClara: '#bcd3da',
+  terra: '#9c7a5c',
+  terraClara: '#c9ab8a',
+  cinza: '#8a8797',
+  cinzaClaro: '#dcdbe3',
+  noite: '#3c334b',
+  vermelho: '#b5484f',
+  roxo: '#514663',
 };
 
 const CEU: Record<Tema, [string, string]> = {
-  sol: ['#8fd3ee', '#e6f7f5'],
-  noite: ['#1d2750', '#43528a'],
-  nublado: ['#b8c7d3', '#e9eef2'],
-  chuva: ['#6c8cab', '#aebfcd'],
-  tempestade: ['#363c5e', '#666c90'],
-  frio: ['#bfe2f2', '#f1f9fc'],
+  sol: ['#a9c4cc', '#eef3f1'],
+  noite: ['#3c334b', '#5d5274'],
+  nublado: ['#b9bfc9', '#eceee7'],
+  chuva: ['#7a8ea0', '#b6c2cc'],
+  tempestade: ['#3f3a55', '#6a6485'],
+  frio: ['#c4d8df', '#f1f5f6'],
 };
 
 function Nuvem({ x, y, s = 1, cor = C.branco, o = 1 }: { x: number; y: number; s?: number; cor?: string; o?: number }) {
@@ -81,10 +81,10 @@ export function CenaTempo({ tema }: { tema: Tema }) {
       <rect width="400" height="190" fill={`url(#${id})`} />
 
       {tema === 'sol' && <circle cx="318" cy="52" r="24" fill={C.sol} />}
-      {tema === 'frio' && <circle cx="318" cy="52" r="20" fill="#fff3c4" />}
+      {tema === 'frio' && <circle cx="318" cy="52" r="20" fill="#f4f5df" />}
       {tema === 'noite' && (
         <g>
-          <circle cx="318" cy="48" r="16" fill="#f4f1dc" />
+          <circle cx="318" cy="48" r="16" fill="#f4f5df" />
           <circle cx="326" cy="42" r="14" fill={c1} />
           {[[60, 30], [120, 50], [200, 24], [250, 60], [370, 90], [30, 80]].map(([x, y]) => (
             <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" fill="#fff" opacity="0.8" />
@@ -96,9 +96,9 @@ export function CenaTempo({ tema }: { tema: Tema }) {
       {tema === 'nublado' && <><Nuvem x={80} y={40} /><Nuvem x={250} y={30} s={1.2} /><Nuvem x={350} y={78} s={0.8} /></>}
       {(tema === 'chuva' || tema === 'tempestade') && (
         <g>
-          <Nuvem x={90} y={34} s={1.2} cor={escuro ? '#8b90b0' : '#e7edf2'} />
-          <Nuvem x={260} y={28} s={1.4} cor={escuro ? '#7c81a3' : '#dfe6ec'} />
-          <g stroke={escuro ? '#c9cde6' : '#ffffff'} strokeWidth="2" strokeLinecap="round" opacity="0.75">
+          <Nuvem x={90} y={34} s={1.2} cor={escuro ? '#8a8fbf' : '#e7f0f3'} />
+          <Nuvem x={260} y={28} s={1.4} cor={escuro ? '#7a7f9f' : '#dfe3d8'} />
+          <g stroke={escuro ? '#c6c9df' : '#ffffff'} strokeWidth="2" strokeLinecap="round" opacity="0.75">
             {[60, 90, 120, 210, 240, 270, 300, 330].map((x, i) => (
               <line key={x} x1={x} y1={60 + (i % 2) * 8} x2={x - 6} y2={76 + (i % 2) * 8} />
             ))}
@@ -107,13 +107,13 @@ export function CenaTempo({ tema }: { tema: Tema }) {
         </g>
       )}
 
-      <path d="M0 132 L70 78 L120 112 L180 64 L250 120 L310 84 L400 128 L400 190 L0 190 Z" fill={escuro ? '#334a7f' : C.montanhaClara} />
-      <path d="M0 148 L50 118 L110 140 L170 104 L230 140 L300 112 L400 146 L400 190 L0 190 Z" fill={escuro ? '#2b3d6b' : C.montanha} />
-      <path d="M0 160 Q90 132 190 154 T400 150 L400 190 L0 190 Z" fill={escuro ? '#3b6e45' : C.mato} />
-      <path d="M0 176 Q120 156 240 172 T400 170 L400 190 L0 190 Z" fill={escuro ? '#2f5a38' : C.matoEscuro} />
-      <Casa x={92} y={168} s={0.9} janela={escuro ? C.sol : '#cfe9f5'} />
-      <Casa x={126} y={170} s={0.75} telhado={C.verdeAgua} janela={escuro ? C.sol : '#cfe9f5'} />
-      <Casa x={292} y={166} s={0.85} telhado={C.terraClara} janela={escuro ? C.sol : '#cfe9f5'} />
+      <path d="M0 132 L70 78 L120 112 L180 64 L250 120 L310 84 L400 128 L400 190 L0 190 Z" fill={escuro ? '#4d5382' : C.montanhaClara} />
+      <path d="M0 148 L50 118 L110 140 L170 104 L230 140 L300 112 L400 146 L400 190 L0 190 Z" fill={escuro ? '#3c4169' : C.montanha} />
+      <path d="M0 160 Q90 132 190 154 T400 150 L400 190 L0 190 Z" fill={escuro ? '#5f8f55' : C.mato} />
+      <path d="M0 176 Q120 156 240 172 T400 170 L400 190 L0 190 Z" fill={escuro ? '#446e3d' : C.matoEscuro} />
+      <Casa x={92} y={168} s={0.9} janela={escuro ? C.sol : '#d7e5ea'} />
+      <Casa x={126} y={170} s={0.75} telhado={C.verdeAgua} janela={escuro ? C.sol : '#d7e5ea'} />
+      <Casa x={292} y={166} s={0.85} telhado={C.terraClara} janela={escuro ? C.sol : '#d7e5ea'} />
       <Arvore x={60} y={170} s={0.9} />
       <Arvore x={160} y={168} s={0.8} cor={C.mato} />
       <Arvore x={330} y={168} s={1} />
@@ -131,7 +131,7 @@ function Gota({ x, y, s = 1, cor = C.agua }: { x: number; y: number; s?: number;
 
 function Floco({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} stroke="#4a9fd0" strokeWidth="2" strokeLinecap="round">
+    <g transform={`translate(${x} ${y}) scale(${s})`} stroke="#658e9c" strokeWidth="2" strokeLinecap="round">
       <line x1="-6" y1="0" x2="6" y2="0" /><line x1="-3" y1="-5.2" x2="3" y2="5.2" /><line x1="-3" y1="5.2" x2="3" y2="-5.2" />
     </g>
   );
@@ -153,18 +153,18 @@ function Sol({ x, y, r = 14 }: { x: number; y: number; r?: number }) {
 const CENAS: Record<GuiaId, () => React.ReactElement> = {
   enchente: () => (
     <>
-      <Nuvem x={42} y={20} s={0.6} cor="#9fb3c8" />
+      <Nuvem x={42} y={20} s={0.6} cor="#9aa6b3" />
       <Gota x={30} y={40} s={0.7} /><Gota x={50} y={34} s={0.7} /><Gota x={70} y={42} s={0.7} />
       <Casa x={78} y={70} s={1.15} />
       <path d="M0 74 Q15 68 30 74 T60 74 T90 74 T120 74 L120 100 L0 100 Z" fill={C.agua} />
-      <path d="M0 84 Q15 78 30 84 T60 84 T90 84 T120 84 L120 100 L0 100 Z" fill="#2f74b3" />
+      <path d="M0 84 Q15 78 30 84 T60 84 T90 84 T120 84 L120 100 L0 100 Z" fill="#4d5382" />
     </>
   ),
   tempestade: () => (
     <>
-      <Nuvem x={60} y={34} s={1.15} cor="#6f7699" />
+      <Nuvem x={60} y={34} s={1.15} cor="#6a6485" />
       <path d="M62 48 L50 72 L60 72 L52 94 L76 62 L65 62 L74 48 Z" fill={C.sol} />
-      {[[28, 66], [38, 80], [88, 70], [98, 86], [80, 92]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="3.2" fill="#ffffff" stroke="#b9c3d6" />)}
+      {[[28, 66], [38, 80], [88, 70], [98, 86], [80, 92]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="3.2" fill="#ffffff" stroke="#b6bbd4" />)}
     </>
   ),
   vendaval: () => (
@@ -190,7 +190,7 @@ const CENAS: Record<GuiaId, () => React.ReactElement> = {
   calor: () => (
     <>
       <Sol x={44} y={40} r={16} />
-      <rect x="78" y="44" width="18" height="40" rx="6" fill="#bfe6f7" stroke={C.agua} strokeWidth="2" />
+      <rect x="78" y="44" width="18" height="40" rx="6" fill="#c4d8df" stroke={C.agua} strokeWidth="2" />
       <rect x="82" y="38" width="10" height="8" rx="2" fill={C.verdeAgua} />
       <rect x="80" y="62" width="14" height="20" rx="4" fill={C.agua} opacity="0.7" />
     </>
@@ -210,7 +210,7 @@ const CENAS: Record<GuiaId, () => React.ReactElement> = {
       <g stroke={C.terra} strokeWidth="2" fill="none" strokeLinecap="round">
         <path d="M10 78 L24 86 L20 96" /><path d="M24 86 L40 82" /><path d="M60 76 L70 88 L86 84 L96 96" /><path d="M70 88 L66 98" />
       </g>
-      <path d="M36 70 Q34 56 28 50 M36 62 Q40 54 46 52" stroke="#9a8a4a" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <path d="M36 70 Q34 56 28 50 M36 62 Q40 54 46 52" stroke="#8f8a52" strokeWidth="2.5" fill="none" strokeLinecap="round" />
     </>
   ),
   fumaca: () => (
@@ -227,19 +227,19 @@ const CENAS: Record<GuiaId, () => React.ReactElement> = {
       <path d="M28 60 L32 92 H74 L78 60 Z" fill={C.montanhaClara} />
       <ellipse cx="53" cy="60" rx="25" ry="5" fill={C.agua} />
       <g transform="translate(86 32)">
-        <ellipse cx="0" cy="0" rx="12" ry="4.5" fill="#3a3550" />
+        <ellipse cx="0" cy="0" rx="12" ry="4.5" fill="#3c334b" />
         <ellipse cx="-2" cy="-7" rx="8" ry="4" fill="#ffffff" opacity="0.85" transform="rotate(-25)" />
         <ellipse cx="4" cy="-7" rx="8" ry="4" fill="#ffffff" opacity="0.85" transform="rotate(20)" />
-        <g stroke="#3a3550" strokeWidth="1.5" strokeLinecap="round"><line x1="-6" y1="3" x2="-12" y2="12" /><line x1="0" y1="4" x2="-2" y2="14" /><line x1="6" y1="3" x2="10" y2="12" /></g>
-        <line x1="12" y1="0" x2="20" y2="2" stroke="#3a3550" strokeWidth="1.5" />
+        <g stroke="#3c334b" strokeWidth="1.5" strokeLinecap="round"><line x1="-6" y1="3" x2="-12" y2="12" /><line x1="0" y1="4" x2="-2" y2="14" /><line x1="6" y1="3" x2="10" y2="12" /></g>
+        <line x1="12" y1="0" x2="20" y2="2" stroke="#3c334b" strokeWidth="1.5" />
       </g>
     </>
   ),
   'sem-energia': () => (
     <>
-      <circle cx="96" cy="22" r="10" fill="#2c3560" opacity="0.25" />
-      <path d="M0 92 Q60 86 120 92 L120 100 L0 100 Z" fill="#c9c1ad" />
-      <Casa x={42} y={80} s={1.2} janela="#43507f" parede="#e8e3d6" />
+      <circle cx="96" cy="22" r="10" fill="#3c334b" opacity="0.25" />
+      <path d="M0 92 Q60 86 120 92 L120 100 L0 100 Z" fill="#c8cec0" />
+      <Casa x={42} y={80} s={1.2} janela="#4d5382" parede="#e2e5dc" />
       <path d="M84 56 L120 40 L120 76 Z" fill={C.sol} opacity="0.5" />
       <rect x="70" y="52" width="16" height="9" rx="2" fill={C.verdeAgua} transform="rotate(-20 78 56)" />
     </>
@@ -247,7 +247,7 @@ const CENAS: Record<GuiaId, () => React.ReactElement> = {
   afogamento: () => (
     <>
       <path d="M0 66 Q15 60 30 66 T60 66 T90 66 T120 66 L120 100 L0 100 Z" fill={C.agua} />
-      <path d="M0 80 Q15 74 30 80 T60 80 T90 80 T120 80 L120 100 L0 100 Z" fill="#2f74b3" />
+      <path d="M0 80 Q15 74 30 80 T60 80 T90 80 T120 80 L120 100 L0 100 Z" fill="#4d5382" />
       <g transform="translate(60 56)">
         <circle r="20" fill="none" stroke="#ffffff" strokeWidth="11" />
         <circle r="20" fill="none" stroke={C.vermelho} strokeWidth="11" strokeDasharray="15.7 15.7" />
@@ -279,7 +279,7 @@ export function MedidorAr({ valor, texto }: { valor: number; texto: string }) {
   const ang = Math.PI * (1 - Math.min(valor, max) / max);
   const x = 100 + 56 * Math.cos(ang);
   const y = 100 - 56 * Math.sin(ang);
-  const faixas = ['#5fb85a', '#b9cf3f', '#f3c13a', '#f08a3a', '#d9412b', '#8a4fb5'];
+  const faixas = ['var(--color-oliva)', 'var(--color-dourado)', '#d8b377', '#c97e6e', 'var(--color-perigo)', 'var(--color-ameixa)'];
   return (
     <svg className="mx-auto mt-1 block w-full max-w-60" viewBox="0 0 200 150" role="img" aria-label={`Qualidade do ar: ${valor}, ${texto}`}>
       {faixas.map((cor, i) => {
@@ -289,9 +289,9 @@ export function MedidorAr({ valor, texto }: { valor: number; texto: string }) {
         const p = (a: number) => `${100 + r * Math.cos(a)} ${100 - r * Math.sin(a)}`;
         return <path key={cor} d={`M ${p(a1)} A ${r} ${r} 0 0 1 ${p(a2)}`} stroke={cor} strokeWidth="18" fill="none" />;
       })}
-      <line x1="100" y1="100" x2={x} y2={y} stroke="#1d2330" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="100" cy="100" r="7" fill="#1d2330" />
-      <text x="100" y="142" textAnchor="middle" fontSize="28" fontWeight="800" fill="#1d2330">{valor}</text>
+      <line x1="100" y1="100" x2={x} y2={y} stroke="var(--color-tinta)" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="100" cy="100" r="7" fill="var(--color-tinta)" />
+      <text x="100" y="142" textAnchor="middle" fontSize="28" fontWeight="800" fill="var(--color-tinta)">{valor}</text>
     </svg>
   );
 }

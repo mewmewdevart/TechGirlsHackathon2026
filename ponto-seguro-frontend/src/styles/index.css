@@ -4,41 +4,47 @@
 @theme {
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-  --color-areia: #f6f1e7;
-  --color-areia-2: #f1ebdf;
-  --color-areia-3: #e6dfd1;
-  --color-tinta: #1d2330;
-  --color-tinta-2: #464d5a;
-  --color-tinta-3: #5f6672;
-  --color-borda: #e8e1d3;
-  --color-borda-forte: #cfc6b4;
+  --color-areia: #f5f6f2;
+  --color-areia-2: #eceee7;
+  --color-areia-3: #dfe3d8;
+  --color-tinta: #2c2836;
+  --color-tinta-2: #514d5e;
+  --color-tinta-3: #686477;
+  --color-borda: #e2e5dc;
+  --color-borda-forte: #c8cec0;
 
-  --color-mar: #177a7a;
-  --color-mar-forte: #0f5c5c;
-  --color-mar-suave: #dff1ef;
-  --color-mar-borda: #a9d8d3;
+  --color-dourado: #cacf85;
+  --color-oliva: #8cba80;
+  --color-ameixa: #514663;
 
-  --color-mato: #2f7d3b;
-  --color-mato-suave: #e3f2dc;
+  --color-mar: #4d5382;
+  --color-mar-forte: #3c4169;
+  --color-mar-suave: #eceef6;
+  --color-mar-borda: #b6bbd4;
 
-  --color-laranja: #f07a3a;
-  --color-pessego: #ffd9bf;
-  --color-pessego-suave: #fff0e4;
-  --color-noite: #23303a;
-  --color-noite-forte: #111a21;
+  --color-ceu: #3d6370;
+  --color-ceu-suave: #e7f0f3;
 
-  --color-perigo: #b42318;
-  --color-perigo-forte: #8f1b12;
-  --color-perigo-suave: #fdeceb;
-  --color-alerta: #8a5a00;
-  --color-alerta-suave: #fff0d6;
+  --color-mato: #446e3d;
+  --color-mato-suave: #e9f3e6;
 
-  --radius-cartao: 18px;
-  --radius-campo: 12px;
+  --color-pessego: #cacf85;
+  --color-pessego-suave: #f4f5df;
+  --color-noite: #514663;
+  --color-noite-forte: #3c334b;
 
-  --shadow-cartao: 0 1px 2px rgb(80 60 20 / 0.05), 0 6px 18px rgb(80 60 20 / 0.06);
-  --shadow-cartao-alto: 0 2px 4px rgb(80 60 20 / 0.06), 0 10px 26px rgb(80 60 20 / 0.09);
-  --shadow-flutuante: 0 10px 32px rgb(20 23 28 / 0.18);
+  --color-perigo: #b5484f;
+  --color-perigo-forte: #8f3239;
+  --color-perigo-suave: #faeaea;
+  --color-alerta: #6e6b23;
+  --color-alerta-suave: #f5f6e2;
+
+  --radius-cartao: 6px;
+  --radius-campo: 6px;
+
+  --shadow-cartao: 0 1px 2px rgb(81 70 99 / 0.06), 0 4px 12px rgb(81 70 99 / 0.05);
+  --shadow-cartao-alto: 0 4px 16px rgb(81 70 99 / 0.1);
+  --shadow-flutuante: 0 8px 24px rgb(81 70 99 / 0.14);
 
   --animate-entrar: entrar 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-subir: subir 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -58,8 +64,8 @@
     50% { transform: translateY(-2px) rotate(-1.5deg); }
   }
   @keyframes pulsar {
-    0%, 100% { box-shadow: 0 0 0 0 rgb(23 122 122 / 0.35); }
-    50% { box-shadow: 0 0 0 6px rgb(23 122 122 / 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgb(77 83 130 / 0.38); }
+    50% { box-shadow: 0 0 0 6px rgb(77 83 130 / 0); }
   }
 }
 
@@ -90,7 +96,7 @@
     display: none;
   }
   dialog::backdrop {
-    background: rgb(17 26 33 / 0.45);
+    background: rgb(60 51 75 / 0.42);
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

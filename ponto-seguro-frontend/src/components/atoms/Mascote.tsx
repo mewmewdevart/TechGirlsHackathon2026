@@ -4,11 +4,11 @@ const PELO = '#b98352';
 const PELO_ESCURO = '#8e5d36';
 const FOCINHO = '#dcb086';
 const NARIZ = '#4a2e1a';
-const CAPA = '#f2b33d';
-const CAPA_ESCURA = '#d48f1f';
-const VERDE = '#0d5c55';
-const CORAL = '#e8604c';
-const AGUA = '#7fbef5';
+const CAPA = '#d6cf78';
+const CAPA_ESCURA = '#aaa552';
+const VERDE = '#4d5382';
+const CORAL = '#b5484f';
+const AGUA = '#9fbfca';
 
 function Braco({ d, paw }: { d: string; paw: [number, number] }) {
   return (
@@ -54,9 +54,9 @@ function Olhos({ feliz, cima }: { feliz?: boolean; cima?: boolean }) {
 function Mexerica() {
   return (
     <g>
-      <circle cx={67} cy={20} r={7} fill="#f39a2b" />
+      <circle cx={67} cy={20} r={7} fill="#c98a6b" />
       <circle cx={65} cy={18} r={2} fill="#fff" opacity={0.35} />
-      <path d="M67 13.2 q4.5 -4.5 9 -1.2 q-4.5 3.4 -9 1.2z" fill="#4f9a4a" />
+      <path d="M67 13.2 q4.5 -4.5 9 -1.2 q-4.5 3.4 -9 1.2z" fill="#5f8f55" />
     </g>
   );
 }

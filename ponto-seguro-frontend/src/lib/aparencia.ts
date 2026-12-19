@@ -3,18 +3,18 @@ import type { GuiaId } from '../data/guias';
 import type { RiscoId } from './types';
 
 export const COR_GUIA: Record<GuiaId, string> = {
-  enchente: '#dcebfb',
-  tempestade: '#e3e4f3',
-  vendaval: '#dff1ec',
-  deslizamento: '#f6e6d6',
-  calor: '#ffe4cc',
-  frio: '#e2f2fb',
-  seca: '#f8edcf',
-  fumaca: '#fde0d6',
-  dengue: '#ece3f6',
-  'sem-energia': '#fff1c2',
-  afogamento: '#d6eff2',
-  'produtos-perigosos': '#efe6d8',
+  enchente: '#e4eff2',
+  tempestade: '#e8eaf4',
+  vendaval: '#e6f1e6',
+  deslizamento: '#ede9e4',
+  calor: '#f4f4df',
+  frio: '#e5eef2',
+  seca: '#f2f3dc',
+  fumaca: '#eee9f0',
+  dengue: '#e9f2e4',
+  'sem-energia': '#f3f3dd',
+  afogamento: '#e2edf1',
+  'produtos-perigosos': '#eceaf2',
 };
 export const ICONE_RISCO: Record<RiscoId, LucideIcon> = {
   chuva: CloudRain,
