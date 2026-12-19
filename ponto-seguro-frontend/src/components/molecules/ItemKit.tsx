@@ -13,13 +13,17 @@ export function ItemKit({ item, tem, onAlternar }: { item: Item; tem: boolean; o
       </span>
       <span aria-hidden className="hidden size-5 flex-none rounded border-2 border-tinta print:block" />
       <label htmlFor={id} className="flex min-w-0 flex-1 cursor-pointer flex-col gap-1">
-        <span className={cx('flex flex-wrap items-center gap-x-2 gap-y-1 font-bold', tem && 'text-tinta-2 line-through decoration-2')}>
-          {item.nome}
-          {item.quantidadeTexto && <Selo tom="mar">{item.quantidadeTexto}</Selo>}
-          {item.gratis && (
-            <Selo tom="feito">
-              <Gift aria-hidden size={13} /> De graça
-            </Selo>
+        <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <span className={cx('font-bold', tem && 'text-tinta-2 line-through decoration-2')}>{item.nome}</span>
+          {(item.quantidadeTexto || item.gratis) && (
+            <span className="flex flex-wrap items-center gap-1.5">
+              {item.quantidadeTexto && <Selo tom="mar">{item.quantidadeTexto}</Selo>}
+              {item.gratis && (
+                <Selo tom="feito">
+                  <Gift aria-hidden size={13} /> De graça
+                </Selo>
+              )}
+            </span>
           )}
         </span>
         {item.dica && <span className="text-sm text-tinta-2">{item.dica}</span>}

@@ -23,13 +23,15 @@ export function ListaAvisos({ avisos }: { avisos: AvisoTempo[] }) {
                 <AlertTriangle aria-hidden size={18} />
               </IconeRedondo>
               <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="flex flex-wrap items-center gap-2">
+                <span className="flex flex-wrap items-center justify-between gap-2">
                   <strong className="leading-snug text-tinta">{a.titulo}</strong>
                   <Selo tom={perigo ? 'perigo' : 'pessego'}>{perigo ? 'Perigo' : 'Atenção'}</Selo>
                 </span>
                 <span className="text-sm text-tinta-2">{a.texto}</span>
+                <span className="mt-1 inline-flex items-center gap-0.5 text-sm font-bold text-mar-forte group-hover:underline">
+                  O que fazer <ChevronRight aria-hidden size={15} className="transition-transform group-hover:translate-x-0.5" />
+                </span>
               </span>
-              <ChevronRight aria-hidden size={18} className="mt-2 flex-none text-tinta-3 transition-transform group-hover:translate-x-0.5 group-hover:text-mar" />
             </a>
           </li>
         );

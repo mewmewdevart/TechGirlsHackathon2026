@@ -13,7 +13,7 @@ export function ResumoCasa({ feitas, totalTarefas, noKit, totalKit, pessoas, fal
 }) {
   return (
     <section aria-labelledby="preparo-titulo" className="flex flex-col gap-3">
-      <h2 id="preparo-titulo" className="text-xl">Sua casa está pronta?</h2>
+      <h2 id="preparo-titulo" className="text-xl">Você está pronto (a)?</h2>
       <ul className="flex flex-col gap-3">
         <li>
           <BotaoStatus rota="preparo" icone={ListChecks} cor="bg-mar-suave text-mar-forte" titulo="Passos" detalhe={`${feitas} de ${totalTarefas} feitos`} valor={porcentagem(feitas, totalTarefas)} />
