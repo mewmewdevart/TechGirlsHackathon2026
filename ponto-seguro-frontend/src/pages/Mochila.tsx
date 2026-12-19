@@ -89,8 +89,9 @@ export function Mochila({ estado, perfil, municipio }: Contexto) {
       {filtro === 'tenho' && tenho === 0 && (
         <Cartao className="flex flex-col items-center gap-1 text-center">
           <Mascote pose="pensando" tamanho={96} />
-          <strong>Nenhum item marcado ainda</strong>
-          <span className="text-tinta-2">Toque nos itens que você já tem em casa.</span>
+          <span className="text-xs font-bold tracking-wide text-mar-forte">A Capi pergunta:</span>
+          <strong>O que você já tem em casa?</strong>
+          <span className="text-tinta-2">Nenhum item marcado ainda. Toque nos itens que você já tem.</span>
         </Cartao>
       )}
 

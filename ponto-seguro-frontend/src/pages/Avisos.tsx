@@ -8,6 +8,7 @@ import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { useAvisos } from '../hooks/useAvisos';
 import { marcarComoLidos } from '../lib/avisosLidos';
 import type { Perfil } from '../lib/types';
+import { Fala } from '../components/molecules/Fala';
 
 export function Avisos({ perfil }: { perfil: Perfil }) {
   const { clima, oficiais, avisos, ids } = useAvisos(perfil);
@@ -44,7 +45,11 @@ export function Avisos({ perfil }: { perfil: Perfil }) {
         ) : avisos.length ? (
           <ListaAvisos avisos={avisos} />
         ) : (
-          !oficiais.alertas.length && <p className="text-tinta-2">Nada fora do comum nos próximos 8 dias.</p>
+          !oficiais.alertas.length && (
+            <Fala pose="guarda-chuva" tamanho={64} titulo="Nada fora do comum nos próximos 8 dias.">
+              Aproveite a calma para revisar a mochila e o plano da família.
+            </Fala>
+          )
         )}
       </div>
       <p className="text-sm text-tinta-3">

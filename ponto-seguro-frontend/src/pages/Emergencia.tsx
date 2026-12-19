@@ -3,7 +3,6 @@ import { AvisoMapaOffline } from '../components/molecules/AvisoMapaOffline';
 import { BotaoEmergencia } from '../components/molecules/BotaoEmergencia';
 import { BotaoOuvir } from '../components/molecules/BotaoOuvir';
 import { CartaoPosto } from '../components/molecules/CartaoPosto';
-import { Instrucao } from '../components/molecules/Instrucao';
 import { LinkLista } from '../components/molecules/LinkLista';
 import { CanaisAlertasOficiais } from '../components/organisms/CanaisAlertasOficiais';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
@@ -12,6 +11,7 @@ import { linkMapa } from '../lib/local';
 import { guiasOrdenados, postosPorDistancia } from '../lib/plano';
 import { href } from '../lib/router';
 import type { Municipio, Perfil } from '../lib/types';
+import { Fala } from '../components/molecules/Fala';
 
 const BUSCAS_MAPA = [
   { busca: 'UBS posto de saúde', rotulo: 'Posto de saúde (UBS)', detalhe: 'Para vacina, remédios e consultas' },
@@ -51,9 +51,9 @@ export function Emergencia({ municipio, perfil }: { municipio?: Municipio; perfi
         />
       </ul>
 
-      <Instrucao>
-        <strong>Ao ligar,</strong> diga o que aconteceu e o endereço onde você está. Não desligue antes de a pessoa do outro lado pedir.
-      </Instrucao>
+      <Fala pose="telefone" tamanho={64} titulo="Ao ligar:">
+        Diga o que aconteceu e o endereço onde você está. Não desligue antes de a pessoa do outro lado pedir.
+      </Fala>
 
       {(perto.length > 0 || perfil) && (
         <section aria-labelledby="perto" className="flex flex-col gap-3">

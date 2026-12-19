@@ -8,6 +8,7 @@ import { ORIENTACOES_SP_SEMPRE_ALERTA, URL_PLANO_FAMILIAR_SP } from '../data/spS
 import { guiasOrdenados, riscosOrdenados } from '../lib/plano';
 import { href } from '../lib/router';
 import type { Municipio } from '../lib/types';
+import { Fala } from '../components/molecules/Fala';
 
 function GradeGuias({ id, titulo, guias }: { id: string; titulo: string; guias: Guia[] }) {
   return (
@@ -24,6 +25,9 @@ export function Guias({ municipio }: { municipio?: Municipio }) {
   const { relevantes, outros } = guiasOrdenados(municipio);
   return (
     <ModeloPagina titulo="O que fazer" subtitulo="Escolha a situação para ver o que fazer antes, durante e depois.">
+      <Fala pose="guia" tamanho={64} titulo="Leia antes de precisar.">
+        Na hora do perigo não dá tempo de ler. Comece pelos guias {municipio ? `mais prováveis em ${municipio.nome}` : 'da sua região'}.
+      </Fala>
       {municipio && (
         <SaibaMais rotulo={`Riscos ${municipio.bairros.length ? `em ${municipio.nome}` : `na região ${municipio.regiao}`}: nível e época`}>
           <ul className="grid gap-2 sm:grid-cols-2">

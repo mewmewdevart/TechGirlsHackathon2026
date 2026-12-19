@@ -15,6 +15,7 @@ import { postosPorDistancia } from '../lib/plano';
 import { acoes } from '../lib/store';
 import { avisar } from '../lib/toast';
 import type { Contato, PlanoFamiliar as Plano, Responsabilidade } from '../lib/types';
+import { Fala } from '../components/molecules/Fala';
 
 export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
   const plano = estado.plano;
@@ -46,6 +47,9 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
       }
     >
       <div className="flex flex-col gap-5 print:hidden">
+        <Fala pose="prancheta" tamanho={64} titulo="Combine hoje, com calma.">
+          No susto, ninguém lembra telefone nem lugar de encontro. Preencha com todos juntos e combine quem ajuda quem.
+        </Fala>
         <BlocoPlano
           id="pf-contatos"
           titulo="Contatos de emergência"

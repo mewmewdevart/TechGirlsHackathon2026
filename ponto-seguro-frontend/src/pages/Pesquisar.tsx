@@ -5,6 +5,7 @@ import { ChipEscolha } from '../components/molecules/ChipEscolha';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { buscar, SUGESTOES_BUSCA, type TipoResultado } from '../lib/busca';
 import { href } from '../lib/router';
+import { Mascote } from '../components/atoms/Mascote';
 
 const ICONE: Record<TipoResultado, typeof Search> = { pagina: FileText, guia: BookOpen, passo: ListChecks, mochila: Backpack };
 
@@ -71,7 +72,10 @@ export function Pesquisar() {
               </ul>
             </Cartao>
           ) : (
-            <p id="busca-resultados" className="text-tinta-2">Não achamos nada com “{termo}”. Tente outra palavra, como “chuva” ou “remédio”.</p>
+            <div className="flex items-center gap-3">
+              <Mascote pose="pensando" tamanho={64} />
+              <p id="busca-resultados" className="text-tinta-2">Não achamos nada com “{termo}”. Tente outra palavra, como “chuva” ou “remédio”.</p>
+            </div>
           )}
         </>
       )}

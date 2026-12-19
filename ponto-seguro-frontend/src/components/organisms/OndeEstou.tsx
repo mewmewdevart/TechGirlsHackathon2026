@@ -20,6 +20,7 @@ import { AlertasCarregando } from '../molecules/AlertasCarregando';
 import { AvisoDesatualizado } from '../molecules/AvisoDesatualizado';
 import { BotaoOuvir } from '../molecules/BotaoOuvir';
 import { CartaoAlertaOficial } from '../molecules/CartaoAlertaOficial';
+import { Mascote } from '../atoms/Mascote';
 
 /** Alertas oficiais do INMET que valem para o ponto onde a pessoa está agora (filtro feito no aparelho). */
 function AlertasAqui({ posicao }: { posicao: Posicao }) {
@@ -59,9 +60,12 @@ export function OndeEstou() {
 
   return (
     <Cartao as="section" aria-labelledby="onde-estou" className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h2 id="onde-estou" className="text-xl">Não sabe onde está?</h2>
-        <p className="text-tinta-2">O GPS do celular funciona mesmo sem internet. A localização aparece só aqui na tela: o app não guarda nem envia.</p>
+      <div className="flex items-start gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <h2 id="onde-estou" className="text-xl">Não sabe onde está?</h2>
+          <p className="text-tinta-2">O GPS do celular funciona mesmo sem internet. A localização aparece só aqui na tela: o app não guarda nem envia.</p>
+        </div>
+        <Mascote pose="mapa" tamanho={64} />
       </div>
 
       {situacao.estado !== 'pronto' && (

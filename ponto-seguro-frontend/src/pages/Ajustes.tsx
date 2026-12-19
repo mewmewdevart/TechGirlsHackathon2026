@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Trash2, Type, Users } from 'lucide-react';
 import type { Contexto } from '../app/contexto';
 import { Cartao } from '../components/atoms/Cartao';
+import { Mascote } from '../components/atoms/Mascote';
 import { AvisoSaude } from '../components/molecules/AvisoSaude';
 import { Interruptor } from '../components/molecules/Interruptor';
 import { LinhaAjusteBotao, LinhaAjusteInfo, LinhaAjusteLink } from '../components/molecules/LinhaAjuste';
@@ -137,6 +138,14 @@ export function Ajustes({ estado, perfil }: Contexto) {
           <ChevronDown aria-hidden size={18} className="text-tinta-3 transition-transform group-open:rotate-180" />
         </summary>
         <div className="flex flex-col gap-3 px-5 pb-5 text-tinta-2">
+          <div className="flex flex-col items-center gap-2 rounded-md bg-mar-suave p-3 text-center sm:flex-row sm:gap-3 sm:text-left">
+            <Mascote pose="mapa" tamanho={72} />
+            <p>
+              <strong className="text-tinta">Quem é a Capi?</strong> Uma capivara, bicho bem brasileiro que vive perto de rios e lagoas e sabe lidar com a
+              água que sobe. Por isso ela usa capa de chuva e segura o pino do Ponto Seguro: o lugar seguro da sua família. E é calma, como a gente
+              precisa ficar numa emergência.
+            </p>
+          </div>
           <p>
             Os alertas oficiais avisam quando o perigo chega. O Ponto Seguro prepara a família antes, do jeito da casa dela, e funciona sem internet. Serve para enchentes, ventanias, calor, frio, seca e queimadas. Sem cadastro: tudo fica neste aparelho. O CEP é
             consultado no ViaCEP e na BrasilAPI só para achar a cidade. Para o tempo e os alertas, o app envia ao Open-Meteo

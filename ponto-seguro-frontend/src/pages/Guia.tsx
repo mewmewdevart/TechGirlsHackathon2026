@@ -9,6 +9,7 @@ import { GUIAS, guiaPorId, REVISADO_EM } from '../data/guias';
 import { orientacaoSpPorGuiaId } from '../data/spSempreAlerta';
 import { href } from '../lib/router';
 import type { Endereco } from '../lib/types';
+import { Mascote } from '../components/atoms/Mascote';
 
 export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
   const guia = guiaPorId(id);
@@ -17,6 +18,7 @@ export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
   if (!guia) {
     return (
       <ModeloPagina titulo="Guia não encontrado">
+        <Mascote pose="pensando" tamanho={72} />
         <p>
           Esse guia não existe ou mudou de endereço.{' '}
           <a href={href('guias')} className="font-bold text-mar-forte underline">Ver todos os guias</a>

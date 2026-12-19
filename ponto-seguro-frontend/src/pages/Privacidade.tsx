@@ -4,6 +4,7 @@ import { Cartao } from '../components/atoms/Cartao';
 import { AvisoSaude } from '../components/molecules/AvisoSaude';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { href } from '../lib/router';
+import { Mascote } from '../components/atoms/Mascote';
 
 const PRIVACIDADE_ATUALIZADA_EM = 'dezembro de 2026';
 
@@ -40,9 +41,12 @@ export function Privacidade() {
       voltar="inicio"
     >
       <Cartao className="flex flex-col gap-2 border-2 border-mar bg-mar-suave">
-        <h2 className="flex items-center gap-2.5 text-xl">
-          <ShieldCheck aria-hidden size={22} className="flex-none text-mar-forte" /> Resumo
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="flex items-center gap-2.5 text-xl">
+            <ShieldCheck aria-hidden size={22} className="flex-none text-mar-forte" /> Resumo
+          </h2>
+          <Mascote pose="cadeado" tamanho={64} />
+        </div>
         <Lista
           itens={[
             <><strong className="text-tinta">Sem cadastro e sem senha.</strong> O Ponto Seguro não guarda os dados de ninguém em outro computador.</>,
