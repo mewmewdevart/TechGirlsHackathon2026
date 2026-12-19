@@ -326,3 +326,62 @@ describe('pesquisa', () => {
     expect(buscar('palavraquenaoexiste')).toEqual([]);
   });
 });
+
+describe('alertas oficiais do INMET', async () => {
+  const { alertasDoLocal, guiaDoEvento, periodoDoAlerta, pontoNaArea } = await import('../src/lib/inmet');
+  const quadrado = JSON.stringify({ type: 'Polygon', coordinates: [[[-52, -31], [-50, -31], [-50, -29], [-52, -29], [-52, -31]]] });
+  const aviso = (id: number, extra: object) => ({
+    id,
+    descricao: 'Chuvas Intensas',
+    severidade: 'Perigo Potencial',
+    inicio: '2026-12-18 09:17',
+    fim: '2026-12-18 23:59',
+    instrucoes: ['Evite enfrentar o mau tempo.'],
+    ...extra,
+  });
+
+  it('sabe se um ponto está dentro da área do alerta', () => {
+    expect(pontoNaArea(-30, -51, quadrado)).toBe(true);
+    expect(pontoNaArea(-23.5, -46.6, quadrado)).toBe(false);
+    expect(pontoNaArea(-30, -51, 'não é json')).toBe(false);
+  });
+
+  it('mostra só os alertas da cidade, pelo código do IBGE ou pela área', () => {
+    const resposta = {
+      hoje: [
+        aviso(1, { geocodes: '4314902,4300406,', poligono: quadrado }),
+        aviso(2, { descricao: 'Onda de Calor', severidade: 'Grande Perigo', geocodes: '3550308,' }),
+      ],
+      futuro: [aviso(3, { descricao: 'Vendaval', severidade: 'Perigo', poligono: quadrado, encerrado: true })],
+    };
+    expect(alertasDoLocal(resposta, { ibge: '4314902' }).map((a) => a.id)).toEqual(['1']);
+    expect(alertasDoLocal(resposta, { coords: { lat: -30, lng: -51 } }).map((a) => a.id)).toEqual(['1']);
+    const sp = alertasDoLocal(resposta, { ibge: '3550308' });
+    expect(sp).toHaveLength(1);
+    expect(sp[0]).toMatchObject({ nivel: 'perigo', guia: 'calor' });
+    expect(alertasDoLocal(resposta, { ibge: '1111111' })).toEqual([]);
+  });
+
+  it('liga cada tipo de alerta ao guia certo e escreve o período', () => {
+    expect(guiaDoEvento('Chuvas Intensas')).toBe('enchente');
+    expect(guiaDoEvento('Tempestade')).toBe('tempestade');
+    expect(guiaDoEvento('Declínio de Temperatura')).toBe('frio');
+    expect(guiaDoEvento('Baixa Umidade')).toBe('seca');
+    expect(guiaDoEvento('Algo novo')).toBeNull();
+    expect(periodoDoAlerta('2026-12-18 09:17', '2026-12-19 23:59')).toBe('De 18/12 às 09:17 até 19/12 às 23:59');
+  });
+});
+
+describe('saúde depois do desastre', async () => {
+  const { GUIAS } = await import('../src/data/guias');
+  const { buscar } = await import('../src/lib/busca');
+
+  it('todo guia tem o bloco de cuidado com a saúde', () => {
+    for (const g of GUIAS) expect(g.saude.length, g.id).toBeGreaterThan(0);
+  });
+
+  it('a pesquisa encontra os cuidados com a saúde', () => {
+    expect(buscar('leptospirose').some((r) => r.rota === 'guias/enchente')).toBe(true);
+    expect(buscar('vacinacao').some((r) => r.rota === 'kit')).toBe(true);
+  });
+});
