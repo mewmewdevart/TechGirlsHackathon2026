@@ -3,7 +3,7 @@ import type { GuiaId } from '../data/guias';
 import { semFalhar } from './seguro';
 
 export const URL_INMET = 'https://apiprevmet3.inmet.gov.br/avisos/ativos';
-export const URL_PORTAL_INMET = 'https://alertas2.inmet.gov.br/';
+export const URL_PORTAL_INMET = 'https://portal.inmet.gov.br/';
 const CHAVE_CACHE = 'meu-ponto-seguro:inmet';
 const VALIDADE_MS = 30 * 60 * 1000;
 
