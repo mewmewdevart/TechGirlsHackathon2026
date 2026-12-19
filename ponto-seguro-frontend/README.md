@@ -36,8 +36,8 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 ### 2. As três abas
 | Aba | O que tem |
 |---|---|
-| **Minha casa** | **Tempo ao vivo da cidade**: uma ilustração com a Capi muda conforme o tempo (céu limpo, nublado, chuva, temporal, calor, frio) e a hora do dia (manhã, tarde, noite), num total de 18 cenas e mostra temperatura, sensação, chuva, vento e umidade. Abaixo, a previsão de **8 dias**. Na lateral, os **avisos dos próximos dias** (chuva forte, temporal, ventania, calor, frio, ar seco, sol extremo, ar poluído), cada um levando ao guia certo, e a **qualidade do ar**. Também traz o resumo da casa, o progresso, a missão da semana, o alerta do momento e os riscos mais comuns da região. Também dá acesso a três partes do plano: **Passos** (tarefas com prazo), **Mochila de emergência** (quantidades calculadas pelo número de pessoas) e **Plano familiar de emergência** (contatos, pontos de encontro e quem cuida de quem, para imprimir). |
-| **O que fazer** | Guias de enchente, temporal, deslizamento, calor, frio, seca, queimadas, dengue e falta de energia. Cada um explica o que fazer **antes, durante e depois** e lista os **sinais de alerta** que pedem socorro imediato. Os guias abrem mesmo sem plano criado. |
+| **Minha casa** | **Tempo ao vivo da cidade**: uma ilustração muda conforme o tempo (céu limpo, nublado, chuva, temporal, calor, frio) e a hora do dia (manhã, tarde, noite), num total de 18 cenas e mostra temperatura, sensação, chuva, vento e umidade. Abaixo, a previsão de **8 dias**. Na lateral, os **avisos dos próximos dias** (chuva forte, temporal, ventania, calor, frio, ar seco, sol extremo, ar poluído), cada um levando ao guia certo, e a **qualidade do ar**. Também traz o resumo da casa, o progresso, a missão da semana e o alerta do momento. Também dá acesso a três partes do plano: **Passos** (tarefas com prazo), **Mochila de emergência** (quantidades calculadas pelo número de pessoas) e **Plano familiar de emergência** (contatos, pontos de encontro e quem cuida de quem, para imprimir). |
+| **O que fazer** | Guias de enchente, temporal, deslizamento, calor, frio, seca, queimadas, dengue e falta de energia. Cada um explica o que fazer **antes, durante e depois** e lista os **sinais de alerta** que pedem socorro imediato. Com o plano criado, mostra no topo os **riscos mais comuns da região** da casa. Os guias abrem mesmo sem plano criado. |
 | **Emergência** | Abre sempre, mesmo sem plano. Tem os números 192, 193, 199 e 190 em botões grandes e links para procurar **posto de saúde, UPA 24h e abrigos perto do CEP** no mapa. |
 
 ### 3. Barra do topo
@@ -60,14 +60,14 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 - **Simples para qualquer pessoa.** São 3 perguntas numa tela só, com frases curtas, a mascote Capi (capivara de capa de chuva, personagem original em SVG) e um botão "Ouvir".
 - **Feito para a família.** A água, a comida e os itens especiais (fraldas, remédios, ração) mudam conforme quem mora na casa.
 - **Antecipação.** Mostra a época de cada desastre e um alerta sazonal com data de publicação. Depois da validade, o alerta aparece como **desatualizado**.
-- **Privacidade por design.** Não tem login nem banco de dados. Só o CEP sai do aparelho, e só para descobrir a cidade.
+- **Privacidade por design.** Não tem login nem banco de dados. Só o CEP e uma posição aproximada (cerca de 1 km) saem do aparelho, para descobrir a cidade e o tempo. Nomes e telefones do plano familiar nunca saem.
 - **Offline-first.** Depois do primeiro acesso, o app inteiro fica no aparelho e funciona em **modo avião**.
 - **Sem jogo onde não deve ter.** A única gamificação é a missão da semana, sem punição. Não há ranking, nem pontos por compra, nem nada de jogo nas telas de emergência.
 
 ## Demonstração sugerida (2 minutos)
 
 1. Digite um CEP qualquer (por exemplo `01001-000`) e veja a cidade aparecer sozinha. Escolha **4 pessoas** e marque **criança** e **pessoa idosa**. Toque em **Criar meu plano**.
-2. Em **Meu plano**, mostre a mochila calculada para 4 pessoas e os riscos da região.
+2. Em **Minha casa**, abra a mochila calculada para 4 pessoas. Em **O que fazer**, mostre os riscos da região.
 3. Abra **Emergência** e toque em "Posto de saúde (UBS)" para abrir o mapa perto do CEP.
 4. Em **Ajustes**, toque em **Salvar uma cópia**: é assim que o plano vai para outro celular sem cadastro.
 5. Ou toque em **"Ver com uma família de exemplo"** para uma família fictícia em Vale das Águas, com postos e abrigos fictícios.
@@ -81,11 +81,11 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 | Estilo | Tailwind CSS v4 (plugin do Vite) | Tokens da identidade no `@theme`, só classes utilitárias, responsivo por breakpoints |
 | Build | Vite 8 | Gera arquivos estáticos que rodam na HostGator sem Node no servidor |
 | PWA | vite-plugin-pwa (Workbox) | Manifest, service worker e cache offline gerados automaticamente |
-| Endereço | ViaCEP | API pública e gratuita, sem chave. Só o CEP é enviado |
+| Endereço | ViaCEP e BrasilAPI | APIs públicas e gratuitas, sem chave. Só o CEP é enviado. A BrasilAPI devolve as coordenadas do CEP, que o app arredonda para cerca de 1 km |
 | Alertas oficiais | INMET (avisos ativos) | Público, sem chave e liberado para o navegador. Filtrado pela cidade no próprio aparelho |
 | Tempo e ar ao vivo | Open-Meteo (previsão, qualidade do ar e coordenadas da cidade) | Gratuito, sem chave e liberado para o navegador. A última previsão fica guardada para aparecer sem internet |
 | Ícones | lucide-react | Ícones SVG que entram no bundle, então funcionam offline |
-| Testes | Vitest | 42 testes: alertas do INMET, saúde nos guias, CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
+| Testes | Vitest | 45 testes: alertas do INMET, saúde nos guias, CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
 | Estado | `useSyncExternalStore` + `localStorage` | Sem backend, com sincronização entre abas |
 | Rotas | Hash router próprio (`#/kit`) | Funciona em qualquer subpasta e offline, sem configurar o servidor |
 
@@ -138,19 +138,20 @@ npm run preview    # serve o build, com o service worker ativo
 
 ## Deploy na HostGator
 
-1. Rode `npm run build`.
-2. Envie **todo o conteúdo** de `dist/` para `public_html/`, ou para uma subpasta ou subdomínio, pelo Gerenciador de Arquivos do cPanel ou por FTP. Inclua o arquivo oculto `.htaccess`.
-3. No cPanel, ative o **SSL/HTTPS** do domínio. O modo offline só funciona com HTTPS, e o `.htaccess` já redireciona HTTP para HTTPS.
-4. Abra o site no celular, use "Adicionar à tela inicial" e teste no modo avião.
+1. Copie `.env.example` para `.env.production.local` e troque `VITE_SITE_URL` pelo endereço do site (ex.: `https://seu-dominio.com.br/`). Com isso o build gera `canonical`, Open Graph com URL completa, `robots.txt` e `sitemap.xml`. Sem o arquivo, o build funciona do mesmo jeito, só sem as URLs completas.
+2. Rode `npm run build`.
+3. Envie **todo o conteúdo** de `dist/` para `public_html/`, ou para uma subpasta ou subdomínio, pelo Gerenciador de Arquivos do cPanel ou por FTP. Inclua o arquivo oculto `.htaccess`.
+4. No cPanel, ative o **SSL/HTTPS** do domínio. O modo offline só funciona com HTTPS, e o `.htaccess` já redireciona HTTP para HTTPS e envia os cabeçalhos de segurança (HSTS, CSP com as APIs usadas, `X-Frame-Options`). Se adicionar uma API nova, inclua o domínio no `connect-src` do `.htaccess` e do `vite.config.ts`.
+5. Abra o site no celular, use "Adicionar à tela inicial" e teste no modo avião.
 
 ## Dados e privacidade
 
 - **O que fica no aparelho:** o endereço, o número de pessoas, os passos marcados, a mochila e o combinado da família, tudo no `localStorage` do navegador. Nada vai para servidor.
-- **O que sai do aparelho:** o **CEP**, enviado ao ViaCEP só quando a pessoa digita, para descobrir a cidade. Depois, o **nome da cidade** e as **coordenadas da cidade** (não da casa) vão para o Open-Meteo, para buscar a previsão.
+- **O que sai do aparelho:** o **CEP**, enviado ao ViaCEP (para descobrir a cidade) e à BrasilAPI (para achar a posição do CEP) só quando a pessoa digita. Antes de buscar a previsão no Open-Meteo, o app **arredonda a posição para cerca de 1 km**, então a localização exata da casa não sai do aparelho. Sem CEP, vai só o **nome da cidade**.
 - **Alertas oficiais:** a lista de avisos ativos do INMET é baixada inteira (nenhum dado da pessoa é enviado) e filtrada no aparelho pelo código IBGE da cidade, que vem do ViaCEP, ou pelas coordenadas da cidade dentro da área do aviso. Fica guardada por 30 minutos para funcionar sem internet.
 - **Avisos do tempo:** além dos oficiais, o app calcula avisos a partir da previsão com regras simples (por exemplo, chuva de 30 mm ou mais no dia, máxima de 34 °C ou mais, rajadas de 60 km/h ou mais). Esses **não são oficiais** e aparecem marcados assim. Os links "perto de você" abrem o mapa com o CEP **só quando a pessoa toca**.
 - **Riscos por região:** são uma referência geral inspirada no histórico de desastres de cada região do Brasil, não um mapa de risco da rua. O app indica a Defesa Civil (199) para saber os riscos do bairro.
-- **Família de exemplo:** a cidade (Vale das Águas), os bairros, os postos, os nomes e os telefones são **fictícios**, como pede o regulamento.
+- **Família de exemplo:** a cidade (Vale das Águas), os bairros, os postos, os nomes e os telefones são **fictícios**, como pede o regulamento. Para a demonstração ficar viva, o tempo e os alertas do INMET são **reais, de uma cidade do RS**, e a tela avisa isso.
 - **Guias:** reúnem orientações gerais da Defesa Civil Nacional e do Ministério da Saúde e mostram a data de revisão. Antes de um uso real, o conteúdo precisa ser validado por profissionais.
 
 ## Limites
