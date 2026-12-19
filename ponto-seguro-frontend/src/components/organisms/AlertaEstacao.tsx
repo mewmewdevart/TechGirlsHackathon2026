@@ -1,5 +1,6 @@
-import { AlertTriangle, TrendingUp } from 'lucide-react';
+import { AlertTriangle, ExternalLink, TrendingUp } from 'lucide-react';
 import { alertaDaRegiao } from '../../data/alertas';
+import { canaisDefesaCivilPorUf } from '../../data/spSempreAlerta';
 import { GUIA_DO_RISCO } from '../../lib/aparencia';
 import { dataLonga, NOME_RISCO_CURTO } from '../../lib/format';
 import { alertaVencido, riscosOrdenados } from '../../lib/plano';
@@ -7,11 +8,16 @@ import { href } from '../../lib/router';
 import type { Municipio } from '../../lib/types';
 import { Cartao } from '../atoms/Cartao';
 
-export function AlertaEstacao({ municipio }: { municipio: Municipio }) {
+export function AlertaEstacao({ municipio, uf }: { municipio: Municipio; uf?: string }) {
   const sazonal = alertaDaRegiao(municipio.regiao);
   if (!sazonal) return null;
   const vencida = alertaVencido(sazonal.alerta.publicadoEm, sazonal.alerta.validadeDias);
   const reforcados = riscosOrdenados(municipio).filter((r) => r.reforcadoPor).map((r) => r.risco);
+  const regional = canaisDefesaCivilPorUf(uf);
+  const linkOperacao = regional.operacaoElNino ?? {
+    rotulo: `Acompanhar na ${regional.orgaoCurto}`,
+    url: regional.portalUrl,
+  };
 
   return (
     <Cartao as="section" aria-labelledby="estacao-titulo" className="flex flex-col gap-2.5">
@@ -28,6 +34,15 @@ export function AlertaEstacao({ municipio }: { municipio: Municipio }) {
           ))}
         </ul>
       )}
+      <a
+        href={linkOperacao.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-mar-forte underline hover:text-mar"
+      >
+        {linkOperacao.rotulo}
+        <ExternalLink aria-hidden size={14} className="flex-none" />
+      </a>
       <p className="flex items-center gap-1 text-xs text-tinta-3">
         {vencida && (
           <>

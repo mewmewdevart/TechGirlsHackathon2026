@@ -21,13 +21,16 @@ export function FolhaImpressao({ plano, cidade, urgencia }: { plano: PlanoFamili
         {cidade} · impresso em {dataLonga(new Date())}
       </p>
       <div className="mt-5 grid gap-5 sm:grid-cols-2 print:grid-cols-2">
-        <Parte titulo="Números de emergência">
+        <Parte titulo="Números de emergência e alertas">
           <ul>
             {NUMEROS_EMERGENCIA.map((n) => (
               <li key={n.numero}>
                 <strong>{n.numero}</strong> {n.nome}
               </li>
             ))}
+            <li>
+              <strong>40199</strong> SMS Defesa Civil (envie seu CEP)
+            </li>
           </ul>
         </Parte>
         <Parte titulo="Contatos">

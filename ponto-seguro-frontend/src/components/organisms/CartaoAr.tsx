@@ -1,7 +1,7 @@
 import { qualidadeDoAr, type Clima } from '../../lib/clima';
 import { cx } from '../../lib/cx';
 import { Cartao } from '../atoms/Cartao';
-import { MedidorAr } from '../atoms/Ilustracoes';
+import { MedidorAr } from '../atoms/MedidorAr';
 
 const COR_NIVEL = { bom: 'text-mato', medio: 'text-mar-forte', ruim: 'text-alerta', perigo: 'text-perigo' };
 

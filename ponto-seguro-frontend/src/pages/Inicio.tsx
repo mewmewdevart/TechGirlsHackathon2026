@@ -45,7 +45,10 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex flex-col gap-5">
           <div className="order-1">
-            <CartaoTempo s={clima} cidade={perfil.endereco.cidade} />
+            <CartaoTempo
+              s={clima}
+              local={perfil.endereco.bairro ? `${perfil.endereco.bairro}, ${perfil.endereco.cidade}` : perfil.endereco.cidade}
+            />
           </div>
           <div className="order-4 lg:order-2">
             <PrevisaoSemana clima={clima.clima} />
@@ -68,9 +71,9 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
           </div>
         </div>
         <aside aria-label="Avisos e alertas" className="flex flex-col gap-4">
-          <CartaoAvisos oficiais={oficiais} cidade={perfil.endereco.cidade} />
+          <CartaoAvisos oficiais={oficiais} cidade={perfil.endereco.cidade} cep={perfil.endereco.cep} uf={perfil.endereco.uf} />
           <CartaoAr clima={clima.clima} />
-          <AlertaEstacao municipio={municipio} />
+          <AlertaEstacao municipio={municipio} uf={perfil.endereco.uf} />
           {podeInstalar && <CartaoInstalar onInstalar={instalar} />}
         </aside>
       </div>

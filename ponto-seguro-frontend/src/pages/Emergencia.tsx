@@ -4,6 +4,7 @@ import { BotaoOuvir } from '../components/molecules/BotaoOuvir';
 import { CartaoPosto } from '../components/molecules/CartaoPosto';
 import { Instrucao } from '../components/molecules/Instrucao';
 import { LinkLista } from '../components/molecules/LinkLista';
+import { CanaisAlertasOficiais } from '../components/organisms/CanaisAlertasOficiais';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { NUMEROS_EMERGENCIA, NUMEROS_INFORMACAO } from '../data/guias';
 import { linkMapa } from '../lib/local';
@@ -68,6 +69,8 @@ export function Emergencia({ municipio, perfil }: { municipio?: Municipio; perfi
           {[...relevantes, ...outros].map((g) => <LinkLista key={g.id} href={href(`guias/${g.id}`)} titulo={g.titulo} />)}
         </ul>
       </section>
+
+      <CanaisAlertasOficiais cep={perfil?.endereco.cep} uf={perfil?.endereco.uf} />
 
       <section aria-labelledby="info" className="flex flex-col gap-3">
         <h2 id="info" className="text-xl">Informação (não é emergência)</h2>

@@ -3,10 +3,13 @@ import type { Contexto } from '../app/contexto';
 import { Botao } from '../components/atoms/Botao';
 import { AreaTexto, Entrada } from '../components/atoms/Campos';
 import { Campo } from '../components/molecules/Campo';
+import { Fonte } from '../components/molecules/Fonte';
 import { BlocoPlano } from '../components/organisms/BlocoPlano';
 import { FolhaImpressao } from '../components/organisms/FolhaImpressao';
 import { ItemFormulario } from '../components/organisms/ItemFormulario';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
+import { REVISADO_EM } from '../data/guias';
+import { URL_PLANO_FAMILIAR_SP } from '../data/spSempreAlerta';
 import { mascaraTelefone, uid } from '../lib/format';
 import { postosPorDistancia } from '../lib/plano';
 import { acoes } from '../lib/store';
@@ -147,6 +150,13 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
             <AreaTexto id="obs" rows={3} value={plano.observacoes} placeholder="Ex.: a avó usa bengala e precisa de ajuda na escada" onChange={(e) => salvar({ observacoes: e.target.value })} />
           </Campo>
         </BlocoPlano>
+
+        <Fonte
+          fontes={['Defesa Civil do Estado de São Paulo, SP Sempre Alerta: Plano familiar de emergência']}
+          revisado={REVISADO_EM}
+          urlOficial={URL_PLANO_FAMILIAR_SP}
+          rotuloOficial="Ver orientação oficial: Plano familiar de emergência (SP Sempre Alerta)"
+        />
       </div>
 
       <FolhaImpressao plano={plano} cidade={municipio.nome} urgencia={urgencia} />

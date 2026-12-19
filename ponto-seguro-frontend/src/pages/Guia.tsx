@@ -1,17 +1,18 @@
 import { Siren } from 'lucide-react';
-import { CenaGuia } from '../components/atoms/Ilustracoes';
+import { ImagemGuia } from '../components/atoms/ImagemGuia';
 import { Fonte } from '../components/molecules/Fonte';
 import { CuidadoSaude } from '../components/organisms/CuidadoSaude';
 import { LigarRapido } from '../components/organisms/LigarRapido';
 import { PassosGuia } from '../components/organisms/PassosGuia';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { GUIAS, guiaPorId, REVISADO_EM } from '../data/guias';
-import { COR_GUIA } from '../lib/aparencia';
+import { orientacaoSpPorGuiaId } from '../data/spSempreAlerta';
 import { href } from '../lib/router';
 import type { Endereco } from '../lib/types';
 
 export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
   const guia = guiaPorId(id);
+  const orientacaoSp = guia ? orientacaoSpPorGuiaId(guia.id) : undefined;
 
   if (!guia) {
     return (
@@ -30,9 +31,7 @@ export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
       subtitulo={guia.resumo}
       voltar="guias"
       ilustracao={
-        <div className="hidden size-28 flex-none place-items-center rounded-3xl sm:grid sm:h-28 sm:w-33" style={{ background: COR_GUIA[guia.id] }}>
-          <CenaGuia id={guia.id} />
-        </div>
+        <ImagemGuia id={guia.id} className="hidden h-28 w-37 rounded-cartao shadow-cartao sm:block" />
       }
     >
       <LigarRapido numeros={guia.ligar} />
@@ -56,7 +55,12 @@ export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
 
       <CuidadoSaude guia={guia} endereco={endereco} />
 
-      <Fonte fontes={guia.fontes} revisado={REVISADO_EM} />
+      <Fonte
+        fontes={guia.fontes}
+        revisado={REVISADO_EM}
+        urlOficial={orientacaoSp?.url}
+        rotuloOficial={orientacaoSp ? `Ver orientação oficial: ${orientacaoSp.titulo} (SP Sempre Alerta)` : undefined}
+      />
 
       <nav aria-label="Outros guias" className="flex flex-col gap-3 print:hidden">
         <h2 className="text-xl">Outros guias</h2>

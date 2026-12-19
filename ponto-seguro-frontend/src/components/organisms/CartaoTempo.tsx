@@ -1,9 +1,9 @@
 import { AlertTriangle, Droplets, RefreshCw, Thermometer, Umbrella, WifiOff, Wind } from 'lucide-react';
-import { descreverTempo, temaAgora, type Clima, type SituacaoClima } from '../../lib/clima';
+import { cenaAgora, descreverTempo, type Clima, type SituacaoClima } from '../../lib/clima';
 import { Botao } from '../atoms/Botao';
 import { IconeRedondo } from '../atoms/IconeRedondo';
 import { IconeTempo } from '../atoms/IconeTempo';
-import { CenaTempo } from '../atoms/Ilustracoes';
+import { FundoTempo } from '../atoms/FundoTempo';
 
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -21,12 +21,12 @@ function atualizadoEm(c: Clima): string {
 
 type Situacao = SituacaoClima & { recarregar: () => void };
 
-function TempoIndisponivel({ s, cidade }: { s: Situacao; cidade: string }) {
+function TempoIndisponivel({ s, local }: { s: Situacao; local: string }) {
   return (
     <section aria-labelledby="tempo-titulo" aria-busy={s.estado === 'carregando'} className="relative h-52 overflow-hidden rounded-cartao bg-areia-3 shadow-cartao">
-      <CenaTempo tema="nublado" />
+      <FundoTempo cena={{ clima: 'nublado', periodo: 'tarde' }} />
       <div className="relative flex h-full flex-col items-start gap-2 p-5">
-        <h2 id="tempo-titulo" className="rounded-full bg-white/85 px-3 py-1 text-sm">Tempo em {cidade}</h2>
+        <h2 id="tempo-titulo" className="rounded-full bg-white/85 px-3 py-1 text-sm">Tempo em {local}</h2>
         {s.estado === 'carregando' ? (
           <p className="inline-flex items-center gap-2 rounded-full bg-white/85 px-3 py-1 text-sm">
             <RefreshCw aria-hidden size={16} className="animate-spin" /> Buscando a previsão…
@@ -54,11 +54,11 @@ const DETALHE_COR = {
   umidade: 'bg-mar-suave text-mar-forte',
 };
 
-export function CartaoTempo({ s, cidade }: { s: Situacao; cidade: string }) {
+export function CartaoTempo({ s, local }: { s: Situacao; local: string }) {
   const c = s.clima;
-  if (!c) return <TempoIndisponivel s={s} cidade={cidade} />;
+  if (!c) return <TempoIndisponivel s={s} local={local} />;
 
-  const tema = temaAgora(c);
+  const cena = cenaAgora(c);
   const { texto } = descreverTempo(c.agora.codigo);
   const hoje = c.dias[0];
   const detalhes = [
@@ -71,9 +71,9 @@ export function CartaoTempo({ s, cidade }: { s: Situacao; cidade: string }) {
   return (
     <section aria-labelledby="tempo-titulo">
       <div className="relative h-50 overflow-hidden rounded-cartao shadow-cartao sm:h-60">
-        <CenaTempo tema={tema} />
+        <FundoTempo cena={cena} />
         <div className="relative flex flex-wrap items-start justify-between gap-2 p-4">
-          <h2 id="tempo-titulo" className="rounded-full bg-white/85 px-3 py-1 text-sm backdrop-blur-sm">Agora em {cidade}</h2>
+          <h2 id="tempo-titulo" className="rounded-full bg-white/85 px-3 py-1 text-sm backdrop-blur-sm">Agora em {local}</h2>
           <span className="rounded-full bg-white/85 px-3 py-1 text-sm font-bold backdrop-blur-sm">{dataHora(c.agora.hora)}</span>
         </div>
       </div>

@@ -247,7 +247,7 @@ describe('navegação em 3 abas', () => {
 });
 
 describe('tempo ao vivo (Open-Meteo)', async () => {
-  const { avisosDoTempo, buscarCoordenadas, converterPrevisao, descreverTempo, nomeDoDia, qualidadeDoAr, temaAgora } = await import('../src/lib/clima');
+  const { avisosDoTempo, buscarCoordenadas, converterPrevisao, descreverTempo, nomeDoDia, qualidadeDoAr, cenaAgora, periodoDoDia } = await import('../src/lib/clima');
 
   const resposta = (dias: Partial<{ codigo: number; max: number; min: number; chuva: number; rajada: number; uv: number; umidade: number }>[]) => ({
     current: { time: '2026-12-18T13:30', temperature_2m: 25, apparent_temperature: 27, relative_humidity_2m: 70, precipitation: 0, weather_code: 3, wind_speed_10m: 8, is_day: 1 },
@@ -269,7 +269,21 @@ describe('tempo ao vivo (Open-Meteo)', async () => {
     expect(descreverTempo(63).tema).toBe('chuva');
     expect(descreverTempo(95).tema).toBe('tempestade');
     const noite = converterPrevisao({ ...resposta([{}]), current: { ...resposta([{}]).current, weather_code: 0, is_day: 0 } }, 'x', null);
-    expect(temaAgora(noite)).toBe('noite');
+    expect(cenaAgora(noite)).toEqual({ clima: 'limpo', periodo: 'noite' });
+  });
+
+  it('escolhe a cena pelo tempo, pela temperatura e pela hora', () => {
+    const agora = (extra: object) => {
+      const r = resposta([{}]);
+      return converterPrevisao({ ...r, current: { ...r.current, is_day: 1, ...extra } }, 'x', null);
+    };
+    expect(periodoDoDia('2026-12-18T09:00', true)).toBe('manha');
+    expect(periodoDoDia('2026-12-18T15:00', true)).toBe('tarde');
+    expect(periodoDoDia('2026-12-18T15:00', false)).toBe('noite');
+    expect(cenaAgora(agora({ time: '2026-12-18T14:00', weather_code: 0, temperature_2m: 35 }))).toEqual({ clima: 'calor', periodo: 'tarde' });
+    expect(cenaAgora(agora({ time: '2026-12-18T07:00', weather_code: 3, temperature_2m: 9 }))).toEqual({ clima: 'frio', periodo: 'manha' });
+    expect(cenaAgora(agora({ time: '2026-12-18T10:00', weather_code: 63, temperature_2m: 35 })).clima).toBe('chuva');
+    expect(cenaAgora(agora({ time: '2026-12-18T16:00', weather_code: 95 })).clima).toBe('tempestade');
   });
 
   it('dá nome aos dias a partir da data da cidade', () => {
@@ -383,5 +397,21 @@ describe('saúde depois do desastre', async () => {
   it('a pesquisa encontra os cuidados com a saúde', () => {
     expect(buscar('leptospirose').some((r) => r.rota === 'guias/enchente')).toBe(true);
     expect(buscar('vacinacao').some((r) => r.rota === 'kit')).toBe(true);
+  });
+});
+
+describe('coordenadas por CEP', async () => {
+  const { buscarCoordenadasPorCep } = await import('../src/lib/clima');
+
+  it('retorna latitude e longitude da BrasilAPI v2 quando disponíveis', async () => {
+    const fetcher = (async () =>
+      new Response(JSON.stringify({ location: { coordinates: { latitude: '-23.5891', longitude: '-46.5123' } } }), { status: 200 })) as typeof fetch;
+    await expect(buscarCoordenadasPorCep('03923-106', fetcher)).resolves.toEqual({ lat: -23.5891, lng: -46.5123 });
+  });
+
+  it('retorna null quando o CEP é inválido ou não traz coordenadas', async () => {
+    const semCoords = (async () => new Response(JSON.stringify({ location: { coordinates: {} } }), { status: 200 })) as typeof fetch;
+    await expect(buscarCoordenadasPorCep('123', semCoords)).resolves.toBeNull();
+    await expect(buscarCoordenadasPorCep('03923106', semCoords)).resolves.toBeNull();
   });
 });

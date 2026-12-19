@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import type { Guia } from '../../data/guias';
 import { COR_GUIA } from '../../lib/aparencia';
 import { href } from '../../lib/router';
-import { CenaGuia } from '../atoms/Ilustracoes';
+import { ImagemGuia } from '../atoms/ImagemGuia';
 
 export function CartaoGuia({ guia }: { guia: Guia }) {
   return (
@@ -19,7 +19,7 @@ export function CartaoGuia({ guia }: { guia: Guia }) {
             Ver o que fazer <ChevronRight aria-hidden size={16} />
           </span>
         </span>
-        <CenaGuia id={guia.id} />
+        <ImagemGuia id={guia.id} className="h-22 w-28 shadow-cartao" />
       </a>
     </li>
   );

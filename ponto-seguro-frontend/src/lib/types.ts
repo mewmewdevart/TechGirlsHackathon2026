@@ -60,6 +60,7 @@ export interface Perfil {
   regiao: Regiao;
   municipioId?: string;
   coords?: { lat: number; lng: number };
+  coordsPorCep?: boolean;
   pessoas: number;
   membros: Partial<Record<MembroTipo, number>>;
   areaDeRisco: 'sim' | 'nao' | 'nao-sei';

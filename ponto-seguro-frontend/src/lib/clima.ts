@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useSyncExternalStore } from 'react';
 import { atualizar } from './store';
-import { UFS, localDoPerfil } from './local';
+import { UFS, ehExemplo, localDoPerfil, soDigitos } from './local';
 import { bairroDoPerfil } from './plano';
 import type { Perfil } from './types';
 import type { GuiaId } from '../data/guias';
@@ -59,11 +59,23 @@ export function descreverTempo(codigo: number): { texto: string; tema: Tema } {
   return { texto: 'Tempo variável', tema: 'nublado' };
 }
 
-export function temaAgora(c: Clima): Tema {
+export type ClimaCena = 'limpo' | 'nublado' | 'chuva' | 'tempestade' | 'calor' | 'frio';
+export type Periodo = 'manha' | 'tarde' | 'noite';
+export type Cena = { clima: ClimaCena; periodo: Periodo };
+
+export function periodoDoDia(hora: string, dia: boolean): Periodo {
+  if (!dia) return 'noite';
+  return Number(hora.slice(11, 13)) < 12 ? 'manha' : 'tarde';
+}
+
+export function cenaAgora(c: Clima): Cena {
   const { tema } = descreverTempo(c.agora.codigo);
-  if (!c.agora.dia && (tema === 'sol' || tema === 'nublado')) return 'noite';
-  if (tema === 'sol' && c.agora.temp <= 8) return 'frio';
-  return tema;
+  const periodo = periodoDoDia(c.agora.hora, c.agora.dia);
+  const seco = tema === 'sol' || tema === 'nublado';
+  if (tema === 'frio' || (seco && c.agora.temp <= 12)) return { clima: 'frio', periodo };
+  if (seco && (c.agora.temp >= 32 || c.agora.sensacao >= 34)) return { clima: 'calor', periodo };
+  if (tema === 'sol' || tema === 'noite') return { clima: 'limpo', periodo };
+  return { clima: tema, periodo };
 }
 
 export function qualidadeDoAr(aqi: number): { texto: string; nivel: 'bom' | 'medio' | 'ruim' | 'perigo' } {
@@ -220,6 +232,21 @@ export function converterPrevisao(j: RespostaPrevisao, chave: string, ar: Clima[
 
 const sem = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
+export async function buscarCoordenadasPorCep(cep: string, fetcher: typeof fetch = fetch): Promise<Coordenadas | null> {
+  const d = soDigitos(cep);
+  if (d.length !== 8) return null;
+  try {
+    const resp = await fetcher(`https://brasilapi.com.br/api/cep/v2/${d}`);
+    if (!resp.ok) return null;
+    const j = (await resp.json()) as { location?: { coordinates?: { latitude?: string | number; longitude?: string | number } } };
+    const lat = Number(j.location?.coordinates?.latitude);
+    const lng = Number(j.location?.coordinates?.longitude);
+    return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function buscarCoordenadas(cidade: string, uf: string, fetcher: typeof fetch = fetch): Promise<Coordenadas | null> {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cidade)}&count=10&language=pt&countryCode=BR`;
   const resp = await fetcher(url);
@@ -291,9 +318,10 @@ const definir = (s: SituacaoClima) => {
 async function carregar(perfil: Perfil, forcar = false) {
   try {
     let coords = coordenadasConhecidas(perfil);
-    const alvo = coords ? chaveDe(coords) : `${perfil.endereco.cidade}|${perfil.endereco.uf}`;
+    const precisaCep = Boolean(perfil.endereco.cep && !perfil.coordsPorCep && !ehExemplo(perfil));
+    const alvo = coords && !precisaCep ? chaveDe(coords) : `${perfil.endereco.cep}|${perfil.endereco.cidade}|${perfil.endereco.uf}`;
     const cache = situacao.clima;
-    const mesmoLugar = cache && coords && cache.chave === chaveDe(coords);
+    const mesmoLugar = cache && coords && !precisaCep && cache.chave === chaveDe(coords);
     if (!forcar && mesmoLugar && Date.now() - new Date(cache.buscadoEm).getTime() < VALIDADE_MS) {
       definir({ estado: 'pronto', clima: cache });
       return;
@@ -302,11 +330,14 @@ async function carregar(perfil: Perfil, forcar = false) {
     buscandoPara = alvo;
     definir({ estado: 'carregando', clima: mesmoLugar ? cache : null });
     if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new TypeError('offline');
-    if (!coords) {
-      coords = await buscarCoordenadas(perfil.endereco.cidade, perfil.endereco.uf);
+    if (!coords || precisaCep) {
+      const doCep = perfil.endereco.cep && !ehExemplo(perfil) ? await buscarCoordenadasPorCep(perfil.endereco.cep) : null;
+      if (doCep) coords = doCep;
+      else if (!coords) coords = await buscarCoordenadas(perfil.endereco.cidade, perfil.endereco.uf);
       if (!coords) throw new Error('cidade');
       const achadas = coords;
-      atualizar((e) => (e.perfil ? { ...e, perfil: { ...e.perfil, coords: achadas } } : e));
+      const marcouCep = Boolean(perfil.endereco.cep && !ehExemplo(perfil));
+      atualizar((e) => (e.perfil ? { ...e, perfil: { ...e.perfil, coords: achadas, ...(marcouCep ? { coordsPorCep: true } : {}) } } : e));
     }
     const clima = await buscarClima(coords);
     semFalhar(() => localStorage.setItem(CHAVE_CACHE, JSON.stringify(clima)));
@@ -329,7 +360,9 @@ export function useClima(perfil: Perfil | null): SituacaoClima & { recarregar: (
     () => situacao,
     () => situacao,
   );
-  const lugar = perfil ? `${perfil.endereco.cidade}|${perfil.endereco.uf}|${perfil.municipioId ?? ''}|${perfil.coords ? chaveDe(perfil.coords) : ''}` : '';
+  const lugar = perfil
+    ? `${perfil.endereco.cep}|${perfil.endereco.cidade}|${perfil.endereco.uf}|${perfil.municipioId ?? ''}|${perfil.coords ? chaveDe(perfil.coords) : ''}|${perfil.coordsPorCep ? '1' : '0'}`
+    : '';
   const buscar = useEffectEvent((forcar: boolean) => {
     if (perfil) void carregar(perfil, forcar);
   });

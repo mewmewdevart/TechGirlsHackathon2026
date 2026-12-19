@@ -36,7 +36,7 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 ### 2. As três abas
 | Aba | O que tem |
 |---|---|
-| **Minha casa** | **Tempo ao vivo da cidade**: uma paisagem ilustrada muda conforme o céu (sol, noite, nuvens, chuva, temporal, frio) e mostra temperatura, sensação, chuva, vento e umidade. Abaixo, a previsão de **8 dias**. Na lateral, os **avisos dos próximos dias** (chuva forte, temporal, ventania, calor, frio, ar seco, sol extremo, ar poluído), cada um levando ao guia certo, e a **qualidade do ar**. Também traz o resumo da casa, o progresso, a missão da semana, o alerta do momento e os riscos mais comuns da região. Também dá acesso a três partes do plano: **Passos** (tarefas com prazo), **Mochila de emergência** (quantidades calculadas pelo número de pessoas) e **Plano familiar de emergência** (contatos, pontos de encontro e quem cuida de quem, para imprimir). |
+| **Minha casa** | **Tempo ao vivo da cidade**: uma ilustração com a Capi muda conforme o tempo (céu limpo, nublado, chuva, temporal, calor, frio) e a hora do dia (manhã, tarde, noite), num total de 18 cenas e mostra temperatura, sensação, chuva, vento e umidade. Abaixo, a previsão de **8 dias**. Na lateral, os **avisos dos próximos dias** (chuva forte, temporal, ventania, calor, frio, ar seco, sol extremo, ar poluído), cada um levando ao guia certo, e a **qualidade do ar**. Também traz o resumo da casa, o progresso, a missão da semana, o alerta do momento e os riscos mais comuns da região. Também dá acesso a três partes do plano: **Passos** (tarefas com prazo), **Mochila de emergência** (quantidades calculadas pelo número de pessoas) e **Plano familiar de emergência** (contatos, pontos de encontro e quem cuida de quem, para imprimir). |
 | **O que fazer** | Guias de enchente, temporal, deslizamento, calor, frio, seca, queimadas, dengue e falta de energia. Cada um explica o que fazer **antes, durante e depois** e lista os **sinais de alerta** que pedem socorro imediato. Os guias abrem mesmo sem plano criado. |
 | **Emergência** | Abre sempre, mesmo sem plano. Tem os números 192, 193, 199 e 190 em botões grandes e links para procurar **posto de saúde, UPA 24h e abrigos perto do CEP** no mapa. |
 
@@ -94,7 +94,7 @@ Os nomes e a estrutura dos guias seguem as orientações da Defesa Civil de São
 
 ### Visual e acessibilidade
 - Fonte **Atkinson Hyperlegible Next**, criada pelo Braille Institute para ser fácil de ler por pessoas com baixa visão.
-- Identidade acolhedora: fundo areia, cartões brancos com cantos de 18 px e sombra suave, verde-azulado como cor principal, pêssego para a missão da semana e vermelho só para emergência. Paisagem ilustrada no cartão do tempo e uma cena para cada guia, todas em SVG.
+- Identidade acolhedora: fundo areia, cartões brancos com cantos de 6 px e sombra suave, índigo como cor principal, oliva e dourado de apoio e vermelho só para emergência. As 18 cenas do cartão do tempo e as 12 cenas dos guias são ilustrações flat geradas na paleta do projeto e salvas em WebP (cerca de 380 KB no total, guardadas para uso offline). Só o logo é SVG.
 - Os tokens (cores, raios, sombras, fonte e animações) ficam em `src/styles/index.css`, no bloco `@theme` do Tailwind.
 - HTML semântico, link "pular para o conteúdo", `fieldset` e `legend` nas perguntas e `aria-pressed` nos botões de escolha.
 - Áreas de toque com pelo menos 44 px, foco visível e contraste AA.
@@ -112,7 +112,7 @@ ponto-seguro-frontend/
 ├── src/
 │   ├── app/                    App (rotas) e o tipo do contexto das telas
 │   ├── components/
-│   │   ├── atoms/              Botao, BotaoIcone, Cartao, Selo, Campos, Checar, BarraProgresso, Dialogo, Mascote, Ilustracoes…
+│   │   ├── atoms/              Botao, BotaoIcone, Cartao, Selo, Campos, Checar, BarraProgresso, Dialogo, Mascote, FundoTempo, ImagemGuia, MedidorAr…
 │   │   ├── molecules/          BotaoOuvir, Fala, Campo, Contador, Segmentado, TarefaItem, ItemKit, CartaoGuia, BotaoStatus…
 │   │   ├── organisms/          Cabecalho, PainelBusca, CartaoTempo, PrevisaoSemana, PassosGuia, CategoriaKit, FolhaImpressao…
 │   │   └── templates/          ModeloApp (cabeçalho, navegação e avisos) e ModeloPagina (título, voltar e ações)

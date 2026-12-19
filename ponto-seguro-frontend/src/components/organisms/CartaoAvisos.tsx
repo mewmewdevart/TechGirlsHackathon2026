@@ -2,13 +2,16 @@ import { ShieldCheck } from 'lucide-react';
 import type { AlertaOficial, SituacaoInmet } from '../../lib/inmet';
 import { Cartao } from '../atoms/Cartao';
 import { CartaoAlertaOficial } from '../molecules/CartaoAlertaOficial';
+import { CanaisAlertasOficiais } from './CanaisAlertasOficiais';
 
 type Props = {
   oficiais: { estado: SituacaoInmet['estado']; alertas: AlertaOficial[] };
   cidade: string;
+  cep?: string;
+  uf?: string;
 };
 
-export function CartaoAvisos({ oficiais, cidade }: Props) {
+export function CartaoAvisos({ oficiais, cidade, cep, uf }: Props) {
   const temOficiais = oficiais.alertas.length > 0;
 
   return (
@@ -35,10 +38,7 @@ export function CartaoAvisos({ oficiais, cidade }: Props) {
         </p>
       )}
 
-      <p className="text-xs text-tinta-3">
-        Fonte oficial: INMET. Em emergência, ligue <strong className="text-tinta">199</strong> ou <strong className="text-tinta">193</strong>, ou envie seu CEP por SMS para{' '}
-        <strong className="text-tinta">40199</strong>.
-      </p>
+      <CanaisAlertasOficiais cep={cep} uf={uf} compacto />
     </Cartao>
   );
 }
