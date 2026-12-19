@@ -51,14 +51,14 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
       )}
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="flex flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5">
           <div className="order-1">
             <CartaoTempo
               s={clima}
               local={perfil.endereco.bairro ? `${perfil.endereco.bairro}, ${perfil.endereco.cidade}` : perfil.endereco.cidade}
             />
           </div>
-          <div className="order-4 lg:order-2">
+          <div className="order-4 min-w-0 lg:order-2">
             <PrevisaoSemana clima={clima.clima} carregando={clima.estado === 'carregando'} />
           </div>
           {missao && !missaoFeita && (

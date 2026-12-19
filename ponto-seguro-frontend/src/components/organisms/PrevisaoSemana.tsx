@@ -8,7 +8,7 @@ const SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 function SemanaCarregando() {
   return (
     <Carregando texto="Carregando a previsão dos próximos dias…">
-      <ul className="relative -mx-4 flex gap-4 overflow-hidden px-4 pt-1 pb-3 sm:mx-auto sm:w-fit sm:max-w-full sm:px-0">
+      <ul className="relative mx-auto flex w-fit max-w-full gap-4 overflow-hidden pt-1 pb-3">
         {Array.from({ length: 8 }, (_, i) => (
           <li key={i} className="flex min-w-19 flex-none flex-col items-center gap-2 rounded-md border border-borda/80 bg-white px-2 py-3 shadow-cartao">
             <Osso className="h-4 w-10" />
@@ -29,9 +29,9 @@ export function PrevisaoSemana({ clima, carregando }: { clima: Clima | null; car
   const dias = clima.dias.filter((d) => d.data >= hoje);
   if (!dias.length) return null;
   return (
-    <section aria-labelledby="dias-titulo">
+    <section aria-labelledby="dias-titulo" className="min-w-0">
       <h2 id="dias-titulo" className="sr-only">Previsão para 8 dias</h2>
-      <ol className="relative -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pt-1 pb-3 sm:mx-auto sm:w-fit sm:max-w-full sm:px-0">
+      <ol className="relative mx-auto flex w-fit max-w-full snap-x gap-4 overflow-x-auto pt-1 pb-3">
         {dias.map((d) => {
           const nome = nomeDoDia(d.data, hoje);
           const rotulo = nome === 'hoje' ? 'Hoje' : nome === 'amanhã' ? 'Amanhã' : SEMANA[new Date(`${d.data}T12:00:00`).getDay()];
