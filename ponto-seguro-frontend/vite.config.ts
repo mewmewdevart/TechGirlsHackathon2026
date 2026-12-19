@@ -61,7 +61,7 @@ export default defineConfig(({ mode }) => ({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
       manifest: {
-        name: 'Ponto Seguro — o plano da sua família para desastres',
+        name: 'Ponto Seguro — Calma, nós temos um plano.',
         short_name: 'Ponto Seguro',
         description:
           'Prepare sua família com antecedência para enchente, deslizamento, vendaval, calor, frio, seca e queimadas. Funciona sem internet.',
