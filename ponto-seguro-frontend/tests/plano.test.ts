@@ -300,7 +300,8 @@ describe('tempo ao vivo (Open-Meteo)', async () => {
     const c = converterPrevisao(resposta([{}, { max: 36 }, { chuva: 62 }]), 'x', { aqi: 120, pm25: 40 });
     const avisos = avisosDoTempo(c);
     expect(avisos.map((a) => a.id)).toEqual(['chuva', 'ar', 'calor']);
-    expect(avisos[0]).toMatchObject({ nivel: 'perigo', guia: 'enchente', titulo: 'Chuva forte dom: 62 mm' });
+    expect(avisos[0]).toMatchObject({ nivel: 'perigo', guia: 'enchente', titulo: 'Chuva forte dom' });
+    expect(avisos[0].texto).toContain('62 mm');
     expect(avisos[2]).toMatchObject({ guia: 'calor', titulo: 'Calor extremo amanhã: 36°C' });
     expect(avisos[1].guia).toBe('fumaca');
   });
