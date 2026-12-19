@@ -41,7 +41,8 @@ export function useEnderecoPorCep(inicial?: Endereco) {
     }
   };
 
-  const mudarCampo = (campo: keyof Endereco, valor: string) => setEndereco((e) => ({ ...e, [campo]: valor }));
+  const mudarCampo = (campo: keyof Endereco, valor: string) =>
+    setEndereco((e) => ({ ...e, [campo]: valor, ...(campo === 'cidade' || campo === 'uf' ? { ibge: undefined } : {}) }));
 
   return {
     cep,

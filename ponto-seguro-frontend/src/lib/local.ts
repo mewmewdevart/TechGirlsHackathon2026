@@ -117,13 +117,13 @@ export async function buscarCep(cep: string, fetcher: typeof fetch = fetch): Pro
   try {
     const resp = await fetcher(`https://viacep.com.br/ws/${d}/json/`);
     if (!resp.ok) return { ok: false, motivo: resp.status === 400 ? 'invalido' : 'sem-conexao' };
-    const j = (await resp.json()) as { erro?: unknown; logradouro?: string; bairro?: string; localidade?: string; uf?: string };
+    const j = (await resp.json()) as { erro?: unknown; logradouro?: string; bairro?: string; localidade?: string; uf?: string; ibge?: string };
     const regiao = j.uf ? regiaoDaUf(j.uf) : undefined;
     if (j.erro || !j.localidade || !regiao) return { ok: false, motivo: 'nao-encontrado' };
     return {
       ok: true,
       regiao,
-      endereco: { cep: d, rua: j.logradouro ?? '', bairro: j.bairro ?? '', cidade: j.localidade, uf: j.uf!.toUpperCase() },
+      endereco: { cep: d, rua: j.logradouro ?? '', bairro: j.bairro ?? '', cidade: j.localidade, uf: j.uf!.toUpperCase(), ibge: j.ibge },
     };
   } catch {
     return { ok: false, motivo: 'sem-conexao' };

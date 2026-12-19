@@ -52,6 +52,7 @@ export interface Endereco {
   bairro: string;
   cidade: string;
   uf: string;
+  ibge?: string;
 }
 
 export interface Perfil {
