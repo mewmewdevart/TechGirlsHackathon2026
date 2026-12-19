@@ -19,7 +19,7 @@ function Navegacao({ atual }: { atual: Aba }) {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-[26px] bg-white p-1.5 shadow-flutuante lg:static lg:inset-auto lg:rounded-full lg:shadow-cartao print:hidden"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 p-1.5 lg:static lg:inset-auto  print:hidden"
     >
       <ul className="grid grid-cols-3 gap-1">
         {NAV.map(({ rota, rotulo, icone: Icone }) => {
@@ -31,9 +31,9 @@ function Navegacao({ atual }: { atual: Aba }) {
                 href={href(rota)}
                 aria-current={ativo ? 'page' : undefined}
                 className={cx(
-                  'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[20px] px-2 text-xs font-bold no-underline transition lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-full lg:px-5 lg:text-sm',
+                  'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[6px] px-2 text-xs font-bold no-underline transition lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-[6px] lg:px-5 lg:text-sm',
                   ativo && sos && 'bg-perigo text-white',
-                  ativo && !sos && 'bg-noite text-white',
+                  ativo && !sos && 'bg-mar text-white',
                   !ativo && sos && 'text-perigo hover:bg-perigo-suave',
                   !ativo && !sos && 'text-tinta-2 hover:bg-areia-2',
                 )}
@@ -54,8 +54,8 @@ export function Cabecalho({ rota, local, perfil }: { rota: Rota; local?: string;
   const busca = useRef<HTMLDialogElement>(null);
 
   return (
-    <header className="sticky top-0 z-30 bg-areia print:hidden">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-borda/70 before:absolute before:inset-0 before:-z-10 before:bg-areia/95 before:backdrop-blur-xs print:hidden">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6 ">
         <div className="min-w-0 flex-1 lg:flex-none">
           <Marca local={local} />
         </div>

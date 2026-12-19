@@ -9,8 +9,8 @@ export function DiaPrevisao({ dia, rotulo, hoje }: { dia: Dia; rotulo: string; h
     <li
       title={`${rotulo}: ${texto}`}
       className={cx(
-        'relative flex min-w-19 flex-none snap-start flex-col items-center gap-1 rounded-2xl px-2 py-3 text-center shadow-cartao',
-        hoje ? 'bg-noite text-white' : 'bg-white text-tinta',
+        'relative flex min-w-19 flex-none snap-start flex-col items-center gap-1 rounded-md px-2 py-3 text-center shadow-cartao',
+        hoje ? 'bg-mar text-white' : 'border border-borda/80 bg-white text-tinta',
       )}
     >
       <span className="text-sm font-bold">{rotulo}</span>
@@ -21,7 +21,7 @@ export function DiaPrevisao({ dia, rotulo, hoje }: { dia: Dia; rotulo: string; h
       <span className="text-sm">
         <strong>{Math.round(dia.max)}°</strong> <span className={hoje ? 'text-white/75' : 'text-tinta-3'}>{Math.round(dia.min)}°</span>
       </span>
-      <span className={cx('inline-flex items-center gap-0.5 text-xs font-bold', dia.chuvaProb >= 60 ? (hoje ? 'text-sky-200' : 'text-sky-700') : hoje ? 'text-white/75' : 'text-tinta-3')}>
+      <span className={cx('inline-flex items-center gap-0.5 text-xs font-bold', dia.chuvaProb >= 60 ? (hoje ? 'text-pessego' : 'text-mar-forte') : hoje ? 'text-white/80' : 'text-tinta-3')}>
         <Droplets aria-hidden size={11} /> {dia.chuvaProb}%
       </span>
     </li>

@@ -33,7 +33,7 @@ function TempoIndisponivel({ s, cidade }: { s: Situacao; cidade: string }) {
           </p>
         ) : (
           <>
-            <p className="inline-flex items-center gap-2 rounded-2xl bg-white/90 px-3 py-2 text-sm">
+            <p className="inline-flex items-center gap-2 rounded-md bg-white/90 px-3 py-2 text-sm">
               {s.estado === 'offline' ? <WifiOff aria-hidden size={16} /> : <AlertTriangle aria-hidden size={16} />}
               {s.estado === 'offline' ? 'Sem internet. Seu plano funciona normalmente.' : 'Não deu para buscar a previsão agora.'}
             </p>
@@ -48,10 +48,10 @@ function TempoIndisponivel({ s, cidade }: { s: Situacao; cidade: string }) {
 }
 
 const DETALHE_COR = {
-  sensacao: 'bg-pessego text-noite',
-  chuva: 'bg-sky-100 text-sky-800',
-  vento: 'bg-mar-suave text-mar-forte',
-  umidade: 'bg-indigo-100 text-indigo-800',
+  sensacao: 'bg-pessego-suave text-alerta',
+  chuva: 'bg-ceu-suave text-ceu',
+  vento: 'bg-mato-suave text-mato',
+  umidade: 'bg-mar-suave text-mar-forte',
 };
 
 export function CartaoTempo({ s, cidade }: { s: Situacao; cidade: string }) {

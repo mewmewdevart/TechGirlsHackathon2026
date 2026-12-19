@@ -11,7 +11,7 @@ export function ListaAvisos({ avisos }: { avisos: AvisoTempo[] }) {
           <a
             href={href(`guias/${a.guia}`)}
             className={cx(
-              'flex items-start gap-3 rounded-2xl px-3.5 py-3 text-tinta no-underline transition hover:brightness-97',
+              'flex items-start gap-3 rounded-md px-3.5 py-3 text-tinta no-underline transition hover:brightness-97',
               a.nivel === 'perigo' ? 'bg-perigo-suave [&>svg:first-child]:text-perigo' : 'bg-alerta-suave [&>svg:first-child]:text-alerta',
             )}
           >

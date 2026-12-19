@@ -3,7 +3,7 @@ import { cx } from '../../lib/cx';
 import { Cartao } from '../atoms/Cartao';
 import { MedidorAr } from '../atoms/Ilustracoes';
 
-const COR_NIVEL = { bom: 'text-mato', medio: 'text-alerta', ruim: 'text-laranja', perigo: 'text-perigo' };
+const COR_NIVEL = { bom: 'text-mato', medio: 'text-mar-forte', ruim: 'text-alerta', perigo: 'text-perigo' };
 
 export function CartaoAr({ clima }: { clima: Clima | null }) {
   if (!clima?.ar) return null;

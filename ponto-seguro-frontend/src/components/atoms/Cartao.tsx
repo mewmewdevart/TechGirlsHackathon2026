@@ -10,5 +10,5 @@ type Props<T extends ElementType> = {
 
 export function Cartao<T extends ElementType = 'div'>({ as, espaco = 'normal', className, ...resto }: Props<T>) {
   const Tag: ElementType = as ?? 'div';
-  return <Tag className={cx('rounded-cartao bg-white shadow-cartao print:shadow-none', ESPACOS[espaco], className)} {...resto} />;
+  return <Tag className={cx('rounded-cartao border border-borda/80 bg-white shadow-cartao print:border-borda print:shadow-none', ESPACOS[espaco], className)} {...resto} />;
 }

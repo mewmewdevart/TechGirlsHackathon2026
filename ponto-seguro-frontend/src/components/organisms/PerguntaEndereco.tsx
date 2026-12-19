@@ -49,7 +49,7 @@ export function PerguntaEndereco({ estado }: { estado: ReturnType<typeof useEnde
       <div id="cep-status" aria-live="polite">
         {busca === 'buscando' && <p className="text-tinta-2">Procurando o endereço…</p>}
         {achou && (
-          <div className="flex items-center gap-3 rounded-2xl bg-mar-suave p-3">
+          <div className="flex items-center gap-3 rounded-md bg-mar-suave p-3">
             <MapPin aria-hidden size={20} className="flex-none text-mar-forte" />
             <span className="flex min-w-0 flex-1 flex-col">
               <strong>{enderecoCurto(endereco)}</strong>
@@ -61,7 +61,7 @@ export function PerguntaEndereco({ estado }: { estado: ReturnType<typeof useEnde
           </div>
         )}
         {MENSAGEM[busca] && (
-          <p className="flex items-start gap-2 rounded-2xl bg-alerta-suave px-3 py-2.5 text-sm">
+          <p className="flex items-start gap-2 rounded-md bg-alerta-suave px-3 py-2.5 text-sm">
             {busca === 'sem-conexao' && <WifiOff aria-hidden size={16} className="mt-0.5 flex-none" />} {MENSAGEM[busca]}
           </p>
         )}

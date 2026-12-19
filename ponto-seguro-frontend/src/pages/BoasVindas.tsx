@@ -33,7 +33,7 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
   const [erro, setErro] = useState('');
 
   useEffect(() => {
-    document.title = editando ? 'Mudar respostas · Meu Ponto Seguro' : 'Meu Ponto Seguro · Prepare sua família';
+    document.title = editando ? 'Mudar respostas · Ponto Seguro' : 'Ponto Seguro · Prepare sua família';
   }, [editando]);
 
   const alternarMembro = (tipo: MembroTipo) =>
@@ -85,6 +85,7 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
             <p className="font-bold text-mar-forte">Oi! Eu sou a Capi</p>
             <h1 tabIndex={-1} className="text-[clamp(1.6rem,5vw,2rem)] outline-none">Vamos preparar sua casa?</h1>
             <p className="text-lg text-tinta-2">Responda 3 perguntas. Em 1 minuto você recebe o plano da sua família para enchente, calor, frio e outros perigos.</p>
+            <p className="font-bold text-tinta">Os alertas avisam quando o perigo chega. Aqui você prepara a sua família antes.</p>
           </div>
         </div>
       )}
@@ -118,7 +119,7 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
       </BlocoPergunta>
 
       {erro && (
-        <p role="alert" className="rounded-2xl bg-perigo-suave px-4 py-3 font-bold text-perigo-forte">
+        <p role="alert" className="rounded-md bg-perigo-suave px-4 py-3 font-bold text-perigo-forte">
           {erro}
         </p>
       )}

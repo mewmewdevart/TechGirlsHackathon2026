@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import type { Contexto } from '../app/contexto';
-import { Mascote } from '../components/atoms/Mascote';
 import { AvisoSaude } from '../components/molecules/AvisoSaude';
 import { PilulaCep } from '../components/molecules/PilulaCep';
 import { AlertaEstacao } from '../components/organisms/AlertaEstacao';
@@ -11,18 +10,12 @@ import { CartaoTempo } from '../components/organisms/CartaoTempo';
 import { MissaoSemana } from '../components/organisms/MissaoSemana';
 import { PrevisaoSemana } from '../components/organisms/PrevisaoSemana';
 import { ResumoCasa } from '../components/organisms/ResumoCasa';
-import { avisosDoTempo, useClima } from '../lib/clima';
+import { useAlertasDaCasa } from '../hooks/useAlertasDaCasa';
+import { useClima } from '../lib/clima';
 import { useInstalar, useTituloPagina } from '../lib/hooks';
 import { ehExemplo } from '../lib/local';
 import { gerarKit, gerarTarefas, pendenciasPlano, pessoasNaCasa, semanaDe } from '../lib/plano';
 import { acoes } from '../lib/store';
-
-function saudacao(): string {
-  const h = new Date().getHours();
-  return h < 12 ? 'Bom dia!' : h < 18 ? 'Boa tarde!' : 'Boa noite!';
-}
-
-const dataDeHoje = () => new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
 
 export function Inicio({ estado, perfil, municipio }: Contexto) {
   useTituloPagina('Minha casa');
@@ -34,7 +27,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
   const pessoas = pessoasNaCasa(perfil);
   const { podeInstalar, instalar } = useInstalar();
   const clima = useClima(perfil);
-  const avisos = clima.clima ? avisosDoTempo(clima.clima) : [];
+  const oficiais = useAlertasDaCasa(perfil);
 
   const semana = semanaDe();
   const salva = estado.missao;
@@ -47,16 +40,6 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h1 tabIndex={-1} className="text-[clamp(1.7rem,5vw,2.2rem)] outline-none">{saudacao()}</h1>
-          <p className="text-tinta-2 first-letter:uppercase">{dataDeHoje()}</p>
-        </div>
-        <span className="grid size-18 flex-none place-items-center overflow-hidden rounded-full bg-pessego shadow-cartao">
-          <Mascote pose="oi" tamanho={64} />
-        </span>
-      </div>
-
       <PilulaCep endereco={perfil.endereco} pessoas={pessoas} exemplo={ehExemplo(perfil)} />
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -85,7 +68,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
           </div>
         </div>
         <aside aria-label="Avisos e alertas" className="flex flex-col gap-4">
-          <CartaoAvisos s={clima} avisos={avisos} />
+          <CartaoAvisos oficiais={oficiais} cidade={perfil.endereco.cidade} />
           <CartaoAr clima={clima.clima} />
           <AlertaEstacao municipio={municipio} />
           {podeInstalar && <CartaoInstalar onInstalar={instalar} />}

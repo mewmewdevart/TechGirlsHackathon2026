@@ -3,7 +3,7 @@ import { cx } from '../../lib/cx';
 import { fecharToast, pausarToast, retomarToast, type Toast } from '../../lib/toast';
 
 const ICONE = { sucesso: CheckCircle2, info: Info, erro: AlertCircle };
-const COR = { sucesso: 'text-emerald-300', info: 'text-sky-300', erro: 'text-red-300' };
+const COR = { sucesso: 'text-oliva', info: 'text-dourado', erro: 'text-perigo-suave' };
 
 export function ItemToast({ toast }: { toast: Toast }) {
   const Icone = ICONE[toast.tipo];
@@ -15,7 +15,7 @@ export function ItemToast({ toast }: { toast: Toast }) {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) retomarToast(toast.id);
       }}
-      className="pointer-events-auto flex w-full animate-subir items-center gap-3 rounded-2xl bg-noite py-2 pr-2 pl-4 text-white shadow-flutuante"
+      className="pointer-events-auto flex w-full animate-subir items-center gap-3 rounded-md bg-noite py-2 pr-2 pl-4 text-white shadow-flutuante"
     >
       <Icone aria-hidden size={20} className={cx('flex-none', COR[toast.tipo])} />
       <span className="flex-1 py-1.5 text-sm">{toast.texto}</span>

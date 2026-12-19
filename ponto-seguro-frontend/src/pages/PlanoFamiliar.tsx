@@ -98,7 +98,7 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
             <button
               type="button"
               onClick={() => salvar({ pontoLonge: `${abrigo.nome} — ${abrigo.endereco}` })}
-              className="flex items-center justify-between gap-3 rounded-2xl bg-mar-suave px-4 py-3 text-left text-mar-forte hover:bg-mar-borda/50"
+              className="flex items-center justify-between gap-3 rounded-md bg-mar-suave px-4 py-3 text-left text-mar-forte hover:bg-mar-borda/50"
             >
               <span>
                 Sugestão: usar o abrigo mais perto, <strong>{abrigo.nome}</strong>

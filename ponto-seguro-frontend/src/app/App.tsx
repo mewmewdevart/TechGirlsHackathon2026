@@ -51,7 +51,7 @@ export function App() {
     kit: () => <Mochila {...ctx} />,
     plano: () => <PlanoFamiliar {...ctx} />,
     guias: () => <Guias municipio={municipio} />,
-    guia: () => (rota.nome === 'guia' ? <Guia id={rota.id} /> : null),
+    guia: () => (rota.nome === 'guia' ? <Guia id={rota.id} endereco={perfil.endereco} /> : null),
     ajustes: () => <Ajustes {...ctx} />,
   } as const;
   const pagina = rota.nome in paginas ? paginas[rota.nome as keyof typeof paginas]() : <Inicio {...ctx} />;

@@ -57,7 +57,7 @@ export function PainelBusca({ dialogo }: { dialogo: RefObject<HTMLDialogElement 
                   const Icone = ICONE[r.tipo];
                   return (
                     <li key={r.id}>
-                      <a href={href(r.rota)} onClick={fechar} className="flex min-h-14 items-center gap-3 rounded-2xl px-2 py-2 text-tinta no-underline hover:bg-areia-2">
+                      <a href={href(r.rota)} onClick={fechar} className="flex min-h-14 items-center gap-3 rounded-md px-2 py-2 text-tinta no-underline hover:bg-areia-2">
                         <Icone aria-hidden size={20} className="flex-none text-mar" />
                         <span className="flex min-w-0 flex-1 flex-col">
                           <strong>{r.titulo}</strong>

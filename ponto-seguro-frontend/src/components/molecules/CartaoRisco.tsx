@@ -10,7 +10,7 @@ export function CartaoRisco({ risco }: { risco: RiscoLocal & { reforcadoPor?: st
   const Icone = ICONE_RISCO[risco.risco];
   return (
     <li>
-      <a href={href(`guias/${GUIA_DO_RISCO[risco.risco]}`)} className="flex h-full items-start gap-3 rounded-2xl bg-areia-2 p-3.5 text-tinta no-underline hover:bg-areia-3">
+      <a href={href(`guias/${GUIA_DO_RISCO[risco.risco]}`)} className="flex h-full items-start gap-3 rounded-md bg-areia-2 p-3.5 text-tinta no-underline hover:bg-areia-3">
         <IconeRedondo className="size-10 bg-white text-mar-forte">
           <Icone aria-hidden size={20} />
         </IconeRedondo>
@@ -23,7 +23,7 @@ export function CartaoRisco({ risco }: { risco: RiscoLocal & { reforcadoPor?: st
             <CalendarRange aria-hidden size={13} /> {risco.epoca}
           </span>
           {risco.reforcadoPor && (
-            <span className="inline-flex items-center gap-1 text-sm font-bold text-laranja">
+            <span className="inline-flex items-center gap-1 text-sm font-bold text-alerta">
               <TrendingUp aria-hidden size={13} /> Mais provável agora
             </span>
           )}

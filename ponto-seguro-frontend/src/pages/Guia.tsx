@@ -1,15 +1,16 @@
 import { Siren } from 'lucide-react';
 import { CenaGuia } from '../components/atoms/Ilustracoes';
-import { AvisoSaude } from '../components/molecules/AvisoSaude';
 import { Fonte } from '../components/molecules/Fonte';
+import { CuidadoSaude } from '../components/organisms/CuidadoSaude';
 import { LigarRapido } from '../components/organisms/LigarRapido';
 import { PassosGuia } from '../components/organisms/PassosGuia';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { GUIAS, guiaPorId, REVISADO_EM } from '../data/guias';
 import { COR_GUIA } from '../lib/aparencia';
 import { href } from '../lib/router';
+import type { Endereco } from '../lib/types';
 
-export function Guia({ id }: { id: string }) {
+export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
   const guia = guiaPorId(id);
 
   if (!guia) {
@@ -53,8 +54,9 @@ export function Guia({ id }: { id: string }) {
         </ul>
       </section>
 
+      <CuidadoSaude guia={guia} endereco={endereco} />
+
       <Fonte fontes={guia.fontes} revisado={REVISADO_EM} />
-      <AvisoSaude compacto />
 
       <nav aria-label="Outros guias" className="flex flex-col gap-3 print:hidden">
         <h2 className="text-xl">Outros guias</h2>

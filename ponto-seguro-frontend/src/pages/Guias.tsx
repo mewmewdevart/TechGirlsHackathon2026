@@ -20,7 +20,7 @@ function GradeGuias({ id, titulo, guias }: { id: string; titulo: string; guias: 
 export function Guias({ municipio }: { municipio?: Municipio }) {
   const { relevantes, outros } = guiasOrdenados(municipio);
   return (
-    <ModeloPagina titulo="O que fazer" subtitulo="Escolha a situação para ver o que fazer antes, durante e depois." largura="larga">
+    <ModeloPagina titulo="O que fazer" subtitulo="Escolha a situação para ver o que fazer antes, durante e depois.">
       {municipio && (
         <SaibaMais rotulo={`Riscos ${municipio.bairros.length ? `em ${municipio.nome}` : `na região ${municipio.regiao}`}: nível e época`}>
           <ul className="grid gap-2 sm:grid-cols-2">

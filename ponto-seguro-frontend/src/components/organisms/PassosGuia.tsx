@@ -27,7 +27,7 @@ export function PassosGuia({ guia }: { guia: Guia }) {
   return (
     <section aria-labelledby="o-que-fazer" className="flex flex-col gap-3">
       <h2 id="o-que-fazer" className="text-xl">O que fazer</h2>
-      <div role="tablist" aria-label="Momento" className="grid grid-cols-3 gap-1 rounded-full bg-areia-2 p-1">
+      <div role="tablist" aria-label="Momento" className="grid grid-cols-3 gap-1 rounded-full border border-borda/70 bg-areia-2 p-1">
         {MOMENTOS.map((m) => (
           <button
             key={m.id}
@@ -39,7 +39,7 @@ export function PassosGuia({ guia }: { guia: Guia }) {
             tabIndex={aba === m.id ? 0 : -1}
             onClick={() => setAba(m.id)}
             onKeyDown={(e) => mover(e.key)}
-            className={cx('min-h-11 rounded-full font-bold transition', aba === m.id ? 'bg-noite text-white shadow-cartao' : 'text-tinta-2 hover:bg-white/70')}
+            className={cx('min-h-11 rounded-full font-bold transition', aba === m.id ? 'bg-mar text-white shadow-cartao' : 'text-tinta-2 hover:bg-white/70')}
           >
             {m.rotulo}
           </button>

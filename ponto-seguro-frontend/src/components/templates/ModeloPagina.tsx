@@ -1,20 +1,18 @@
 import type { ReactNode } from 'react';
-import { cx } from '../../lib/cx';
 import { useTituloPagina } from '../../lib/hooks';
 import { Voltar } from '../molecules/Voltar';
 
-export function ModeloPagina({ titulo, subtitulo, acoes, voltar, ilustracao, largura = 'estreita', children }: {
+export function ModeloPagina({ titulo, subtitulo, acoes, voltar, ilustracao, children }: {
   titulo: string;
   subtitulo?: ReactNode;
   acoes?: ReactNode;
   voltar?: string;
   ilustracao?: ReactNode;
-  largura?: 'estreita' | 'larga';
   children: ReactNode;
 }) {
   useTituloPagina(titulo);
   return (
-    <div className={cx('mx-auto flex flex-col gap-5', largura === 'estreita' ? 'max-w-3xl' : 'max-w-6xl')}>
+    <div className="mx-auto flex max-w-6xl flex-col gap-5">
       {voltar && (
         <div className="-mb-2">
           <Voltar padrao={voltar} />

@@ -15,7 +15,7 @@ export function ModeloApp({ rota, local, perfil, children }: { rota: Rota; local
         Pular para o conteúdo
       </a>
       <Cabecalho rota={rota} local={local} perfil={perfil} />
-      <main id="conteudo" className="mx-auto max-w-6xl px-4 pt-2 pb-36 sm:px-6 lg:pb-16 print:p-0">
+      <main id="conteudo" className="mx-auto max-w-6xl px-4 pt-4 pb-36 sm:px-6 lg:pb-16 print:p-0">
         <div key={chave} className="animate-entrar print:animate-none">{children}</div>
       </main>
       <Toasts />

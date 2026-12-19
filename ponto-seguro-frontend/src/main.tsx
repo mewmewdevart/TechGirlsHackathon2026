@@ -8,7 +8,7 @@ import './styles/index.css';
 registerSW({
   immediate: true,
   onOfflineReady() {
-    avisar('Pronto! O Meu Ponto Seguro agora funciona sem internet.', { tipo: 'info', duracao: 5000 });
+    avisar('Pronto! O Ponto Seguro agora funciona sem internet.', { tipo: 'info', duracao: 5000 });
   },
 });
 

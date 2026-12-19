@@ -53,7 +53,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
       avisar('Plano aberto a partir da cópia.');
       irPara('inicio');
     } else {
-      avisar('Esse arquivo não é uma cópia do Meu Ponto Seguro.', { tipo: 'erro' });
+      avisar('Esse arquivo não é uma cópia do Ponto Seguro.', { tipo: 'erro' });
     }
   };
 
@@ -132,12 +132,12 @@ export function Ajustes({ estado, perfil }: Contexto) {
 
       <details className="group rounded-cartao bg-white shadow-cartao">
         <summary className="flex min-h-12 items-center justify-between px-5 py-3 font-bold">
-          Sobre o Meu Ponto Seguro
+          Sobre o Ponto Seguro
           <ChevronDown aria-hidden size={18} className="text-tinta-3 transition-transform group-open:rotate-180" />
         </summary>
         <div className="flex flex-col gap-3 px-5 pb-5 text-tinta-2">
           <p>
-            Ajuda famílias a se prepararem antes de enchentes, ventanias, calor, frio, seca e queimadas. Sem cadastro: tudo fica neste aparelho. O CEP é
+            Os alertas oficiais avisam quando o perigo chega. O Ponto Seguro prepara a família antes, do jeito da casa dela, e funciona sem internet. Serve para enchentes, ventanias, calor, frio, seca e queimadas. Sem cadastro: tudo fica neste aparelho. O CEP é
             consultado no ViaCEP (serviço público) só para achar a cidade; nada mais sai do aparelho.
           </p>
           <p>

@@ -4,7 +4,7 @@ import { BotaoIcone } from '../atoms/BotaoIcone';
 
 export function ItemFormulario({ titulo, rotuloRemover, onRemover, children }: { titulo: string; rotuloRemover: string; onRemover: () => void; children: ReactNode }) {
   return (
-    <li className="flex flex-col gap-3 rounded-2xl bg-areia-2 p-4">
+    <li className="flex flex-col gap-3 rounded-md bg-areia-2 p-4">
       <div className="flex items-center justify-between">
         <span className="text-sm font-bold text-tinta-2">{titulo}</span>
         <BotaoIcone tom="perigo" rotulo={rotuloRemover} onClick={onRemover}>
