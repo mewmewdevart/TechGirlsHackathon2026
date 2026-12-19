@@ -52,20 +52,8 @@ export function useInstalar() {
 
 export function useTituloPagina(titulo: string) {
   useEffect(() => {
-    document.title = `${titulo} · Meu Ponto Seguro`;
+    document.title = `${titulo} · Ponto Seguro`;
     const h1 = document.querySelector<HTMLElement>('main h1');
     h1?.focus({ preventScroll: true });
   }, [titulo]);
-}
-
-export function useDesktop(): boolean {
-  const consulta = '(min-width: 900px)';
-  const [desktop, setDesktop] = useState(() => window.matchMedia(consulta).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(consulta);
-    const aoMudar = () => setDesktop(mq.matches);
-    mq.addEventListener('change', aoMudar);
-    return () => mq.removeEventListener('change', aoMudar);
-  }, []);
-  return desktop;
 }

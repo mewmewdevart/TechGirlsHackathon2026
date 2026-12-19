@@ -30,5 +30,3 @@ export function classesBotao(variante: VarianteBotao = 'primario', tamanho: Tama
 
 export const classesCampo =
   'min-h-12 w-full rounded-campo border-2 border-borda-forte bg-white px-3.5 py-2.5 text-base text-tinta placeholder:text-tinta-3 focus-visible:border-mar';
-
-export const classesLink = 'font-bold text-mar-forte underline decoration-2 underline-offset-3 hover:text-mar';

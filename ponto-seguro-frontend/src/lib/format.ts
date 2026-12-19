@@ -34,12 +34,6 @@ export const NOME_RISCO_CURTO: Record<RiscoId, string> = {
 const fmtLista = new Intl.ListFormat('pt-BR', { style: 'long', type: 'conjunction' });
 export const lista = (itens: string[]) => fmtLista.format(itens);
 
-export const NOME_NIVEL: Record<Nivel, string> = {
-  alto: 'Risco alto',
-  moderado: 'Risco médio',
-  baixo: 'Risco baixo',
-};
-
 export const ORDEM_NIVEL: Record<Nivel, number> = { alto: 0, moderado: 1, baixo: 2 };
 
 export const NOME_MEMBRO: Record<MembroTipo, { singular: string; plural: string; ajuda: string }> = {
