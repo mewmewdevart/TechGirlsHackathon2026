@@ -1,11 +1,60 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig, type Plugin } from 'vitest/config';
+import { loadEnv, type HtmlTagDescriptor } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig({
+/**
+ * SEO com o endereço do site (VITE_SITE_URL, ex.: https://pontoseguro.com.br/).
+ * Com ele, o build põe canonical, og:url e og:image absolutos e gera robots.txt e sitemap.xml.
+ * Sem ele, o build continua funcionando, só sem as URLs absolutas.
+ */
+function seo(siteUrl: string | undefined): Plugin {
+  const base = siteUrl ? siteUrl.replace(/\/?$/, '/') : '';
+  return {
+    name: 'ponto-seguro-seo',
+    transformIndexHtml() {
+      const tags: HtmlTagDescriptor[] = [
+        { tag: 'meta', attrs: { property: 'og:image', content: `${base || './'}og-1200x630.png` }, injectTo: 'head' },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: `${base || './'}og-1200x630.png` }, injectTo: 'head' },
+      ];
+      if (base) {
+        tags.push(
+          { tag: 'link', attrs: { rel: 'canonical', href: base }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:url', content: base }, injectTo: 'head' },
+        );
+      }
+      return tags;
+    },
+    generateBundle() {
+      const robots = `User-agent: *\nAllow: /\n${base ? `\nSitemap: ${base}sitemap.xml\n` : ''}`;
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots });
+      if (base) {
+        const hoje = new Date().toISOString().slice(0, 10);
+        this.emitFile({
+          type: 'asset',
+          fileName: 'sitemap.xml',
+          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${base}</loc><lastmod>${hoje}</lastmod></url>\n</urlset>\n`,
+        });
+      }
+    },
+  };
+}
+
+/** A mesma CSP do public/.htaccess, para o `npm run preview` se comportar como a HostGator. */
+const CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; " +
+  "connect-src 'self' https://viacep.com.br https://brasilapi.com.br https://geocoding-api.open-meteo.com https://api.open-meteo.com " +
+  "https://air-quality-api.open-meteo.com https://apiprevmet3.inmet.gov.br; worker-src 'self'; manifest-src 'self'; object-src 'none'; " +
+  "base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+
+export default defineConfig(({ mode }) => ({
   base: './',
+  preview: {
+    headers: { 'Content-Security-Policy': CSP, 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' },
+  },
   plugins: [
+    seo(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL),
     react(),
     tailwindcss(),
     VitePWA({
@@ -20,7 +69,7 @@ export default defineConfig({
         start_url: './',
         scope: './',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         background_color: '#f5f6f2',
         theme_color: '#4d5382',
         categories: ['health', 'utilities'],
@@ -34,10 +83,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,webmanifest,json,woff2}'],
         navigateFallback: 'index.html',
+        globIgnores: ['**/og-1200x630.png'],
       },
     }),
   ],
   test: {
     environment: 'node',
   },
-});
+}));
