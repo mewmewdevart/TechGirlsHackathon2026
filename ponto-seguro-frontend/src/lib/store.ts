@@ -121,11 +121,12 @@ export function useEstado(): Estado {
 }
 
 export const acoes = {
-  alternarTarefa(id: string) {
+  /** Marca o passo como feito numa data (ou desmarca, sem data). Serve para refazer passos que se repetem. */
+  definirTarefa(id: string, quando?: string) {
     atualizar((e) => {
       const feitas = { ...e.tarefasFeitas };
-      if (feitas[id]) delete feitas[id];
-      else feitas[id] = new Date().toISOString();
+      if (quando) feitas[id] = quando;
+      else delete feitas[id];
       return { ...e, tarefasFeitas: feitas };
     });
   },

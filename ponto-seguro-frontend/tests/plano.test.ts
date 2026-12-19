@@ -8,7 +8,9 @@ import {
   postosPorDistancia,
   riscosOrdenados,
   alertaVencido,
-  situacaoTarefa,
+  LIMITE_AGORA,
+  organizarPassos,
+  prioridadeTarefa,
   semanaDe,
 } from '../src/lib/plano';
 import {
@@ -149,15 +151,73 @@ describe('passos', () => {
     expect(ids(perfilReal('Sul', { membros: { bebe: 1 } }))).toContain('bebe-kit');
   });
 
-  it('ficam ordenados por prazo e classificados', () => {
+  const vazio = { tarefasFeitas: {}, kitTenho: {}, plano: ESTADO_INICIAL.plano };
+  const hoje = new Date('2026-12-19T12:00:00');
+
+  it('ficam em ordem de prioridade, com a urgência mandando', () => {
     const p = perfilReal('Sudeste');
-    const tarefas = gerarTarefas(p, localDoPerfil(p));
-    const prazos = tarefas.map((t) => t.prazo.getTime());
-    expect([...prazos].sort((a, b) => a - b)).toEqual(prazos);
-    const [t] = tarefas;
-    const depois = new Date(t.prazo.getTime() + 2 * 86_400_000);
-    expect(situacaoTarefa(t, {}, depois)).toBe('atrasada');
-    expect(situacaoTarefa(t, { [t.id]: 'x' }, depois)).toBe('feita');
+    const m = localDoPerfil(p);
+    const notas = gerarTarefas(p, m, hoje).map((t) => prioridadeTarefa(t, p, m, hoje));
+    expect([...notas].sort((a, b) => a - b)).toEqual(notas);
+    const urgencias = gerarTarefas(p, m, hoje).map((t) => t.urgencia);
+    expect([...urgencias].sort()).toEqual(urgencias);
+  });
+
+  it('o alerta da estação puxa o passo para cima dentro da mesma urgência', () => {
+    // No Sudeste o El Niño reforça o calor: a garrafa de água passa na frente dos outros passos de urgência 1.
+    const p = perfilReal('Sudeste');
+    const m = localDoPerfil(p);
+    expect(gerarTarefas(p, m, hoje)[0].id).toBe('garrafas');
+    // Depois que o alerta vence, sai da frente: quem lidera é o risco alto da cidade (dengue).
+    const semAlerta = gerarTarefas(p, m, new Date('2027-06-01T12:00:00')).map((t) => t.id);
+    expect(semAlerta[0]).toBe('vistoria-aedes');
+    expect(semAlerta.indexOf('garrafas')).toBeGreaterThan(semAlerta.indexOf('alertas-sms'));
+  });
+
+  it('nunca ficam atrasados: só "agora" (no máximo 3) e "depois"', () => {
+    const p = perfilReal('Sul');
+    const m = localDoPerfil(p);
+    const daqui1Ano = new Date('2027-12-19T12:00:00');
+    const passos = organizarPassos(p, m, vazio, daqui1Ano);
+    expect(passos.filter((x) => x.situacao === 'agora')).toHaveLength(LIMITE_AGORA);
+    expect(passos.every((x) => ['agora', 'depois'].includes(x.situacao))).toBe(true);
+  });
+
+  it('passos que se repetem voltam quando chega a hora', () => {
+    const p = perfilReal('Sudeste');
+    const m = localDoPerfil(p);
+    const feitaEm = '2026-12-10T12:00:00.000Z';
+    const estado = { ...vazio, tarefasFeitas: { 'vistoria-aedes': feitaEm } };
+    const antes = organizarPassos(p, m, estado, new Date('2026-12-15T12:00:00')).find((x) => x.tarefa.id === 'vistoria-aedes')!;
+    expect(antes.situacao).toBe('feita');
+    expect(antes.repetirEm).toBeInstanceOf(Date);
+    const depois = organizarPassos(p, m, estado, new Date('2026-12-18T12:00:00')).find((x) => x.tarefa.id === 'vistoria-aedes')!;
+    expect(depois.situacao).toBe('repetir');
+    expect(depois.feitaEm).toBe(feitaEm);
+  });
+
+  it('passos sem repetição ficam feitos para sempre', () => {
+    const p = perfilReal('Sul');
+    const estado = { ...vazio, tarefasFeitas: { 'alertas-sms': '2020-01-01T00:00:00.000Z' } };
+    const passo = organizarPassos(p, localDoPerfil(p), estado, hoje).find((x) => x.tarefa.id === 'alertas-sms')!;
+    expect(passo.situacao).toBe('feita');
+  });
+
+  it('ficam feitos sozinhos quando o plano ou a mochila já têm a informação', () => {
+    const p = perfilReal('Sul');
+    const m = localDoPerfil(p);
+    const plano = {
+      ...ESTADO_INICIAL.plano,
+      contatos: [
+        { id: '1', nome: 'Ana', relacao: '', telefone: '1' },
+        { id: '2', nome: 'Beto', relacao: '', telefone: '2' },
+      ],
+    };
+    const passos = organizarPassos(p, m, { ...vazio, plano, kitTenho: { docs: true } }, hoje);
+    const de = (id: string) => passos.find((x) => x.tarefa.id === id)!;
+    expect(de('contatos')).toMatchObject({ situacao: 'feita', automatica: true });
+    expect(de('documentos')).toMatchObject({ situacao: 'feita', automatica: true });
+    expect(de('ponto-encontro').situacao).not.toBe('feita');
   });
 
   it('nenhum passo aponta para uma tela que não existe mais', () => {

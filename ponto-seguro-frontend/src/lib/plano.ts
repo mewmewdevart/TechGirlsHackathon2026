@@ -3,7 +3,7 @@ import { ITENS_KIT, type ItemKitModelo, type CategoriaKit } from '../data/kit';
 import { GUIAS, type Guia } from '../data/guias';
 import { alertaDaRegiao } from '../data/alertas';
 import { ORDEM_NIVEL } from './format';
-import type { Municipio, Perfil, Posto, RiscoId, RiscoLocal, MembroTipo, PlanoFamiliar } from './types';
+import type { Estado, Municipio, Perfil, Posto, RiscoId, RiscoLocal, MembroTipo, PlanoFamiliar } from './types';
 
 export function riscosDoMunicipio(m: Municipio): RiscoId[] {
   return m.riscos.filter((r) => r.nivel !== 'baixo').map((r) => r.risco);
@@ -39,9 +39,7 @@ export function bairroDoPerfil(perfil: Perfil, m: Municipio) {
   return m.bairros.find((b) => b.nome.toLowerCase() === nome);
 }
 
-export interface Tarefa extends TarefaModelo {
-  prazo: Date;
-}
+export type Tarefa = TarefaModelo;
 
 function aplica(
   cond: { riscos?: RiscoId[]; membros?: MembroTipo[]; areaDeRisco?: boolean },
@@ -62,23 +60,80 @@ export function adicionarDias(base: Date, dias: number): Date {
   return d;
 }
 
-export function gerarTarefas(perfil: Perfil, m: Municipio): Tarefa[] {
-  const inicio = new Date(perfil.criadoEm);
-  return TAREFAS.filter((t) => aplica(t, perfil, m))
-    .map((t) => ({ ...t, prazo: adicionarDias(inicio, t.prazoDias) }))
-    .sort((a, b) => a.prazo.getTime() - b.prazo.getTime());
+/** Quantos passos ficam em "Agora". Poucos, para nunca parecer uma lista impossível. */
+export const LIMITE_AGORA = 3;
+
+/**
+ * Nota de prioridade: menor vem antes. A urgência do passo manda (faixas de 10),
+ * e dentro da faixa o risco da cidade e o alerta da estação puxam o passo para cima.
+ * O ajuste nunca passa de 9, então um passo de urgência 2 não fura a fila da urgência 1.
+ */
+export function prioridadeTarefa(t: Tarefa, perfil: Perfil, m: Municipio, hoje = new Date()): number {
+  let ajuste = 0;
+  if (t.riscos) {
+    const daCidade = riscosOrdenados(m, hoje).filter((r) => t.riscos!.includes(r.risco));
+    if (daCidade.some((r) => r.nivel === 'alto')) ajuste += 3;
+    if (daCidade.some((r) => r.reforcadoPor)) ajuste += 5;
+  }
+  if (t.areaDeRisco && moraEmAreaDeRisco(perfil, m)) ajuste += 1;
+  return t.urgencia * 10 - Math.min(ajuste, 9);
 }
 
-export type SituacaoTarefa = 'feita' | 'atrasada' | 'esta-semana' | 'depois';
+/** Passos que valem para esta casa, na ordem em que devem ser feitos. */
+export function gerarTarefas(perfil: Perfil, m: Municipio, hoje = new Date()): Tarefa[] {
+  return TAREFAS.filter((t) => aplica(t, perfil, m))
+    .map((t, i) => ({ t, i, p: prioridadeTarefa(t, perfil, m, hoje) }))
+    .sort((a, b) => a.p - b.p || a.i - b.i)
+    .map(({ t }) => t);
+}
 
-export function situacaoTarefa(t: Tarefa, feitas: Record<string, string>, hoje = new Date()): SituacaoTarefa {
-  if (feitas[t.id]) return 'feita';
+export type SituacaoTarefa = 'feita' | 'repetir' | 'agora' | 'depois';
+
+export interface PassoDoPlano {
+  tarefa: Tarefa;
+  situacao: SituacaoTarefa;
+  /** Data em que foi marcado como feito à mão. */
+  feitaEm?: string;
+  /** Feito porque o plano familiar ou a mochila já têm a informação. */
+  automatica?: boolean;
+  /** Para passos que se repetem e estão feitos: quando voltam. */
+  repetirEm?: Date;
+}
+
+type EstadoPassos = Pick<Estado, 'tarefasFeitas' | 'kitTenho' | 'plano'>;
+
+export function concluidaPelosDados(t: Tarefa, e: EstadoPassos): boolean {
+  const c = t.concluidaPor;
+  if (!c) return false;
+  if ('kit' in c) return Boolean(e.kitTenho[c.kit]);
+  if (c.plano === 'contatos') return e.plano.contatos.filter((x) => x.nome.trim() && x.telefone.trim()).length >= 2;
+  return Boolean(e.plano.pontoPerto.trim() && e.plano.pontoLonge.trim());
+}
+
+/** Situação de um passo, sem olhar a fila: feito, hora de repetir ou pendente. */
+function situacaoBase(t: Tarefa, e: EstadoPassos, hoje: Date): Omit<PassoDoPlano, 'tarefa' | 'situacao'> & { situacao: 'feita' | 'repetir' | 'pendente' } {
+  const feitaEm = e.tarefasFeitas[t.id];
+  if (!feitaEm) return concluidaPelosDados(t, e) ? { situacao: 'feita', automatica: true } : { situacao: 'pendente' };
+  if (!t.repetirDias) return { situacao: 'feita', feitaEm };
+  const repetirEm = adicionarDias(new Date(feitaEm), t.repetirDias);
   const h = new Date(hoje);
   h.setHours(0, 0, 0, 0);
-  const diff = (t.prazo.getTime() - h.getTime()) / 86_400_000;
-  if (diff < 0) return 'atrasada';
-  if (diff <= 7) return 'esta-semana';
-  return 'depois';
+  return h < repetirEm ? { situacao: 'feita', feitaEm, repetirEm } : { situacao: 'repetir', feitaEm };
+}
+
+/**
+ * Monta a lista de passos da casa. Os que faltam (e os que voltaram para repetir)
+ * formam uma fila por prioridade: os primeiros ficam em "Agora", o resto em "Depois".
+ * Não existe "atrasado": o que importa é o próximo passo, não quando o app foi instalado.
+ */
+export function organizarPassos(perfil: Perfil, m: Municipio, e: EstadoPassos, hoje = new Date()): PassoDoPlano[] {
+  let naFila = 0;
+  return gerarTarefas(perfil, m, hoje).map((tarefa) => {
+    const base = situacaoBase(tarefa, e, hoje);
+    if (base.situacao === 'feita') return { tarefa, ...base, situacao: 'feita' };
+    const situacao: SituacaoTarefa = naFila++ < LIMITE_AGORA ? (base.situacao === 'repetir' ? 'repetir' : 'agora') : 'depois';
+    return { tarefa, ...base, situacao };
+  });
 }
 
 export interface ItemKit extends ItemKitModelo {
