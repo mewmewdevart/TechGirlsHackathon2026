@@ -7,11 +7,11 @@ export function Rotulo({ className, ...resto }: LabelHTMLAttributes<HTMLLabelEle
 }
 
 export function Entrada({ className, ...resto }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input className={cx(classesCampo, className)} {...resto} />;
+  return <input className={cx(classesCampo, 'aria-invalid:border-perigo', className)} {...resto} />;
 }
 
 export function Selecao({ className, ...resto }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className={cx(classesCampo, 'appearance-auto', className)} {...resto} />;
+  return <select className={cx(classesCampo, 'appearance-auto aria-invalid:border-perigo', className)} {...resto} />;
 }
 
 export function AreaTexto({ className, ...resto }: TextareaHTMLAttributes<HTMLTextAreaElement>) {

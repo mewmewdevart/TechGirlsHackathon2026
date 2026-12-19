@@ -22,7 +22,7 @@ export const LITROS_POR_PESSOA_DIA = 4;
 export const DIAS_DE_AUTONOMIA = 3;
 
 export const ITENS_KIT: ItemKitModelo[] = [
-  { id: 'agua', nome: 'Água para beber', categoria: 'Água e comida', quantidade: (c) => `${c.pessoas * LITROS_POR_PESSOA_DIA * DIAS_DE_AUTONOMIA} litros`, dica: '4 litros por pessoa por dia, para 3 dias. Troque a cada 6 meses.' },
+  { id: 'agua', nome: 'Água para beber', categoria: 'Água e comida', quantidade: (c) => `${c.pessoas * LITROS_POR_PESSOA_DIA * DIAS_DE_AUTONOMIA} litros`, dica: '4 litros por pessoa por dia, para 3 dias. Guarde em casa, em garrafas fechadas, e leve na mochila só 1 garrafa por pessoa. Troque a cada 6 meses.' },
   { id: 'comida', nome: 'Comida que não estraga', categoria: 'Água e comida', quantidade: (c) => `para ${c.pessoas} ${c.pessoas === 1 ? 'pessoa' : 'pessoas'} por 3 dias`, dica: 'Enlatados com abridor, biscoitos, castanhas, leite em pó.' },
   { id: 'lanterna', nome: 'Lanterna', categoria: 'Luz e comunicação', dica: 'Vela pode causar incêndio.' },
   { id: 'pilhas', nome: 'Pilhas extras', categoria: 'Luz e comunicação' },

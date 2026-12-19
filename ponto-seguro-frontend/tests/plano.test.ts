@@ -403,10 +403,10 @@ describe('saúde depois do desastre', async () => {
 describe('coordenadas por CEP', async () => {
   const { buscarCoordenadasPorCep } = await import('../src/lib/clima');
 
-  it('retorna latitude e longitude da BrasilAPI v2 quando disponíveis', async () => {
+  it('retorna latitude e longitude da BrasilAPI v2 arredondadas (cerca de 1 km)', async () => {
     const fetcher = (async () =>
       new Response(JSON.stringify({ location: { coordinates: { latitude: '-23.5891', longitude: '-46.5123' } } }), { status: 200 })) as typeof fetch;
-    await expect(buscarCoordenadasPorCep('03923-106', fetcher)).resolves.toEqual({ lat: -23.5891, lng: -46.5123 });
+    await expect(buscarCoordenadasPorCep('03923-106', fetcher)).resolves.toEqual({ lat: -23.59, lng: -46.51 });
   });
 
   it('retorna null quando o CEP é inválido ou não traz coordenadas', async () => {

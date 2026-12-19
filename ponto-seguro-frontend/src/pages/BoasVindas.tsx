@@ -8,7 +8,7 @@ import { ChipEscolha } from '../components/molecules/ChipEscolha';
 import { Contador } from '../components/molecules/Contador';
 import { Fala } from '../components/molecules/Fala';
 import { Segmentado } from '../components/molecules/Segmentado';
-import { PerguntaEndereco } from '../components/organisms/PerguntaEndereco';
+import { PerguntaEndereco, type CampoEndereco } from '../components/organisms/PerguntaEndereco';
 import { familiaExemplo } from '../data/exemplo';
 import { useEnderecoPorCep } from '../hooks/useEnderecoPorCep';
 import { NOME_MEMBRO, ORDEM_MEMBROS } from '../lib/format';
@@ -31,6 +31,19 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
   const [membros, setMembros] = useState<Partial<Record<MembroTipo, number>>>(perfilAtual?.membros ?? {});
   const [areaDeRisco, setAreaDeRisco] = useState<Perfil['areaDeRisco']>(perfilAtual?.areaDeRisco ?? 'nao-sei');
   const [erro, setErro] = useState('');
+  const [campoErro, setCampoErro] = useState<CampoEndereco | null>(null);
+  const [tentativa, setTentativa] = useState(0);
+
+  // Leva o foco para o campo com erro, para quem usa teclado ou leitor de tela.
+  useEffect(() => {
+    if (campoErro) document.getElementById(campoErro)?.focus();
+  }, [campoErro, tentativa]);
+
+  // Quando a pessoa corrige o campo, o aviso de erro sai.
+  const { cidade, uf } = local.endereco;
+  const ufValida = Boolean(regiaoDaUf(uf.trim().toUpperCase()));
+  const invalido: CampoEndereco | null =
+    campoErro === 'cidade' && cidade.trim() ? (ufValida ? null : 'uf') : campoErro === 'uf' && ufValida ? null : campoErro;
 
   useEffect(() => {
     document.title = editando ? 'Mudar respostas · Ponto Seguro' : 'Ponto Seguro · Prepare sua família';
@@ -52,8 +65,11 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
     if (!endereco.cidade.trim() || !regiao) {
       setErro(manual || busca !== 'achou' ? 'Escreva a cidade e escolha o estado para continuar.' : 'Digite seu CEP para continuar.');
       if (!manual && busca !== 'buscando') local.abrirManual();
+      setCampoErro(!endereco.cidade.trim() ? 'cidade' : 'uf');
+      setTentativa((n) => n + 1);
       return;
     }
+    setCampoErro(null);
     const perfil: Perfil = {
       endereco: { ...endereco, cep: soDigitos(local.cep), uf, cidade: endereco.cidade.trim(), bairro: endereco.bairro.trim() },
       regiao,
@@ -95,7 +111,7 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
         </div>
       )}
 
-      <PerguntaEndereco estado={local} />
+      <PerguntaEndereco estado={local} invalido={invalido} erroId="erro-endereco" />
 
       <BlocoPergunta numero={2} titulo="Quantas pessoas moram na casa?">
         <Contador valor={pessoas} min={1} max={20} rotulo="Pessoas, contando você" onChange={setPessoas} />
@@ -118,8 +134,8 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
         {areaDeRisco === 'nao-sei' && <p className="text-tinta-2">Tudo bem. Você pode ligar 199 e perguntar à Defesa Civil. Isso vai estar no seu plano.</p>}
       </BlocoPergunta>
 
-      {erro && (
-        <p role="alert" className="rounded-md bg-perigo-suave px-4 py-3 font-bold text-perigo-forte">
+      {erro && invalido && (
+        <p id="erro-endereco" role="alert" className="rounded-md bg-perigo-suave px-4 py-3 font-bold text-perigo-forte">
           {erro}
         </p>
       )}

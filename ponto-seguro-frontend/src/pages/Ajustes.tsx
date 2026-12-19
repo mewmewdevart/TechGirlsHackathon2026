@@ -31,6 +31,7 @@ function Grupo({ id, titulo, descricao, children }: { id: string; titulo: string
 
 export function Ajustes({ estado, perfil }: Contexto) {
   const dialogo = useRef<HTMLDialogElement>(null);
+  const dialogoExemplo = useRef<HTMLDialogElement>(null);
   const arquivo = useRef<HTMLInputElement>(null);
   const { podeInstalar, instalado, instalar } = useInstalar();
   const [guardado, setGuardado] = useState<boolean | null>(null);
@@ -123,7 +124,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
 
       <Grupo id="outros" titulo="Outros">
         <li>
-          <LinhaAjusteBotao onClick={usarExemplo} icone={Users} titulo="Ver com a família de exemplo" detalhe="Para demonstração. Substitui os dados atuais." />
+          <LinhaAjusteBotao onClick={() => dialogoExemplo.current?.showModal()} icone={Users} titulo="Ver com a família de exemplo" detalhe="Para demonstração. Substitui os dados atuais." />
         </li>
         <li>
           <LinhaAjusteBotao perigo onClick={() => dialogo.current?.showModal()} icone={Trash2} titulo="Apagar meus dados deste aparelho" />
@@ -138,7 +139,8 @@ export function Ajustes({ estado, perfil }: Contexto) {
         <div className="flex flex-col gap-3 px-5 pb-5 text-tinta-2">
           <p>
             Os alertas oficiais avisam quando o perigo chega. O Ponto Seguro prepara a família antes, do jeito da casa dela, e funciona sem internet. Serve para enchentes, ventanias, calor, frio, seca e queimadas. Sem cadastro: tudo fica neste aparelho. O CEP é
-            consultado no ViaCEP (serviço público) só para achar a cidade; nada mais sai do aparelho.
+            consultado no ViaCEP e na BrasilAPI só para achar a cidade. Para o tempo e os alertas, o app envia ao Open-Meteo
+            só uma posição aproximada (cerca de 1 km) e baixa a lista pública de avisos do INMET. Nenhum nome, telefone ou dado da família sai do aparelho.
           </p>
           <p>
             Os riscos de cada região são uma referência geral, inspirada no histórico de desastres do Brasil. Guias baseados em orientações da Defesa Civil
@@ -149,6 +151,16 @@ export function Ajustes({ estado, perfil }: Contexto) {
       </details>
 
       <AvisoSaude compacto />
+
+      <DialogoConfirmar
+        dialogo={dialogoExemplo}
+        id="exemplo"
+        perigo={false}
+        titulo="Trocar pelo exemplo?"
+        texto="A família de exemplo vai substituir o seu plano neste aparelho: endereço, passos, mochila e plano familiar. Se quiser manter o seu, toque em Cancelar e use “Salvar uma cópia” antes."
+        confirmar="Usar o exemplo"
+        onConfirmar={usarExemplo}
+      />
 
       <DialogoConfirmar
         dialogo={dialogo}

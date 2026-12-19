@@ -232,6 +232,11 @@ export function converterPrevisao(j: RespostaPrevisao, chave: string, ar: Clima[
 
 const sem = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
+/** Arredonda para 2 casas (cerca de 1 km): o tempo continua certo e a posição da casa não sai do aparelho. */
+export function aproximar(c: Coordenadas): Coordenadas {
+  return { lat: Math.round(c.lat * 100) / 100, lng: Math.round(c.lng * 100) / 100 };
+}
+
 export async function buscarCoordenadasPorCep(cep: string, fetcher: typeof fetch = fetch): Promise<Coordenadas | null> {
   const d = soDigitos(cep);
   if (d.length !== 8) return null;
@@ -241,7 +246,7 @@ export async function buscarCoordenadasPorCep(cep: string, fetcher: typeof fetch
     const j = (await resp.json()) as { location?: { coordinates?: { latitude?: string | number; longitude?: string | number } } };
     const lat = Number(j.location?.coordinates?.latitude);
     const lng = Number(j.location?.coordinates?.longitude);
-    return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
+    return Number.isFinite(lat) && Number.isFinite(lng) ? aproximar({ lat, lng }) : null;
   } catch {
     return null;
   }
@@ -263,12 +268,13 @@ export async function buscarCoordenadas(cidade: string, uf: string, fetcher: typ
 
 export async function buscarClima(c: Coordenadas, fetcher: typeof fetch = fetch): Promise<Clima> {
   const chave = chaveDe(c);
+  const p = aproximar(c);
   const previsao =
-    `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lng}` +
+    `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lng}` +
     '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day' +
     '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,uv_index_max,relative_humidity_2m_min' +
     '&timezone=auto&forecast_days=8';
-  const qualidade = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${c.lat}&longitude=${c.lng}&current=us_aqi,pm2_5`;
+  const qualidade = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lng}&current=us_aqi,pm2_5`;
   const [rp, ra] = await Promise.allSettled([fetcher(previsao), fetcher(qualidade)]);
   if (rp.status !== 'fulfilled' || !rp.value.ok) throw new Error('previsao');
   let ar: Clima['ar'] = null;

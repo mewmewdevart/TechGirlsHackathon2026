@@ -2,6 +2,7 @@ import { HeartPulse, MapPin } from 'lucide-react';
 import type { Guia } from '../../data/guias';
 import { linkMapa } from '../../lib/local';
 import type { Endereco } from '../../lib/types';
+import { AvisoMapaOffline } from '../molecules/AvisoMapaOffline';
 import { AvisoSaude } from '../molecules/AvisoSaude';
 import { BotaoOuvir } from '../molecules/BotaoOuvir';
 
@@ -30,6 +31,7 @@ export function CuidadoSaude({ guia, endereco }: { guia: Guia; endereco?: Endere
           </li>
         ))}
       </ul>
+      <AvisoMapaOffline />
       <div className="flex flex-wrap gap-2 print:hidden">
         {LUGARES.map((l) => (
           <a

@@ -1,4 +1,5 @@
 import { Info, MapPin } from 'lucide-react';
+import { AvisoMapaOffline } from '../components/molecules/AvisoMapaOffline';
 import { BotaoEmergencia } from '../components/molecules/BotaoEmergencia';
 import { BotaoOuvir } from '../components/molecules/BotaoOuvir';
 import { CartaoPosto } from '../components/molecules/CartaoPosto';
@@ -53,6 +54,7 @@ export function Emergencia({ municipio, perfil }: { municipio?: Municipio; perfi
               {perto.map((p) => <CartaoPosto key={p.id} posto={p} />)}
             </div>
           )}
+          {perfil && postos.length === 0 && <AvisoMapaOffline />}
           {perfil && postos.length === 0 && (
             <ul className="flex flex-col gap-2">
               {BUSCAS_MAPA.map((b) => (

@@ -28,6 +28,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
   const { podeInstalar, instalar } = useInstalar();
   const clima = useClima(perfil);
   const oficiais = useAlertasDaCasa(perfil);
+  const exemplo = ehExemplo(perfil);
 
   const semana = semanaDe();
   const salva = estado.missao;
@@ -40,7 +41,14 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
 
   return (
     <div className="flex flex-col gap-5">
-      <PilulaCep endereco={perfil.endereco} pessoas={pessoas} exemplo={ehExemplo(perfil)} />
+      <h1 tabIndex={-1} className="sr-only">Minha casa em {perfil.endereco.cidade}</h1>
+      <PilulaCep endereco={perfil.endereco} pessoas={pessoas} exemplo={exemplo} />
+      {exemplo && (
+        <p className="rounded-md bg-pessego-suave px-4 py-2.5 text-sm text-tinta">
+          <strong>Exemplo fictício:</strong> a família, a cidade e os postos são inventados. Para a demonstração, o tempo e os alertas do INMET são{' '}
+          <strong>reais, de uma cidade do {perfil.endereco.uf}</strong>.
+        </p>
+      )}
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex flex-col gap-5">
@@ -71,7 +79,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
           </div>
         </div>
         <aside aria-label="Avisos e alertas" className="flex flex-col gap-4">
-          <CartaoAvisos oficiais={oficiais} cidade={perfil.endereco.cidade} cep={perfil.endereco.cep} uf={perfil.endereco.uf} />
+          <CartaoAvisos oficiais={oficiais} cidade={exemplo ? `uma cidade real do ${perfil.endereco.uf}` : perfil.endereco.cidade} cep={perfil.endereco.cep} uf={perfil.endereco.uf} />
           <CartaoAr clima={clima.clima} />
           <AlertaEstacao municipio={municipio} uf={perfil.endereco.uf} />
           {podeInstalar && <CartaoInstalar onInstalar={instalar} />}

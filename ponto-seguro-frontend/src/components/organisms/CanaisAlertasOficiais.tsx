@@ -25,7 +25,7 @@ export function CanaisAlertasOficiais({ cep, uf, compacto = false }: Props) {
             href={regional.portalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-bold text-mar-forte underline hover:text-mar"
+            className="inline-flex min-h-6 items-center gap-1 px-1 text-xs font-bold text-mar-forte underline hover:text-mar"
           >
             Portal <ExternalLink aria-hidden size={12} />
           </a>

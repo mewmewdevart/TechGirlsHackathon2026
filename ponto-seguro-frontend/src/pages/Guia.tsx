@@ -39,7 +39,7 @@ export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
 
       <section aria-labelledby="sinais" className="rounded-cartao border-2 border-perigo bg-perigo-suave p-5">
         <h2 id="sinais" className="flex items-center gap-2 text-xl text-perigo-forte">
-          <Siren aria-hidden /> Ligue na hora se:
+          <Siren aria-hidden /> Procure ajuda na hora se:
         </h2>
         <ul className="mt-3 flex list-disc flex-col gap-1.5 pl-5 marker:text-perigo">
           {guia.sinais.map((s) => <li key={s}>{s}</li>)}

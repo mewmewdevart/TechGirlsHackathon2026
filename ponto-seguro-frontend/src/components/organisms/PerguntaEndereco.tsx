@@ -11,7 +11,16 @@ const MENSAGEM: Partial<Record<SituacaoBusca, string>> = {
   'sem-conexao': 'Sem internet agora. Escreva o nome da cidade e escolha o estado abaixo.',
 };
 
-export function PerguntaEndereco({ estado }: { estado: ReturnType<typeof useEnderecoPorCep> }) {
+export type CampoEndereco = 'cep' | 'cidade' | 'uf';
+
+export function PerguntaEndereco({ estado, invalido, erroId }: {
+  estado: ReturnType<typeof useEnderecoPorCep>;
+  /** Campo com erro: recebe aria-invalid e aponta para a mensagem de erro. */
+  invalido?: CampoEndereco | null;
+  erroId?: string;
+}) {
+  const erro = (campo: CampoEndereco) =>
+    invalido === campo ? { 'aria-invalid': true as const, 'aria-errormessage': erroId } : {};
   const { cep, endereco, busca, manual, achou, mudarCep, mudarCampo, procurarDeNovo, abrirManual } = estado;
 
   return (
@@ -36,7 +45,8 @@ export function PerguntaEndereco({ estado }: { estado: ReturnType<typeof useEnde
             placeholder="00000-000"
             value={cep}
             onChange={(e) => mudarCep(e.target.value)}
-            aria-describedby="cep-status"
+            aria-describedby={invalido === 'cep' && erroId ? `cep-status ${erroId}` : 'cep-status'}
+            {...erro('cep')}
             maxLength={9}
             className="text-lg tracking-wider"
           />
@@ -70,10 +80,10 @@ export function PerguntaEndereco({ estado }: { estado: ReturnType<typeof useEnde
       {manual && (
         <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
           <Campo id="cidade" rotulo="Cidade">
-            <Entrada id="cidade" autoComplete="address-level2" value={endereco.cidade} onChange={(e) => mudarCampo('cidade', e.target.value)} />
+            <Entrada id="cidade" autoComplete="address-level2" {...erro('cidade')} aria-describedby={invalido === 'cidade' ? erroId : undefined} value={endereco.cidade} onChange={(e) => mudarCampo('cidade', e.target.value)} />
           </Campo>
           <Campo id="uf" rotulo="Estado">
-            <Selecao id="uf" value={endereco.uf} onChange={(e) => mudarCampo('uf', e.target.value)}>
+            <Selecao id="uf" {...erro('uf')} aria-describedby={invalido === 'uf' ? erroId : undefined} value={endereco.uf} onChange={(e) => mudarCampo('uf', e.target.value)}>
               <option value="">Escolha</option>
               {UFS.map((u) => (
                 <option key={u.uf} value={u.uf}>{u.nome}</option>
