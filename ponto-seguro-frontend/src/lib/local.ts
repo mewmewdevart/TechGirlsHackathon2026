@@ -75,6 +75,23 @@ export const RISCOS_POR_REGIAO: Record<Regiao, RiscoLocal[]> = {
   ],
 };
 
+/**
+ * A pergunta sobre área de risco, com os exemplos que fazem sentido na região
+ * (rio e rua que alaga, morro, mato que pega fogo).
+ */
+export function perguntaAreaDeRisco(regiao: Regiao | undefined): string {
+  const riscos = regiao ? RISCOS_POR_REGIAO[regiao].filter((r) => r.nivel !== 'baixo').map((r) => r.risco) : ['chuva', 'deslizamento'];
+  const lugares = [
+    ...(riscos.includes('chuva') ? ['rio'] : []),
+    ...(riscos.includes('deslizamento') ? ['morro'] : []),
+    ...(riscos.includes('fumaca') ? ['mato que pega fogo'] : []),
+    ...(riscos.includes('chuva') ? ['rua que já alagou'] : []),
+  ];
+  if (lugares.length === 0) return 'A casa fica num lugar que a Defesa Civil diz que é de risco?';
+  const lista = lugares.length === 1 ? lugares[0] : `${lugares.slice(0, -1).join(', ')} ou ${lugares.at(-1)}`;
+  return `A casa fica perto de ${lista}?`;
+}
+
 export function localDoPerfil(perfil: Perfil): Municipio {
   const exemplo = MUNICIPIOS_EXEMPLO.find((m) => m.id === perfil.municipioId);
   if (exemplo) return exemplo;

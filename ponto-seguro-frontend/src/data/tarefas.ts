@@ -14,6 +14,8 @@ export interface TarefaModelo {
   riscos?: RiscoId[];
   membros?: MembroTipo[];
   areaDeRisco?: boolean;
+  /** Aparece também (e vai para o topo) quando a pessoa respondeu "Não sei" sobre a área de risco. */
+  seNaoSabeAreaDeRisco?: boolean;
   guia?: GuiaId;
   link?: 'kit' | 'plano' | 'emergencia';
 }
@@ -42,7 +44,7 @@ export const TAREFAS: TarefaModelo[] = [
   { id: 'vacina-gripe', titulo: 'Tomar a vacina da gripe', detalhe: 'Pergunte no posto de saúde quem pode tomar.', urgencia: 3, riscos: ['frio'], guia: 'frio', link: 'emergencia' },
   { id: 'reserva-ribeirinha', titulo: 'Guardar água, comida e remédio', detalhe: 'Para algumas semanas. O rio baixo pode deixar a comunidade sem barco.', urgencia: 3, riscos: ['seca'], areaDeRisco: true, link: 'kit' },
   { id: 'aceiro', titulo: 'Limpar o mato seco perto da casa', detalhe: 'Assim o fogo não chega até a casa.', urgencia: 2, riscos: ['fumaca'], guia: 'fumaca' },
-  { id: 'risco-encosta', titulo: 'Perguntar se a casa está em área de risco', detalhe: 'Ligue 199. É a Defesa Civil.', urgencia: 1, riscos: ['deslizamento'], guia: 'deslizamento' },
+  { id: 'risco-encosta', titulo: 'Perguntar se a casa está em área de risco', detalhe: 'Ligue 199. É a Defesa Civil. Pergunte se a sua rua pode alagar ou ter deslizamento.', urgencia: 1, riscos: ['deslizamento'], seNaoSabeAreaDeRisco: true, guia: 'deslizamento' },
   { id: 'sinais-encosta', titulo: 'Ensinar os sinais de deslizamento', detalhe: 'Rachadura nova, porta agarrando, árvore ficando torta, água de barro saindo do chão.', urgencia: 2, riscos: ['deslizamento'], guia: 'deslizamento' },
   { id: 'lugar-fresco', titulo: 'Achar um lugar fresco para ir', detalhe: 'Um lugar fresco e de graça, como biblioteca ou igreja.', urgencia: 2, riscos: ['calor'], guia: 'calor' },
   { id: 'garrafas', titulo: 'Ter uma garrafa de água para cada pessoa', detalhe: 'Leve sempre que sair no calor.', urgencia: 1, concluidaPor: { kit: 'garrafas' }, riscos: ['calor'], guia: 'calor' },

@@ -9,6 +9,7 @@ import {
   riscosOrdenados,
   alertaVencido,
   LIMITE_AGORA,
+  minimoDePessoas,
   organizarPassos,
   prioridadeTarefa,
   semanaDe,
@@ -23,6 +24,7 @@ import {
   linkMapa,
   localDoPerfil,
   mascaraCep,
+  perguntaAreaDeRisco,
   regiaoDaUf,
 } from '../src/lib/local';
 import { ESTADO_INICIAL, exportarCopia, importarCopia, normalizar } from '../src/lib/store';
@@ -203,6 +205,14 @@ describe('passos', () => {
     expect(passo.situacao).toBe('feita');
   });
 
+  it('"Não sei" sobre a área de risco põe a ligação para a Defesa Civil em primeiro, em qualquer região', () => {
+    // Centro-Oeste não tem risco de deslizamento: antes, o passo nem aparecia.
+    const naoSabe = perfilReal('Centro-Oeste', { areaDeRisco: 'nao-sei' });
+    expect(gerarTarefas(naoSabe, localDoPerfil(naoSabe), hoje)[0].id).toBe('risco-encosta');
+    const sabe = perfilReal('Centro-Oeste', { areaDeRisco: 'nao' });
+    expect(ids(sabe)).not.toContain('risco-encosta');
+  });
+
   it('ficam feitos sozinhos quando o plano ou a mochila já têm a informação', () => {
     const p = perfilReal('Sul');
     const m = localDoPerfil(p);
@@ -227,6 +237,23 @@ describe('passos', () => {
         if (t.link) expect(['kit', 'plano', 'emergencia']).toContain(t.link);
       }
     }
+  });
+});
+
+describe('formulário', () => {
+  it('o total de pessoas nunca fica menor que quem foi marcado', () => {
+    expect(minimoDePessoas({})).toBe(1);
+    expect(minimoDePessoas({ pet: 1 })).toBe(1);
+    expect(minimoDePessoas({ idoso: 1, crianca: 2, bebe: 1 })).toBe(4);
+    // Quem toma remédio pode ser o próprio idoso: não soma.
+    expect(minimoDePessoas({ idoso: 1, cronico: 1 })).toBe(1);
+    expect(minimoDePessoas({ cronico: 3 })).toBe(3);
+  });
+
+  it('a pergunta de área de risco usa os exemplos da região', () => {
+    expect(perguntaAreaDeRisco('Sudeste')).toBe('A casa fica perto de rio, morro ou rua que já alagou?');
+    expect(perguntaAreaDeRisco('Centro-Oeste')).toBe('A casa fica perto de rio, mato que pega fogo ou rua que já alagou?');
+    expect(perguntaAreaDeRisco(undefined)).toBe('A casa fica perto de rio, morro ou rua que já alagou?');
   });
 });
 

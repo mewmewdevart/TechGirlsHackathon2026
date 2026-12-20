@@ -2,9 +2,9 @@ import { Phone, ShieldCheck } from 'lucide-react';
 import { href } from '../../lib/router';
 import { LinkBotao } from '../atoms/Botao';
 
-export function Rodape() {
+export function Rodape({ semMargemTopo = false }: { semMargemTopo?: boolean }) {
   return (
-    <footer className="mt-8 border-t border-borda bg-areia-2 print:hidden">
+    <footer className={`${semMargemTopo ? 'mt-0' : 'mt-8 border-t border-borda-forte/60'} bg-areia-3 print:hidden`}>
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-8 pb-32 text-sm text-tinta-2 sm:px-6 lg:pb-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
           <div className="flex max-w-md flex-col gap-3">
@@ -49,7 +49,7 @@ export function Rodape() {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-1.5 border-t border-borda pt-4 text-xs text-tinta-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1.5 border-t border-borda-forte/60 pt-4 text-xs text-tinta-3 sm:flex-row sm:items-center sm:justify-between">
           <p>
             Criado para o <strong className="text-tinta-2">1º Hackathon Tech Girls</strong> · Saúde Pública (2026)
           </p>

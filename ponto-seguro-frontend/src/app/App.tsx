@@ -16,6 +16,7 @@ import { Inicio } from '../pages/Inicio';
 import { Mochila } from '../pages/Mochila';
 import { Passos } from '../pages/Passos';
 import { PlanoFamiliar } from '../pages/PlanoFamiliar';
+import { PlanoPronto } from '../pages/PlanoPronto';
 import type { Contexto } from './contexto';
 
 export function App() {
@@ -59,7 +60,7 @@ export function App() {
 
   if (!perfil || !municipio || rota.nome === 'perfil') {
     return (
-      <ModeloApp rota={rota} perfil={perfil}>
+      <ModeloApp rota={rota} perfil={perfil} fundoOnda>
         <BoasVindas key={rota.nome} perfilAtual={perfil} />
       </ModeloApp>
     );
@@ -74,6 +75,7 @@ export function App() {
     guia: () => (rota.nome === 'guia' ? <Guia id={rota.id} endereco={perfil.endereco} /> : null),
     ajustes: () => <Ajustes {...ctx} />,
     avisos: () => <Avisos perfil={perfil} />,
+    pronto: () => <PlanoPronto {...ctx} />,
   } as const;
   const pagina = rota.nome in paginas ? paginas[rota.nome as keyof typeof paginas]() : <Inicio {...ctx} />;
 

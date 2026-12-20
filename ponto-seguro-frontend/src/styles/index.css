@@ -106,6 +106,39 @@
     from { background-position: 150% 0; }
     to { background-position: -50% 0; }
   }
+
+  .landing-final__palco {
+    --onda-base: clamp(180px, 21vw, 300px);
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    width: 100%;
+    overflow: clip;
+  }
+  .landing-final__palco::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: var(--onda-base);
+    background: var(--color-areia-3);
+  }
+  .landing-final__onda {
+    position: absolute;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: clamp(110px, 22vw, 310px);
+    fill: var(--color-areia-3);
+    inset: auto 0 calc(var(--onda-base) - 1px);
+    pointer-events: none;
+  }
+  @media print {
+    .landing-final__palco::before,
+    .landing-final__onda {
+      display: none;
+    }
+  }
 }
 
 /* Microanimações da Capi. Ficam dentro do SVG: não mudam o tamanho nem empurram o layout. */

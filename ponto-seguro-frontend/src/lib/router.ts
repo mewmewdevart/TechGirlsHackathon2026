@@ -13,7 +13,8 @@ export type Rota =
   | { nome: 'pesquisar' }
   | { nome: 'avisos' }
   | { nome: 'ajustes' }
-  | { nome: 'perfil' };
+  | { nome: 'perfil' }
+  | { nome: 'pronto' };
 
 export function lerRota(hash = window.location.hash): Rota {
   const partes = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -29,6 +30,7 @@ export function lerRota(hash = window.location.hash): Rota {
     case 'avisos':
     case 'ajustes':
     case 'perfil':
+    case 'pronto':
       return { nome: a };
     case 'guias':
       return b ? { nome: 'guia', id: b } : { nome: 'guias' };

@@ -41,13 +41,28 @@ export function bairroDoPerfil(perfil: Perfil, m: Municipio) {
 
 export type Tarefa = TarefaModelo;
 
+/** A pessoa respondeu "Não sei" e o app também não sabe (não há mapa do bairro). */
+export function naoSabeAreaDeRisco(perfil: Perfil, m: Municipio): boolean {
+  return perfil.areaDeRisco === 'nao-sei' && !bairroDoPerfil(perfil, m);
+}
+
+/**
+ * Menor número de pessoas que bate com quem foi marcado. Idoso, criança, bebê e grávida
+ * são pessoas diferentes; quem toma remédio ou tem deficiência pode ser uma delas.
+ */
+export function minimoDePessoas(membros: Partial<Record<MembroTipo, number>>): number {
+  const n = (t: MembroTipo) => membros[t] ?? 0;
+  return Math.max(1, n('idoso') + n('crianca') + n('bebe') + n('gestante'), n('cronico'), n('pcd'));
+}
+
 function aplica(
-  cond: { riscos?: RiscoId[]; membros?: MembroTipo[]; areaDeRisco?: boolean },
+  cond: { riscos?: RiscoId[]; membros?: MembroTipo[]; areaDeRisco?: boolean; seNaoSabeAreaDeRisco?: boolean },
   perfil: Perfil,
   m: Municipio,
 ): boolean {
   const riscos = riscosDoMunicipio(m);
-  if (cond.riscos && !cond.riscos.some((r) => riscos.includes(r))) return false;
+  const porNaoSaber = Boolean(cond.seNaoSabeAreaDeRisco && naoSabeAreaDeRisco(perfil, m));
+  if (cond.riscos && !porNaoSaber && !cond.riscos.some((r) => riscos.includes(r))) return false;
   if (cond.membros && !temMembro(perfil, cond.membros)) return false;
   if (cond.areaDeRisco && !moraEmAreaDeRisco(perfil, m)) return false;
   return true;
@@ -76,6 +91,8 @@ export function prioridadeTarefa(t: Tarefa, perfil: Perfil, m: Municipio, hoje =
     if (daCidade.some((r) => r.reforcadoPor)) ajuste += 5;
   }
   if (t.areaDeRisco && moraEmAreaDeRisco(perfil, m)) ajuste += 1;
+  // Sem saber se a casa está em área de risco, descobrir isso vem antes de tudo.
+  if (t.seNaoSabeAreaDeRisco && naoSabeAreaDeRisco(perfil, m)) ajuste += 9;
   return t.urgencia * 10 - Math.min(ajuste, 9);
 }
 
