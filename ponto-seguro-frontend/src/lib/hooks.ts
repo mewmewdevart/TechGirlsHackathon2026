@@ -15,40 +15,6 @@ export function useOnline(): boolean {
   return online;
 }
 
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
-}
-
-export function useInstalar() {
-  const [evento, setEvento] = useState<BeforeInstallPromptEvent | null>(null);
-  const [instalado, setInstalado] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(display-mode: standalone)').matches,
-  );
-  useEffect(() => {
-    const aoOferecer = (e: Event) => {
-      e.preventDefault();
-      setEvento(e as BeforeInstallPromptEvent);
-    };
-    const aoInstalar = () => {
-      setInstalado(true);
-      setEvento(null);
-    };
-    window.addEventListener('beforeinstallprompt', aoOferecer);
-    window.addEventListener('appinstalled', aoInstalar);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', aoOferecer);
-      window.removeEventListener('appinstalled', aoInstalar);
-    };
-  }, []);
-  const instalar = async () => {
-    if (!evento) return;
-    await evento.prompt();
-    await evento.userChoice;
-    setEvento(null);
-  };
-  return { podeInstalar: Boolean(evento) && !instalado, instalado, instalar };
-}
 
 export function useTituloPagina(titulo: string) {
   useEffect(() => {

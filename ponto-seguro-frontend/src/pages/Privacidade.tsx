@@ -27,10 +27,12 @@ const Lista = ({ itens }: { itens: ReactNode[] }) => (
 
 const SERVICOS: { servico: string; recebe: string; quando: string; paraQue: string }[] = [
   { servico: 'ViaCEP', recebe: 'O CEP', quando: 'Quando você digita o CEP', paraQue: 'Descobrir a cidade e o bairro' },
-  { servico: 'BrasilAPI', recebe: 'O CEP', quando: 'Quando o plano é criado com CEP', paraQue: 'Achar o lugar do CEP no mapa. O app usa só um ponto perto, a cerca de 1 km, e não a sua casa' },
-  { servico: 'Open-Meteo', recebe: 'Um ponto perto da sua casa (a cerca de 1 km) ou só o nome da cidade', quando: 'Ao abrir “Meu plano”, no máximo a cada 30 minutos', paraQue: 'Previsão do tempo e qualidade do ar' },
-  { servico: 'INMET', recebe: 'Nada sobre você', quando: 'Ao abrir “Meu plano” ou “Estou fora de casa”', paraQue: 'O app baixa a lista de alertas do Brasil inteiro e escolhe, no seu próprio celular, os que valem para você' },
-  { servico: 'Google Maps', recebe: 'O CEP ou a posição do GPS', quando: 'Só se você tocar em “abre o mapa” ou “Ver no mapa”', paraQue: 'Mostrar postos, UPAs, abrigos ou onde você está' },
+  { servico: 'BrasilAPI', recebe: 'O CEP', quando: 'Uma vez, depois de criar o plano ou mudar o CEP', paraQue: 'Achar o lugar do CEP no mapa. O app guarda só um ponto perto, a cerca de 1 km, e não a sua casa' },
+  { servico: 'Open-Meteo', recebe: 'Um ponto perto da sua casa (a cerca de 1 km). Se esse ponto não for achado, só o nome da cidade', quando: 'Com o plano criado, ao abrir o app (o sino de avisos fica em todas as telas), no máximo a cada 30 minutos', paraQue: 'Previsão do tempo e qualidade do ar' },
+  { servico: 'INMET', recebe: 'Nada sobre você', quando: 'Com o plano criado, ao abrir o app, no máximo a cada 30 minutos. E em “Estou fora de casa”, depois de mostrar onde você está', paraQue: 'O app baixa a lista de alertas do Brasil inteiro e escolhe, no seu próprio aparelho, os que valem para a sua cidade ou para onde você está' },
+  { servico: 'Google Maps', recebe: 'O CEP (sem CEP, o bairro e a cidade) ou a posição do GPS', quando: 'Só se você tocar em um link de mapa, como “Posto de saúde” ou “Ver no mapa”', paraQue: 'Mostrar postos, UPAs, abrigos ou onde você está' },
+  { servico: 'Defesa Civil (SMS 40199)', recebe: 'O CEP, por SMS', quando: 'Só se você tocar no botão do SMS e mandar a mensagem', paraQue: 'Cadastrar o seu CEP para receber os alertas da Defesa Civil' },
+  { servico: 'WhatsApp', recebe: 'Que você abriu o canal da Defesa Civil', quando: 'Só se você tocar em “Alertas no WhatsApp”', paraQue: 'Seguir o canal oficial de alertas do seu estado' },
 ];
 
 export function Privacidade() {
@@ -51,7 +53,7 @@ export function Privacidade() {
           itens={[
             <><strong className="text-tinta">Sem cadastro e sem senha.</strong> O Ponto Seguro não guarda os dados de ninguém em outro computador.</>,
             <><strong className="text-tinta">O seu plano fica só neste aparelho.</strong> Ninguém mais vê, nem a equipe do projeto.</>,
-            <><strong className="text-tinta">Só sai o mínimo:</strong> o CEP e uma posição aproximada, para achar a cidade, o tempo e os alertas.</>,
+            <><strong className="text-tinta">Só sai o mínimo:</strong> o CEP e uma posição aproximada, para achar a cidade e o tempo. Os alertas oficiais são escolhidos no próprio aparelho.</>,
             <><strong className="text-tinta">Sem propaganda</strong> e sem nada que siga o que você faz na internet.</>,
           ]}
         />
@@ -65,8 +67,10 @@ export function Privacidade() {
             'Quantas pessoas moram na casa e quem precisa de cuidado especial (por exemplo: criança, pessoa idosa, quem toma remédio todo dia).',
             'Os passos e os itens da mochila que você marcou.',
             'O plano familiar: nomes e telefones dos contatos, pontos de encontro, rota de saída, quem cuida de quem e anotações.',
-            'As suas preferências, como "Texto maior".',
-            'Uma cópia da última previsão do tempo e dos últimos alertas, para funcionar sem internet.',
+            'Um ponto perto da casa, a cerca de 1 km, para buscar o tempo sem perguntar o CEP de novo.',
+            'Os ajustes de leitura: tamanho do texto, alto contraste, links destacados, menos animação e espaço entre linhas.',
+            'Uma cópia da última previsão do tempo e dos últimos alertas, para funcionar sem internet, e quais avisos você já viu, para o número do sino.',
+            'Os arquivos do próprio app (telas, letras e desenhos), para ele abrir sem internet. Eles não têm nenhum dado seu.',
           ]}
         />
       </Secao>
@@ -99,7 +103,8 @@ export function Privacidade() {
         <Lista
           itens={[
             'Ligações e SMS (como "Mandar por SMS" ou o 40199 da Defesa Civil) só acontecem quando você toca. Elas saem pelo telefone e pelas mensagens do seu próprio celular.',
-            'Como em qualquer site, a empresa que hospeda o Ponto Seguro anota automaticamente cada visita: o número da sua conexão de internet, o dia e a página aberta. O app não junta essas anotações com nenhuma outra informação.',
+            'Os links para sites oficiais (Defesa Civil, INMET, SP Sempre Alerta) só abrem quando você toca. Esses sites veem a visita, como em qualquer site, mas o app não conta de qual página você veio.',
+            'Como em qualquer site, a empresa que hospeda o Ponto Seguro (HostGator) anota automaticamente cada visita: o número da sua conexão de internet, o dia e a página aberta. O app não junta essas anotações com nenhuma outra informação.',
           ]}
         />
       </Secao>
@@ -108,8 +113,8 @@ export function Privacidade() {
         <Lista
           itens={[
             <>Só é usada na tela <a href={href('fora')} className="font-bold text-mar-forte underline">Estou fora de casa</a>, quando você toca em “Mostrar onde estou”. Antes, o navegador pede a sua permissão.</>,
-            'O lugar onde você está aparece só na tela. Ele não é salvo e não vai para a internet.',
-            'Ela só sai do aparelho se você escolher: mandando por SMS ou abrindo no mapa.',
+            'O lugar onde você está aparece só na tela. Ele não é salvo e não vai para a internet: até os alertas oficiais desse ponto são escolhidos no próprio aparelho.',
+            'Ela só sai do aparelho se você escolher: mandando por SMS, copiando, abrindo no mapa ou tocando em “Ouvir os números” num aparelho em que a voz usa a internet (veja abaixo).',
             'Você pode dizer não, ou mudar de ideia depois, nas configurações do navegador (o programa que abre sites, como o Chrome). O resto do app continua funcionando.',
           ]}
         />
@@ -117,8 +122,9 @@ export function Privacidade() {
 
       <Secao id="voz" titulo="Leitura em voz alta" icone={Volume2}>
         <p className="text-tinta-2">
-          O botão “Ouvir” usa a voz do próprio celular. Em alguns celulares, essa voz é feita pela internet, e a empresa do navegador recebe o texto que vai ser lido
-          (por exemplo, os passos de um guia). O app nunca lê em voz alta os dados do seu plano familiar.
+          O botão “Ouvir” usa a voz do próprio aparelho. Em alguns aparelhos, essa voz é feita pela internet, e a empresa do navegador recebe o texto que vai ser lido:
+          por exemplo, os passos de um guia, o resumo do plano (com o nome da cidade e o número de pessoas) ou, em “Ouvir os números”, a posição do GPS. O app nunca
+          lê em voz alta os nomes e telefones do seu plano familiar.
         </p>
       </Secao>
 
@@ -139,7 +145,7 @@ export function Privacidade() {
           itens={[
             <>Para ver ou mudar as respostas, abra <a href={href('ajustes')} className="font-bold text-mar-forte underline">Ajustes</a>.</>,
             '“Salvar uma cópia” baixa um arquivo com o seu plano, inclusive os contatos. Guarde esse arquivo em lugar seguro e não mande para quem você não conhece.',
-            <>Para apagar tudo, toque em <strong className="text-tinta">Ajustes → Apagar meus dados deste aparelho</strong>. Isso remove o plano e também a cópia do tempo e dos alertas. Você também pode apagar os dados deste site nas configurações do navegador.</>,
+            <>Para apagar tudo, toque em <strong className="text-tinta">Ajustes → Apagar meus dados deste aparelho</strong>. Isso remove o plano, os ajustes de leitura e também a cópia do tempo e dos alertas. Você também pode apagar os dados deste site nas configurações do navegador.</>,
           ]}
         />
       </Secao>

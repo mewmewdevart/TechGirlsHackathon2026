@@ -11,7 +11,7 @@ import { familiaExemplo } from '../data/exemplo';
 import { REVISADO_EM } from '../data/guias';
 import { baixarArquivo } from '../lib/arquivo';
 import { dataLocal } from '../lib/atualizacao';
-import { useInstalar } from '../lib/hooks';
+import { comoInstalar, ondeFicaOAtalho, useInstalar } from '../lib/instalar';
 import { enderecoCurto } from '../lib/local';
 import { pessoasNaCasa } from '../lib/plano';
 import { href, irPara } from '../lib/router';
@@ -34,7 +34,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const dialogoExemplo = useRef<HTMLDialogElement>(null);
   const arquivo = useRef<HTMLInputElement>(null);
-  const { podeInstalar, instalado, instalar } = useInstalar();
+  const { podeInstalar, instalado, instalar, aparelho } = useInstalar();
   const [guardado, setGuardado] = useState<boolean | null>(null);
   const pessoas = pessoasNaCasa(perfil);
 
@@ -62,7 +62,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
   const guardarFixo = async () => {
     const ok = await pedirArmazenamentoFixo();
     setGuardado(ok);
-    avisar(ok ? 'Pronto: o celular vai manter o plano guardado.' : 'O celular não deixou. Salve uma cópia de vez em quando.', { tipo: ok ? 'sucesso' : 'info' });
+    avisar(ok ? 'Pronto: o navegador vai manter o plano guardado.' : 'O navegador não deixou. Salve uma cópia de vez em quando.', { tipo: ok ? 'sucesso' : 'info' });
   };
 
   const usarExemplo = () => {
@@ -79,7 +79,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
         </li>
       </Grupo>
 
-      <Grupo id="guardar" titulo="Guardar o plano" descricao="Não precisa de conta nem senha. O plano fica guardado neste celular. Para passar para outro celular, salve uma cópia.">
+      <Grupo id="guardar" titulo="Guardar o plano" descricao="Não precisa de conta nem senha. O plano fica guardado neste aparelho, no celular ou no computador. Para passar para outro aparelho, salve uma cópia.">
         <li>
           <LinhaAjusteBotao onClick={salvarCopia} icone={FileDown} titulo="Salvar uma cópia" detalhe="Baixa um arquivo com o seu plano" />
         </li>
@@ -89,21 +89,21 @@ export function Ajustes({ estado, perfil }: Contexto) {
         </li>
         <li>
           {guardado ? (
-            <LinhaAjusteInfo ok icone={HardDrive} titulo="O celular vai manter seu plano guardado" />
+            <LinhaAjusteInfo ok icone={HardDrive} titulo="O navegador vai manter seu plano guardado" />
           ) : (
-            <LinhaAjusteBotao onClick={guardarFixo} icone={HardDrive} titulo="Não deixar o celular apagar o plano" detalhe="Mesmo se a memória do celular encher" />
+            <LinhaAjusteBotao onClick={guardarFixo} icone={HardDrive} titulo="Não deixar o navegador apagar o plano" detalhe="Mesmo se a memória do aparelho encher" />
           )}
         </li>
         <li>
           {instalado ? (
-            <LinhaAjusteInfo ok icone={CheckCircle2} titulo="App instalado neste aparelho" />
+            <LinhaAjusteInfo ok icone={CheckCircle2} titulo="App instalado neste aparelho" detalhe={ondeFicaOAtalho(aparelho)} />
           ) : podeInstalar ? (
-            <LinhaAjusteBotao onClick={instalar} icone={Download} titulo="Instalar o app" detalhe="Abre pela tela inicial, mesmo sem internet" />
+            <LinhaAjusteBotao onClick={instalar} icone={Download} titulo="Instalar o app" detalhe={ondeFicaOAtalho(aparelho)} />
           ) : (
             <LinhaAjusteInfo
               icone={Download}
               titulo="Instalar o app"
-              detalhe="No menu do navegador, toque em “Adicionar à tela inicial”. No iPhone, use o botão Compartilhar do Safari."
+              detalhe={comoInstalar(aparelho)}
             />
           )}
         </li>

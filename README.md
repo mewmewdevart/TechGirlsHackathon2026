@@ -7,26 +7,35 @@
   <p>
     <a href="https://mewmewdevart.online/">Acessar o Ponto Seguro</a> ·
     <a href="https://github.com/mewmewdevart/TechGirlsHackathon2026">Código no GitHub</a> ·
+    <a href="docs/video-pitch-ponto-seguro.mp4">Vídeo Pitch (1 min)</a> ·
     <a href="https://mewmewdevart.online/#/privacidade">Política de Privacidade</a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/Tema-Sa%C3%BAde%20P%C3%BAblica-4D5382?style=for-the-badge" alt="Tema Saúde Pública" />
     <img src="https://img.shields.io/badge/PWA-Funciona%20offline-4D5382?style=for-the-badge" alt="PWA que funciona offline" />
     <img src="https://img.shields.io/badge/React%2019%20%7C%20TypeScript-Vite%208-4D5382?style=for-the-badge" alt="React 19, TypeScript e Vite 8" />
-    <img src="https://img.shields.io/badge/Testes-83%20passando-4D5382?style=for-the-badge" alt="83 testes passando" />
+    <img src="https://img.shields.io/badge/Testes-86%20passando-4D5382?style=for-the-badge" alt="86 testes passando" />
   </p>
 </div>
 
 <br>
 
 > [!TIP]
-> **Roteiro rápido da demonstração (2 minutos):** em [mewmewdevart.online](https://mewmewdevart.online/), toque em **Ver com uma família de exemplo**. **1)** Em **Meu plano**, veja o tempo ao vivo, os alertas oficiais do INMET e abra a **Mochila** calculada para 4 pessoas. **2)** Em **O que fazer**, abra **Inundações** e veja o que fazer antes, durante e depois. **3)** Em **Emergência**, toque em **Está na rua, no carro ou no transporte?**, escolha **No carro** e **A água está subindo**, e depois **Simular (demonstração)**. **4)** Ative o **modo avião** e recarregue: tudo continua funcionando.
+> **Roteiro rápido da demonstração (2 minutos, no celular ou no computador):** abra [mewmewdevart.online](https://mewmewdevart.online/) e toque ou clique em **Ver com uma família de exemplo**. **1)** Em **Meu plano**, veja o tempo ao vivo, os alertas oficiais do INMET e abra a **Mochila** calculada para 4 pessoas. **2)** Em **O que fazer**, abra **Inundações** e veja o que fazer antes, durante e depois. **3)** Em **Emergência**, escolha **Está na rua, no carro ou no transporte?**, depois **No carro**, **A água está subindo** e **Simular (demonstração)**. **4)** Instale o app: no computador, pelo ícone de instalar na barra de endereço do Chrome ou do Edge; no celular, pelo botão **Instalar** ou pelo menu do navegador. **5)** Desligue a internet (modo avião no celular, Wi-Fi ou cabo no computador) e abra o app de novo: tudo continua funcionando.
+
+## 🎬 Vídeo Pitch (1 minuto)
+
+Apresentação rápida do **Ponto Seguro** em 56 segundos, mostrando o problema de saúde pública, o plano personalizado da família, os alertas do INMET, os guias de emergência, a acessibilidade e a instalação no celular ou na área de trabalho:
+
+<video src="docs/video-pitch-ponto-seguro.mp4" controls preload="metadata" width="100%"></video>
+
+> ▶️ Caso o player não apareça no navegador, [clique aqui para assistir ou baixar o vídeo pitch (MP4 · 56s)](docs/video-pitch-ponto-seguro.mp4).
 
 ## 📌 Resumo do Projeto
 
 O **Ponto Seguro** é um app web instalável (PWA) feito para o **1º Hackathon Tech Girls**, com o tema **Saúde Pública**. Ele nasce de uma constatação simples: **o que falta não é alerta, é preparo**. Os alertas oficiais (INMET e SMS 40199 da Defesa Civil) avisam quando o perigo já está chegando. A maior parte dos desastres climáticos **volta na mesma época todo ano**, e quase ninguém usa esse tempo para preparar a casa, a mochila e a família, principalmente quem tem menos recursos.
 
-O app responde a uma promessa: **"Diga onde você mora e quantas pessoas moram com você. O app diz o que preparar."** São 3 perguntas numa tela só, e o plano fica salvo no próprio celular, sem conta, sem login e sem servidor.
+O app responde a uma promessa: **"Diga onde você mora e quantas pessoas moram com você. O app diz o que preparar."** São 3 perguntas numa tela só, e o plano fica salvo no próprio aparelho, no celular ou no computador, sem conta, sem login e sem servidor.
 
 - **Por que é saúde pública:** enchentes, calor e frio extremos matam e adoecem todo ano, e quem mais sofre são idosos, crianças e quem tem menos estudo. O Ponto Seguro faz **prevenção**, que é a base da atenção primária do SUS: prepara a família antes, para evitar afogamentos, leptospirose, desidratação e hipotermia, e menos gente precisar do posto ou da UPA depois.
 - **Vale para o Brasil todo:** o tempo, os alertas oficiais e os riscos seguem a cidade da casa, e o link de orientação oficial leva à Defesa Civil do estado da pessoa.
@@ -69,7 +78,7 @@ O app responde a uma promessa: **"Diga onde você mora e quantas pessoas moram c
 - **12 guias de antes, durante e depois:** Inundações, Tempestades, Vendaval, Deslizamentos, Calor extremo, Baixas temperaturas, Estiagem, Incêndios florestais, Dengue, Queda de energia, Afogamento e Produtos perigosos. Cada um traz os **sinais que pedem socorro na hora** e o bloco **Cuide da saúde depois** (leptospirose, desidratação, hipotermia, dengue, tétano, remédios de geladeira e saúde mental com o CVV 188).
 - **Ajuda também fora de casa:** na rua, no carro, no transporte ou num prédio, dois toques mostram o que fazer agora (16 combinações). O botão **Mostrar onde estou** usa o GPS, que funciona sem internet, para ditar a posição ao 193 ou mandar por SMS, e mostra os alertas oficiais daquele ponto.
 - **Link oficial pelo estado da casa:** quem mora em SP vai para a página do SP Sempre Alerta daquele guia; quem mora em outro estado vai para a Defesa Civil de lá (25 das 27 unidades da federação, conferidas em dezembro de 2026); sem endereço, vai para a Defesa Civil Nacional.
-- **Offline-first e sem cadastro:** depois do primeiro acesso, o app inteiro fica no aparelho e funciona em **modo avião**. O plano vai para outro celular por um arquivo de cópia, sem conta.
+- **Instala no celular e no computador:** o app vira um ícone na tela inicial do celular ou um atalho na área de trabalho do computador, abre em janela própria e funciona em **modo avião** depois do primeiro acesso. O plano vai para outro aparelho por um arquivo de cópia, sem conta.
 - **Simples para qualquer pessoa:** frases curtas, a mascote **Capi** (capivara de capa de chuva, personagem original em SVG), botão **Ouvir** em todas as telas importantes e **Ajustes de leitura** a um toque.
 - **Sem jogo onde não deve ter:** a única gamificação é a missão da semana, sem punição. Não há ranking nem pontos nas telas de emergência.
 
@@ -92,7 +101,9 @@ O código segue o **Atomic Design**: peças pequenas formam peças maiores, e as
 
 ```text
 TechGirlsHackathon2026/
-├── docs/prints/                    # Prints das telas usados neste README
+├── docs/
+│   ├── prints/                     # Prints das telas usados neste README
+│   └── video-pitch-ponto-seguro.mp4 # Vídeo pitch de apresentação do projeto (56s)
 ├── ponto-seguro-frontend/
 │   ├── public/                     # Ícones do PWA, logo, imagem de compartilhamento e .htaccess da HostGator
 │   ├── src/
@@ -107,7 +118,7 @@ TechGirlsHackathon2026/
 │   │   ├── data/                   # Guias, passos, mochila, fora de casa, Defesa Civil e a cidade fictícia
 │   │   ├── lib/                    # Regras sem interface: plano, clima, INMET, CEP, rotas, estado, busca, fala, leitura
 │   │   └── styles/index.css        # Tailwind, tokens da identidade (@theme) e base
-│   ├── tests/                      # 83 testes com Vitest
+│   ├── tests/                      # 86 testes com Vitest
 │   ├── .env.production             # Endereço do site usado no build (https://mewmewdevart.online/)
 │   └── vite.config.ts              # React, Tailwind, PWA, SEO e Vitest
 └── README.md
@@ -147,12 +158,28 @@ TechGirlsHackathon2026/
 
 - **Linguagem simples:** frases curtas e palavras do dia a dia. "Perigo Potencial" do INMET aparece como **Atenção**; o índice de qualidade do ar virou **"Nota do ar (quanto menor, melhor)"**; a precisão do GPS virou **"Pode errar até 40 metros"**.
 - **A Capi:** a mascote é uma capivara, bicho bem brasileiro que vive perto de rios e sabe lidar com a água que sobe. Ela aparece onde tem uma dica útil, com uma pose ligada ao assunto da tela: acenando nas boas-vindas, ao telefone na Emergência, com a prancheta no Plano familiar.
-- **Mobile-first:** barra inferior no celular e abas no topo a partir de 1024 px. Quando o topo fica apertado, o nome "Ponto Seguro" some e fica só o logo.
+- **Celular e computador:** barra inferior no celular e abas no topo a partir de 1024 px. Quando o topo fica apertado, o nome "Ponto Seguro" some e fica só o logo.
 
 #### Ajustes de leitura
 
 <img width="1440" height="900" alt="Página Ajustes de leitura com os botões A menos e A mais para o tamanho do texto, as opções de alto contraste, destacar links, reduzir animações e espaço entre linhas, e um texto de exemplo" src="docs/prints/ajustes-de-leitura.png" />
 
+
+## 💻 Instalar no Celular e no Computador
+
+O Ponto Seguro é um **PWA**: dá para instalar como app, sem loja, e abrir depois pelo ícone, mesmo sem internet. Quando o navegador permite, aparece o botão **Instalar** em Meu plano e em Ajustes. Quando não, Ajustes mostra o passo a passo certo para o aparelho.
+
+| Onde | Como instalar | Onde fica depois |
+| :--- | :--- | :--- |
+| **Computador** (Chrome ou Edge, Windows, Mac ou Linux) | Ícone de instalar no fim da barra de endereço, ou menu do navegador → **Instalar Ponto Seguro** | Atalho na **área de trabalho** e no menu Iniciar, em janela própria |
+| **Mac** (Safari) | Menu **Arquivo → Adicionar ao Dock** | Ícone no Dock |
+| **Android** (Chrome) | Botão **Instalar**, ou menu ⋮ → **Instalar app** | Ícone na tela inicial |
+| **iPhone e iPad** (Safari) | **Compartilhar → Adicionar à Tela de Início** | Ícone na tela inicial |
+| **Firefox** | Não instala apps: abra no Chrome ou no Edge, ou salve nos favoritos | — |
+
+- **Atalhos:** clicando com o botão direito no ícone (computador) ou segurando o ícone (Android), aparecem **Emergência**, **Estou fora de casa** e **O que fazer**.
+- **O plano fica no aparelho:** o app instalado usa os mesmos dados do site no mesmo navegador. No **iPhone**, o app instalado guarda os dados separado do Safari, então o melhor é criar o plano já pelo ícone, ou levar o plano com **Salvar uma cópia** e **Abrir uma cópia**.
+- **Do celular para o computador (e vice-versa):** em Ajustes, **Salvar uma cópia** baixa um arquivo `.json`; no outro aparelho, **Abrir uma cópia** carrega o mesmo plano, sem conta.
 
 ## 💾 Dados e Privacidade
 
@@ -160,13 +187,14 @@ TechGirlsHackathon2026/
 
 | Onde fica | Chave | O que guarda |
 | :--- | :--- | :--- |
-| `localStorage` | `meu-ponto-seguro:v1` | Endereço, pessoas da casa, passos feitos, mochila, plano familiar e ajustes de leitura |
+| `localStorage` | `meu-ponto-seguro:v1` | Endereço, pessoas da casa, passos feitos, mochila, plano familiar, ajustes de leitura e um ponto aproximado da casa (cerca de 1 km) para buscar o tempo |
 | `localStorage` | `meu-ponto-seguro:clima`, `meu-ponto-seguro:inmet` | Última previsão e últimos alertas, para aparecerem sem internet com o horário da atualização |
 | `localStorage` | `meu-ponto-seguro:avisos-lidos` | Quais avisos a pessoa já viu, para o número do sino |
-| Cache do service worker | `workbox-precache-v2` | O app inteiro (código, fonte, ilustrações e ícones) para funcionar em modo avião |
+| Cache do service worker | `workbox-precache-v2` | O app inteiro (código, fonte, ilustrações e ícones) para funcionar sem internet |
 
 - **O que sai do aparelho:** só o **CEP**, enviado ao ViaCEP (cidade) e à BrasilAPI (posição do CEP) quando a pessoa digita. Antes de buscar a previsão no Open-Meteo, o app **arredonda a posição para cerca de 1 km**. Nomes e telefones do plano familiar nunca saem.
-- **GPS:** só é pedido quando a pessoa toca em **Mostrar onde estou**. Fica apenas na tela e não é salvo nem enviado.
+- **Só quando a pessoa toca:** o SMS 40199 leva o CEP à Defesa Civil, os links de mapa levam o CEP (ou o bairro e a cidade) ao Google Maps, e o botão de WhatsApp abre o canal oficial do estado.
+- **GPS:** só é pedido quando a pessoa toca em **Mostrar onde estou**. Fica apenas na tela e não é salvo nem enviado; os alertas daquele ponto são escolhidos no aparelho. Só sai se a pessoa mandar por SMS, copiar, abrir no mapa ou usar **Ouvir os números** num aparelho cuja voz depende da internet.
 - **Alertas oficiais:** a lista de avisos ativos do INMET é baixada inteira, sem nenhum dado da pessoa, e filtrada no aparelho pela cidade.
 - **Avisos do app:** calculados pela previsão com regras simples (chuva de 30 mm ou mais, máxima de 34 °C ou mais, rajadas de 60 km/h ou mais). Não são oficiais, e cada cartão diz isso.
 
@@ -236,7 +264,7 @@ O app está em **https://mewmewdevart.online/**, o domínio principal da conta, 
 2. Rode `npm run build`. Sai tudo em `dist/`, inclusive o arquivo oculto `.htaccess`.
 3. No cPanel, confira em **SSL/TLS Status** se o certificado do domínio está ativo. O `.htaccess` manda todo mundo para `https://` e tira o `www.`.
 4. No **Gerenciador de Arquivos**, envie **o conteúdo** de `dist/` para `public_html` (ou um `.zip` dele e use **Extract**). Ligue "Mostrar arquivos ocultos" para ver o `.htaccess`.
-5. Abra o site no celular, use "Adicionar à tela inicial", abra uma vez com internet e teste no modo avião.
+5. Instale o app no celular e no computador (veja "Instalar no celular e no computador"), abra uma vez com internet e teste sem internet.
 
 O `.htaccess` também envia os cabeçalhos de segurança (HSTS, CSP com as APIs usadas, `X-Frame-Options`), guarda em cache por 1 ano só os arquivos com hash no nome e nunca guarda `index.html`, `sw.js` e o manifest, para as atualizações chegarem. Se adicionar uma API nova, inclua o domínio no `connect-src` do `.htaccess` e do `vite.config.ts`. Se o site der erro 500 logo depois do envio, apague a linha `Options -Indexes` do `.htaccess`.
 
@@ -251,13 +279,14 @@ npm run lint       # ESLint
 npm run build      # checagem de tipos (tsc -b) e build de produção
 ```
 
-Atualmente o projeto tem **83 testes automatizados passando, em 4 arquivos**.
+Atualmente o projeto tem **86 testes automatizados passando, em 5 arquivos**.
 
 | Arquivo | Casos | Cobertura |
 | :--- | :---: | :--- |
 | `tests/plano.test.ts` | 54 | CEP, lugar do plano, pessoas na casa, passos, formulário, área de risco, alerta do momento, cópia de segurança, leitura rápida dos guias, navegação em 3 abas, tempo ao vivo (Open-Meteo), pesquisa, alertas oficiais do INMET, saúde depois do desastre e coordenadas por CEP |
 | `tests/fora.test.ts` | 19 | Estou fora de casa (conteúdo, posição e rota), dados desatualizados sem internet, Política de Privacidade, pesquisa e avisos em página própria, cores da Capi e avisos do app que não repetem os oficiais |
 | `tests/leitura.test.ts` | 6 | Ajustes de leitura: tamanhos, limites, migração da opção antiga e classes aplicadas |
+| `tests/instalar.test.ts` | 3 | Instalação no celular e no computador: reconhece o aparelho (iPhone, Android, Chrome/Edge, Safari no Mac, Firefox) e mostra o passo a passo e onde fica o atalho |
 | `tests/defesaCivil.test.ts` | 4 | Link oficial pelo estado da casa: SP Sempre Alerta, portais estaduais, Defesa Civil Nacional e estados sem portal |
 
 
@@ -268,6 +297,13 @@ Atualmente o projeto tem **83 testes automatizados passando, em 4 arquivos**.
 - Sem conta, o plano fica num navegador só. Para levar a outro aparelho, use **Salvar uma cópia** em Ajustes.
 
 **Próximos passos:** usar a setorização de áreas de risco do Serviço Geológico do Brasil (SGB/CPRM) e o monitoramento do Cemaden para deixar os riscos mais precisos e avisar no modo **Estou fora de casa** quando a pessoa estiver perto de uma área de risco; listar as UBS mais próximas pela base do CNES/DATASUS; e somar os alertas do Cemaden aos do INMET.
+
+**Outros idiomas (espanhol e inglês):** ficou para depois do hackathon, de propósito. O app é feito de orientações de segurança e saúde, e um erro de tradução numa orientação de enchente ou de leptospirose é pior do que não traduzir. Além disso, os alertas do INMET, os links da Defesa Civil e o SMS 40199 só existem em português. O plano é este:
+
+1. **Espanhol primeiro**, pensando em quem chegou ao Brasil vindo de outros países da América do Sul. Muitos imigrantes venezuelanos vivem no Norte (Roraima e Amazonas), justamente onde as cheias são longas, e há também as cidades de fronteira com Bolívia e Paraguai.
+2. **Começar pelo que salva vida:** Emergência, Estou fora de casa e os sinais de socorro dos guias, que têm pouco texto. Depois, o resto dos guias, a mochila e os passos.
+3. **Inglês por último**, para turistas e visitantes.
+4. **Revisão por falantes nativos** antes de publicar, do mesmo jeito que os guias precisam ser validados por profissionais de saúde. A voz do botão Ouvir também muda de idioma, e o app avisa quando o alerta oficial vier só em português.
 
 
 ## 👥 Autoria

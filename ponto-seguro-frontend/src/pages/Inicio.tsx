@@ -12,7 +12,8 @@ import { PrevisaoSemana } from '../components/organisms/PrevisaoSemana';
 import { ResumoCasa } from '../components/organisms/ResumoCasa';
 import { useAlertasDaCasa } from '../hooks/useAlertasDaCasa';
 import { useClima } from '../lib/clima';
-import { useInstalar, useTituloPagina } from '../lib/hooks';
+import { useTituloPagina } from '../lib/hooks';
+import { useInstalar } from '../lib/instalar';
 import { ehExemplo } from '../lib/local';
 import { gerarKit, organizarPassos, pendenciasPlano, pessoasNaCasa, semanaDe } from '../lib/plano';
 import { acoes } from '../lib/store';
@@ -28,7 +29,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
   // A fila já vem por prioridade: o primeiro que não está feito é o próximo passo.
   const proxima = passos.find((p) => p.situacao !== 'feita')?.tarefa;
   const pessoas = pessoasNaCasa(perfil);
-  const { podeInstalar, instalar } = useInstalar();
+  const { podeInstalar, instalar, aparelho } = useInstalar();
   const clima = useClima(perfil);
   const oficiais = useAlertasDaCasa(perfil);
   const exemplo = ehExemplo(perfil);
@@ -85,7 +86,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
           <CartaoAvisos oficiais={oficiais} cidade={exemplo ? `uma cidade real do ${perfil.endereco.uf}` : perfil.endereco.cidade} cep={perfil.endereco.cep} uf={perfil.endereco.uf} />
           <CartaoAr clima={clima.clima} carregando={clima.estado === 'carregando'} />
           <AlertaEstacao municipio={municipio} uf={perfil.endereco.uf} />
-          {podeInstalar && <CartaoInstalar onInstalar={instalar} />}
+          {podeInstalar && <CartaoInstalar onInstalar={instalar} aparelho={aparelho} />}
         </aside>
       </div>
 

@@ -59,7 +59,7 @@ export default defineConfig(({ mode }) => ({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
+      includeAssets: ['favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'icone-apple-180x180.png', 'logo.svg'],
       manifest: {
         name: 'Ponto Seguro — Calma, nós temos um plano.',
         short_name: 'Ponto Seguro',
@@ -72,18 +72,29 @@ export default defineConfig(({ mode }) => ({
         orientation: 'any',
         background_color: '#f5f6f2',
         theme_color: '#4d5382',
+        id: './',
         categories: ['health', 'utilities'],
+        // Atalhos: aparecem ao clicar com o botão direito no ícone (computador) ou ao segurar o ícone (Android).
+        shortcuts: [
+          { name: 'Emergência', short_name: 'Emergência', description: 'Números 192, 193, 199 e 190', url: './#/emergencia' },
+          { name: 'Estou fora de casa', short_name: 'Fora de casa', description: 'O que fazer na rua, no carro ou no transporte', url: './#/fora' },
+          { name: 'O que fazer', short_name: 'O que fazer', description: 'Guias de antes, durante e depois', url: './#/guias' },
+        ],
+        // Prints na janela de instalação: largo para computador, estreito para celular.
+        screenshots: [
+          { src: 'screenshots/computador-meu-plano.png', sizes: '1440x900', type: 'image/png', form_factor: 'wide', label: 'Meu plano no computador' },
+          { src: 'screenshots/celular-meu-plano.png', sizes: '780x1688', type: 'image/png', form_factor: 'narrow', label: 'Meu plano no celular' },
+        ],
         icons: [
-          { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
-          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icone-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,webmanifest,json,woff2}'],
         navigateFallback: 'index.html',
-        globIgnores: ['**/og-1200x630.png'],
+        globIgnores: ['**/og-1200x630.png', '**/screenshots/**', '**/site.webmanifest'],
       },
     }),
   ],
