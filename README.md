@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/Tema-Sa%C3%BAde%20P%C3%BAblica-4D5382?style=for-the-badge" alt="Tema Saúde Pública" />
     <img src="https://img.shields.io/badge/PWA-Funciona%20offline-4D5382?style=for-the-badge" alt="PWA que funciona offline" />
     <img src="https://img.shields.io/badge/React%2019%20%7C%20TypeScript-Vite%208-4D5382?style=for-the-badge" alt="React 19, TypeScript e Vite 8" />
-    <img src="https://img.shields.io/badge/Testes-86%20passando-4D5382?style=for-the-badge" alt="86 testes passando" />
+    <img src="https://img.shields.io/badge/Testes-87%20passando-4D5382?style=for-the-badge" alt="87 testes passando" />
   </p>
 </div>
 
@@ -119,9 +119,9 @@ TechGirlsHackathon2026/
 │   │   ├── pages/                  # As 15 telas (tabela abaixo)
 │   │   ├── hooks/                  # Endereço pelo CEP, alertas da casa e avisos do tempo
 │   │   ├── data/                   # Guias, passos, mochila, fora de casa, Defesa Civil e a cidade fictícia
-│   │   ├── lib/                    # Regras sem interface: plano, clima, INMET, CEP, rotas, estado, busca, fala, leitura
+│   │   ├── lib/                    # Regras sem interface: plano, clima, INMET, CEP, rotas, estado, busca, fala, som, leitura
 │   │   └── styles/index.css        # Tailwind, tokens da identidade (@theme) e base
-│   ├── tests/                      # 86 testes com Vitest
+│   ├── tests/                      # 87 testes com Vitest
 │   ├── .env.production             # Endereço do site usado no build (https://mewmewdevart.online/)
 │   └── vite.config.ts              # React, Tailwind, PWA, SEO e Vitest
 └── README.md
@@ -134,9 +134,9 @@ TechGirlsHackathon2026/
 | Boas-vindas | `#/inicio` (sem plano) | As 3 perguntas: onde mora, quem mora na casa e se a casa fica perto de rio, morro ou rua que já alagou (`BoasVindas.tsx`) |
 | Plano pronto | `#/pronto` | Resumo do plano recém-criado e o primeiro passo (`PlanoPronto.tsx`) |
 | Meu plano | `#/inicio` | Tempo ao vivo, previsão de 8 dias, avisos, qualidade do ar, progresso e missão da semana (`Inicio.tsx`) |
-| Passos | `#/preparo` | Tarefas em ordem, com prazo, separadas em Agora e Depois (`Passos.tsx`) |
-| Mochila de emergência | `#/kit` | Itens e quantidades calculados pelo número de pessoas, com lista para imprimir (`Mochila.tsx`) |
-| Plano familiar | `#/plano` | Contatos, pontos de encontro e quem cuida de quem, para imprimir (`PlanoFamiliar.tsx`) |
+| Passos | `#/preparo` | Tarefas em ordem, com prazo, separadas em Agora e Depois, com leitura em voz alta e impressão (`Passos.tsx`) |
+| Mochila de emergência | `#/kit` | Itens e quantidades calculados pelo número de pessoas, com leitura em voz alta e lista para imprimir (`Mochila.tsx`) |
+| Plano familiar | `#/plano` | Contatos, pontos de encontro e quem cuida de quem, com leitura em voz alta e versão para imprimir (`PlanoFamiliar.tsx`) |
 | O que fazer | `#/guias` | Os 12 guias, com os riscos mais comuns da região no topo (`Guias.tsx`) |
 | Guia | `#/guias/enchente` | Antes, durante e depois, sinais de socorro e cuidados com a saúde (`Guia.tsx`) |
 | Emergência | `#/emergencia` | 192, 193, 199 e 190 em botões grandes e mapa de posto, UPA e abrigo perto do CEP (`Emergencia.tsx`) |
@@ -144,7 +144,7 @@ TechGirlsHackathon2026/
 | Avisos | `#/avisos` | Alertas oficiais do INMET e avisos calculados pela previsão (`Avisos.tsx`) |
 | Pesquisar | `#/pesquisar` | Busca em guias, passos e itens da mochila, sem ligar para acentos (`Pesquisar.tsx`) |
 | Ajustes de leitura | `#/leitura` | Tamanho do texto, alto contraste, links, animações e espaço entre linhas (`Leitura.tsx`) |
-| Ajustes | `#/ajustes` | Mudar a casa, salvar e abrir uma cópia do plano, instalar o app e apagar os dados (`Ajustes.tsx`) |
+| Ajustes | `#/ajustes` | Mudar a casa, ativar/desativar o som das notificações, salvar e abrir uma cópia do plano, instalar o app e apagar os dados (`Ajustes.tsx`) |
 | Política de Privacidade | `#/privacidade` | O que fica no aparelho, o que sai e para qual serviço (`Privacidade.tsx`) |
 
 
@@ -154,10 +154,10 @@ TechGirlsHackathon2026/
 | :--- | :--- |
 | **Ajustes de leitura** (`Aa` no topo) | Texto de 90% a 150%, alto contraste, links destacados, menos animação e mais espaço entre linhas. Ficam salvos no aparelho e valem para todas as telas |
 | **Fonte** | Atkinson Hyperlegible Next, criada pelo Braille Institute para pessoas com baixa visão, guardada para uso offline |
-| **Ouvir** | Leitura em voz alta (Web Speech API) dos passos, dos números de emergência e da posição do GPS |
+| **Ouvir** | Leitura em voz alta (Web Speech API) dos passos, da mochila, do plano familiar, dos guias, dos números de emergência e da posição do GPS |
 | **Teclado e leitor de tela** | HTML semântico, link "Pular para o conteúdo", `fieldset` e `legend` nas perguntas, `aria-pressed` nos botões de escolha e skeletons anunciados como "Carregando…" |
 | **Toque e contraste** | Áreas de toque com pelo menos 44 px, foco visível e contraste AA |
-| **Movimento e impressão** | Respeita `prefers-reduced-motion` e tem versão para impressão da mochila e do plano familiar |
+| **Movimento, som e impressão** | Respeita `prefers-reduced-motion`, toca aviso sonoro offline nas notificações (configurável em Ajustes) e tem versão para impressão dos passos, da mochila e do plano familiar |
 
 - **Linguagem simples:** frases curtas e palavras do dia a dia. "Perigo Potencial" do INMET aparece como **Atenção**; o índice de qualidade do ar virou **"Nota do ar (quanto menor, melhor)"**; a precisão do GPS virou **"Pode errar até 40 metros"**.
 - **A Capi:** a mascote é uma capivara, bicho bem brasileiro que vive perto de rios e sabe lidar com a água que sobe. Ela aparece onde tem uma dica útil, com uma pose ligada ao assunto da tela: acenando nas boas-vindas, ao telefone na Emergência, com a prancheta no Plano familiar.
@@ -190,7 +190,7 @@ O Ponto Seguro é um **PWA**: dá para instalar como app, sem loja, e abrir depo
 
 | Onde fica | Chave | O que guarda |
 | :--- | :--- | :--- |
-| `localStorage` | `meu-ponto-seguro:v1` | Endereço, pessoas da casa, passos feitos, mochila, plano familiar, ajustes de leitura e um ponto aproximado da casa (cerca de 1 km) para buscar o tempo |
+| `localStorage` | `meu-ponto-seguro:v1` | Endereço, pessoas da casa, passos feitos, mochila, plano familiar, ajustes de leitura, preferência de som das notificações e um ponto aproximado da casa (cerca de 1 km) para buscar o tempo |
 | `localStorage` | `meu-ponto-seguro:clima`, `meu-ponto-seguro:inmet` | Última previsão e últimos alertas, para aparecerem sem internet com o horário da atualização |
 | `localStorage` | `meu-ponto-seguro:avisos-lidos` | Quais avisos a pessoa já viu, para o número do sino |
 | Cache do service worker | `workbox-precache-v2` | O app inteiro (código, fonte, ilustrações e ícones) para funcionar sem internet |
@@ -282,13 +282,13 @@ npm run lint       # ESLint
 npm run build      # checagem de tipos (tsc -b) e build de produção
 ```
 
-Atualmente o projeto tem **86 testes automatizados passando, em 5 arquivos**.
+Atualmente o projeto tem **87 testes automatizados passando, em 5 arquivos**.
 
 | Arquivo | Casos | Cobertura |
 | :--- | :---: | :--- |
 | `tests/plano.test.ts` | 54 | CEP, lugar do plano, pessoas na casa, passos, formulário, área de risco, alerta do momento, cópia de segurança, leitura rápida dos guias, navegação em 3 abas, tempo ao vivo (Open-Meteo), pesquisa, alertas oficiais do INMET, saúde depois do desastre e coordenadas por CEP |
 | `tests/fora.test.ts` | 19 | Estou fora de casa (conteúdo, posição e rota), dados desatualizados sem internet, Política de Privacidade, pesquisa e avisos em página própria, cores da Capi e avisos do app que não repetem os oficiais |
-| `tests/leitura.test.ts` | 6 | Ajustes de leitura: tamanhos, limites, migração da opção antiga e classes aplicadas |
+| `tests/leitura.test.ts` | 7 | Ajustes de leitura e preferências do aparelho: tamanhos, limites, migração da opção antiga, classes aplicadas e som das notificações |
 | `tests/instalar.test.ts` | 3 | Instalação no celular e no computador: reconhece o aparelho (iPhone, Android, Chrome/Edge, Safari no Mac, Firefox) e mostra o passo a passo e onde fica o atalho |
 | `tests/defesaCivil.test.ts` | 4 | Link oficial pelo estado da casa: SP Sempre Alerta, portais estaduais, Defesa Civil Nacional e estados sem portal |
 
