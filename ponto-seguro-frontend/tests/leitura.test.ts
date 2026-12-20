@@ -41,6 +41,13 @@ describe('ajustes de leitura', () => {
     expect(classesLeitura({ ...LEITURA_PADRAO, tamanhoTexto: 90 })['texto-grande']).toBe(false);
   });
 
+  it('som das notificações vem ligado por padrão e não conta como ajuste de leitura', () => {
+    expect(normalizarLeitura(undefined).somNotificacoes).toBe(true);
+    expect(normalizarLeitura({ somNotificacoes: false }).somNotificacoes).toBe(false);
+    expect(normalizarLeitura({ somNotificacoes: 'nao' }).somNotificacoes).toBe(true);
+    expect(leituraAlterada({ ...LEITURA_PADRAO, somNotificacoes: false })).toBe(false);
+  });
+
   it('a página abre pelo endereço #/leitura', () => {
     expect(lerRota('#/leitura')).toEqual({ nome: 'leitura' });
   });

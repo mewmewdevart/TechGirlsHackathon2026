@@ -25,8 +25,17 @@ export function Mochila({ estado, perfil, municipio }: Contexto) {
   const gratisFaltando = itens.filter((i) => i.gratis && !estado.kitTenho[i.id]).length;
 
   const marcar = (id: string) => {
+    const jaTinha = Boolean(estado.kitTenho[id]);
+    const item = itens.find((i) => i.id === id);
     acoes.alternarKit(id);
-    if (!estado.kitTenho[id] && tenho + 1 === itens.length) avisar('Mochila completa! Guarde num lugar alto e fácil de pegar.');
+    const desfazer = { rotulo: 'Desfazer', fn: () => acoes.alternarKit(id) };
+    if (!jaTinha && tenho + 1 === itens.length) {
+      avisar('Mochila completa! Guarde num lugar alto e fácil de pegar.', { acao: desfazer });
+    } else if (!jaTinha) {
+      avisar(item ? `Na mochila: ${item.nome}` : 'Item marcado na mochila.', { acao: desfazer });
+    } else {
+      avisar(item ? `Removido da mochila: ${item.nome}` : 'Item desmarcado da mochila.', { tipo: 'info', acao: desfazer });
+    }
   };
 
   const faltamEmVoz = () => {

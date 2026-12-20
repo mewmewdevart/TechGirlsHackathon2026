@@ -4,6 +4,7 @@ import { useOnline } from '../../lib/hooks';
 import type { Rota } from '../../lib/router';
 import type { Perfil } from '../../lib/types';
 import { Cabecalho } from '../organisms/Cabecalho';
+import { CabecalhoImpressao, RodapeImpressao } from '../organisms/Impressao';
 import { Rodape } from '../organisms/Rodape';
 import { Toasts } from '../organisms/Toasts';
 
@@ -24,7 +25,9 @@ export function ModeloApp({
   const online = useOnline();
   const conteudo = (
     <main id="conteudo" className="mx-auto max-w-6xl px-4 pt-4 pb-10 sm:px-6 lg:pb-16 print:p-0">
+      <CabecalhoImpressao />
       <div key={chave} className="animate-entrar print:animate-none">{children}</div>
+      <RodapeImpressao />
     </main>
   );
 
@@ -32,7 +35,7 @@ export function ModeloApp({
     <div className="flex min-h-dvh flex-col">
       <a
         href="#conteudo"
-        className="fixed top-2 left-2 z-50 -translate-y-24 rounded-full bg-noite px-4 py-2 font-bold text-white focus:translate-y-0"
+        className="fixed top-2 left-2 z-50 -translate-y-24 rounded-full bg-noite px-4 py-2 font-bold text-white focus:translate-y-0 print:hidden"
       >
         Pular para o conteúdo
       </a>

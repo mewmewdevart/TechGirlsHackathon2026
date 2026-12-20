@@ -11,7 +11,7 @@ import { acoes } from '../lib/store';
 import { avisar } from '../lib/toast';
 import type { Preferencias } from '../lib/types';
 
-type Chave = Exclude<keyof Preferencias, 'tamanhoTexto'>;
+type Chave = Exclude<keyof Preferencias, 'tamanhoTexto' | 'somNotificacoes'>;
 
 const OPCOES: { chave: Chave; titulo: string; detalhe: string; icone: LucideIcon }[] = [
   { chave: 'altoContraste', titulo: 'Alto contraste', detalhe: 'Cores mais fortes para ler melhor, até no sol', icone: Contrast },
@@ -40,6 +40,12 @@ export function Leitura({ preferencias }: { preferencias: Preferencias }) {
   const menor = TAMANHOS_TEXTO[0];
   const maior = TAMANHOS_TEXTO[TAMANHOS_TEXTO.length - 1];
 
+  const alterarTamanho = (direcao: 1 | -1) => {
+    const novo = mudarTamanho(tamanho, direcao);
+    acoes.definirLeitura({ tamanhoTexto: novo });
+    avisar(`Tamanho do texto: ${novo}%.`, { tipo: 'info' });
+  };
+
   const restaurar = () => {
     acoes.restaurarLeitura();
     avisar('A leitura voltou ao normal.', { tipo: 'info' });
@@ -55,13 +61,13 @@ export function Leitura({ preferencias }: { preferencias: Preferencias }) {
               <p className="text-sm text-tinta-2">Deixe as letras maiores ou menores</p>
             </div>
             <div role="group" aria-labelledby="tamanho-texto" className="flex items-center gap-2 rounded-full bg-areia-2 p-1">
-              <BotaoTamanho rotulo="Diminuir o texto" desativado={tamanho <= menor} onClick={() => acoes.definirLeitura({ tamanhoTexto: mudarTamanho(tamanho, -1) })}>
+              <BotaoTamanho rotulo="Diminuir o texto" desativado={tamanho <= menor} onClick={() => alterarTamanho(-1)}>
                 <span aria-hidden className="text-base">A−</span>
               </BotaoTamanho>
               <output aria-live="polite" aria-label={`Texto em ${tamanho}%`} className="min-w-16 text-center text-xl font-bold tabular-nums">
                 {tamanho}%
               </output>
-              <BotaoTamanho rotulo="Aumentar o texto" desativado={tamanho >= maior} onClick={() => acoes.definirLeitura({ tamanhoTexto: mudarTamanho(tamanho, 1) })}>
+              <BotaoTamanho rotulo="Aumentar o texto" desativado={tamanho >= maior} onClick={() => alterarTamanho(1)}>
                 <span aria-hidden className="text-xl">A+</span>
               </BotaoTamanho>
             </div>
@@ -70,7 +76,13 @@ export function Leitura({ preferencias }: { preferencias: Preferencias }) {
           <Cartao as="ul" espaco="nenhum" aria-label="Outros ajustes de leitura" className="divide-y divide-borda overflow-hidden">
             {OPCOES.map(({ chave, titulo, detalhe, icone: Icone }) => (
               <li key={chave} className="px-5 py-2.5">
-                <Interruptor marcado={preferencias[chave]} onChange={(v) => acoes.definirLeitura({ [chave]: v })}>
+                <Interruptor
+                  marcado={preferencias[chave]}
+                  onChange={(v) => {
+                    acoes.definirLeitura({ [chave]: v });
+                    avisar(`${titulo} ${v ? 'ativado' : 'desativado'}.`, { tipo: 'info' });
+                  }}
+                >
                   <span className="flex items-center gap-3.5">
                     <Icone aria-hidden size={20} className="flex-none text-mar-forte" />
                     <span className="flex flex-col">

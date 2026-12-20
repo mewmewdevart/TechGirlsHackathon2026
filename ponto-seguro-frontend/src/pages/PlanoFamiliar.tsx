@@ -2,6 +2,7 @@ import { Plus, Printer } from 'lucide-react';
 import type { Contexto } from '../app/contexto';
 import { Botao } from '../components/atoms/Botao';
 import { AreaTexto, Entrada } from '../components/atoms/Campos';
+import { BotaoOuvir } from '../components/molecules/BotaoOuvir';
 import { Campo } from '../components/molecules/Campo';
 import { Fala } from '../components/molecules/Fala';
 import { Fonte } from '../components/molecules/Fonte';
@@ -37,15 +38,45 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
   const mudarCombinado = (id: string, campo: keyof Responsabilidade, valor: string) =>
     salvar({ responsabilidades: plano.responsabilidades.map((r) => (r.id === id ? { ...r, [campo]: valor } : r)) });
 
+  const planoEmVoz = () => {
+    const partes: string[] = [];
+    const contatosValidos = plano.contatos.filter((c) => c.nome.trim() || c.telefone.trim());
+    if (contatosValidos.length) {
+      partes.push(
+        `Contatos de emergência: ${contatosValidos
+          .map((c) => [c.nome.trim(), c.relacao.trim(), c.telefone.trim()].filter(Boolean).join(', '))
+          .join('. ')}.`,
+      );
+    }
+    if (plano.pontoPerto.trim()) partes.push(`Lugar de encontro perto de casa: ${plano.pontoPerto.trim()}.`);
+    if (plano.pontoLonge.trim()) partes.push(`Lugar de encontro fora do bairro: ${plano.pontoLonge.trim()}.`);
+    if (plano.rotaSaida.trim()) partes.push(`Rota de saída: ${plano.rotaSaida.trim()}.`);
+    const combinadosValidos = plano.responsabilidades.filter((r) => r.quem.trim() || r.cuidaDe.trim());
+    if (combinadosValidos.length) {
+      partes.push(
+        `Quem cuida de quem: ${combinadosValidos
+          .map((r) => (r.quem.trim() && r.cuidaDe.trim() ? `${r.quem.trim()} cuida de ${r.cuidaDe.trim()}` : r.quem.trim() || r.cuidaDe.trim()))
+          .join('. ')}.`,
+      );
+    }
+    if (plano.observacoes.trim()) partes.push(`Anotações: ${plano.observacoes.trim()}.`);
+    return partes.length
+      ? partes.join(' ')
+      : 'O plano familiar ainda está vazio. Preencha os contatos de emergência, o lugar de encontro e quem cuida de quem.';
+  };
+
   return (
     <ModeloPagina
       titulo="Plano familiar de emergência"
       subtitulo="Preencha com quem mora com você, imprima e cole na geladeira."
       voltar="inicio"
       acoes={
-        <Botao tamanho="pequeno" onClick={() => window.print()}>
-          <Printer aria-hidden size={16} /> Imprimir plano
-        </Botao>
+        <>
+          <BotaoOuvir rotulo="Ouvir plano" texto={planoEmVoz} />
+          <Botao variante="secundario" tamanho="pequeno" onClick={() => window.print()}>
+            <Printer aria-hidden size={16} /> Imprimir plano
+          </Botao>
+        </>
       }
     >
       <div className="flex flex-col gap-5 print:hidden">
@@ -89,7 +120,13 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
               </ItemFormulario>
             ))}
           </ul>
-          <Botao variante="tracejado" onClick={() => salvar({ contatos: [...plano.contatos, { id: uid(), nome: '', relacao: '', telefone: '' }] })}>
+          <Botao
+            variante="tracejado"
+            onClick={() => {
+              salvar({ contatos: [...plano.contatos, { id: uid(), nome: '', relacao: '', telefone: '' }] });
+              avisar('Contato adicionado.', { tipo: 'info' });
+            }}
+          >
             <Plus aria-hidden size={18} /> Adicionar contato
           </Botao>
         </BlocoPlano>
@@ -106,7 +143,10 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
           {abrigo && !plano.pontoLonge && (
             <button
               type="button"
-              onClick={() => salvar({ pontoLonge: `${abrigo.nome} — ${abrigo.endereco}` })}
+              onClick={() => {
+                salvar({ pontoLonge: `${abrigo.nome} — ${abrigo.endereco}` });
+                avisar(`Lugar de encontro preenchido com ${abrigo.nome}.`, { acao: { rotulo: 'Desfazer', fn: () => salvar({ pontoLonge: '' }) } });
+              }}
               className="flex items-center justify-between gap-3 rounded-md bg-mar-suave px-4 py-3 text-left text-mar-forte hover:bg-mar-borda/50"
             >
               <span>
@@ -146,7 +186,13 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
               </ItemFormulario>
             ))}
           </ul>
-          <Botao variante="tracejado" onClick={() => salvar({ responsabilidades: [...plano.responsabilidades, { id: uid(), quem: '', cuidaDe: '' }] })}>
+          <Botao
+            variante="tracejado"
+            onClick={() => {
+              salvar({ responsabilidades: [...plano.responsabilidades, { id: uid(), quem: '', cuidaDe: '' }] });
+              avisar('Combinado adicionado.', { tipo: 'info' });
+            }}
+          >
             <Plus aria-hidden size={18} /> Adicionar combinado
           </Botao>
         </BlocoPlano>

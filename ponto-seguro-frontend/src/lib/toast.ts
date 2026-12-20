@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from 'react';
+import { tocarSomNotificacao } from './som';
+import { somNotificacoesAtivo } from './store';
 
 export type TipoToast = 'sucesso' | 'info' | 'erro';
 
@@ -55,6 +57,7 @@ export function avisar(texto: string, opcoes: { tipo?: TipoToast; acao?: Toast['
   }
   fila = [...fila, t];
   emitir();
+  if (somNotificacoesAtivo()) tocarSomNotificacao(t.tipo);
   agendar(t.id, opcoes.duracao ?? (t.acao ? 10000 : 4000));
 }
 

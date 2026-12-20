@@ -35,6 +35,7 @@ function textoSelo({ tarefa, situacao, automatica, repetirEm }: PassoDoPlano): s
 function alternar(tarefa: Tarefa, feita: boolean, feitaEm?: string) {
   if (feita) {
     acoes.definirTarefa(tarefa.id);
+    avisar(`Desmarcado: ${tarefa.titulo}`, { tipo: 'info', acao: { rotulo: 'Desfazer', fn: () => acoes.definirTarefa(tarefa.id, feitaEm) } });
     return;
   }
   acoes.definirTarefa(tarefa.id, new Date().toISOString());

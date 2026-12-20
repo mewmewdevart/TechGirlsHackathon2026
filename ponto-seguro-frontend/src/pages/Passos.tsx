@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { Printer } from 'lucide-react';
 import type { Contexto } from '../app/contexto';
+import { Botao } from '../components/atoms/Botao';
 import { Cartao } from '../components/atoms/Cartao';
 import { Selo, type TomSelo } from '../components/atoms/Selo';
+import { BotaoOuvir } from '../components/molecules/BotaoOuvir';
 import { Fala } from '../components/molecules/Fala';
 import { Instrucao } from '../components/molecules/Instrucao';
 import { Interruptor } from '../components/molecules/Interruptor';
@@ -32,15 +35,26 @@ export function Passos({ estado, perfil, municipio }: Contexto) {
   const [mostrarFeitas, setMostrarFeitas] = useState(feitas.length === lista.length);
 
   const agora = lista.filter((x) => x.situacao === 'agora' || x.situacao === 'repetir');
+  const depois = lista.filter((x) => x.situacao === 'depois');
   const repetir = agora.filter((x) => x.situacao === 'repetir').length;
   const grupos: Grupo[] = [
     { id: 'agora', titulo: 'Agora', itens: agora },
-    { id: 'depois', titulo: 'Depois', itens: lista.filter((x) => x.situacao === 'depois') },
+    { id: 'depois', titulo: 'Depois', itens: depois },
     ...(mostrarFeitas ? [{ id: 'feita' as const, titulo: 'Feitos', itens: feitas }] : []),
   ];
   const pessoas = pessoasNaCasa(perfil);
   const risco = moraEmAreaDeRisco(perfil, municipio);
   const principais = riscosOrdenados(municipio).filter((r) => r.nivel !== 'baixo').slice(0, 3).map((r) => NOME_RISCO_CURTO[r.risco]).join(', ');
+
+  const passosEmVoz = () => {
+    if (feitas.length === lista.length) {
+      return 'Todos os passos foram feitos. Os passos que se repetem voltam para a lista quando for hora de fazer de novo.';
+    }
+    const partes = [`Você fez ${feitas.length} de ${lista.length} passos.`];
+    if (agora.length) partes.push(`Para agora: ${agora.map((p) => p.tarefa.titulo).join('. ')}.`);
+    if (depois.length) partes.push(`Para depois: ${depois.map((p) => p.tarefa.titulo).join('. ')}.`);
+    return partes.join(' ');
+  };
 
   return (
     <ModeloPagina
@@ -50,6 +64,14 @@ export function Passos({ estado, perfil, municipio }: Contexto) {
         <>
           {pessoas} {pessoas === 1 ? 'pessoa' : 'pessoas'} · {municipio.nome}
           {risco ? ' · área de risco' : ''} · <a href={href('perfil')}>Mudar respostas</a>
+        </>
+      }
+      acoes={
+        <>
+          <BotaoOuvir rotulo="Ouvir passos" texto={passosEmVoz} />
+          <Botao variante="secundario" tamanho="pequeno" onClick={() => window.print()}>
+            <Printer aria-hidden size={16} /> Imprimir passos
+          </Botao>
         </>
       }
     >

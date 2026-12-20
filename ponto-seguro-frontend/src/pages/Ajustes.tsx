@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Trash2, Users } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Trash2, Users, Volume2, VolumeX } from 'lucide-react';
 import type { Contexto } from '../app/contexto';
 import { Cartao } from '../components/atoms/Cartao';
 import { Mascote } from '../components/atoms/Mascote';
 import { AvisoSaude } from '../components/molecules/AvisoSaude';
+import { Interruptor } from '../components/molecules/Interruptor';
 import { LinhaAjusteBotao, LinhaAjusteInfo, LinhaAjusteLink } from '../components/molecules/LinhaAjuste';
 import { DialogoConfirmar } from '../components/organisms/DialogoConfirmar';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
@@ -15,7 +16,7 @@ import { comoInstalar, ondeFicaOAtalho, useInstalar } from '../lib/instalar';
 import { enderecoCurto } from '../lib/local';
 import { pessoasNaCasa } from '../lib/plano';
 import { href, irPara } from '../lib/router';
-import { apagarTudo, atualizar, exportarCopia, importarCopia, pedirArmazenamentoFixo } from '../lib/store';
+import { acoes, apagarTudo, atualizar, exportarCopia, importarCopia, pedirArmazenamentoFixo } from '../lib/store';
 import { avisar } from '../lib/toast';
 
 function Grupo({ id, titulo, descricao, children }: { id: string; titulo: string; descricao?: string; children: ReactNode }) {
@@ -71,11 +72,34 @@ export function Ajustes({ estado, perfil }: Contexto) {
     irPara('inicio');
   };
 
+  const alternarSom = (ativo: boolean) => {
+    acoes.definirSomNotificacoes(ativo);
+    avisar(ativo ? 'Som das notificações ativado.' : 'Som das notificações desativado.', { tipo: 'info' });
+  };
+
   return (
     <ModeloPagina titulo="Ajustes">
       <Grupo id="casa" titulo="Sua casa">
         <li>
           <LinhaAjusteLink href={href('perfil')} icone={MapPin} titulo={enderecoCurto(perfil.endereco)} detalhe={`${pessoas} ${pessoas === 1 ? 'pessoa' : 'pessoas'} · tocar para mudar`} />
+        </li>
+      </Grupo>
+
+      <Grupo id="notificacoes" titulo="Notificações">
+        <li className="px-5 py-2.5">
+          <Interruptor marcado={estado.preferencias.somNotificacoes} onChange={alternarSom}>
+            <span className="flex items-center gap-3.5">
+              {estado.preferencias.somNotificacoes ? (
+                <Volume2 aria-hidden size={20} className="flex-none text-mar-forte" />
+              ) : (
+                <VolumeX aria-hidden size={20} className="flex-none text-tinta-3" />
+              )}
+              <span className="flex flex-col">
+                <strong>Som das notificações</strong>
+                <span className="text-sm text-tinta-2">Toca um aviso sonoro curto quando uma notificação aparece</span>
+              </span>
+            </span>
+          </Interruptor>
         </li>
       </Grupo>
 

@@ -124,6 +124,10 @@ function inscrever(o: () => void) {
   };
 }
 
+export function somNotificacoesAtivo(): boolean {
+  return estado.preferencias.somNotificacoes;
+}
+
 export function useEstado(): Estado {
   return useSyncExternalStore(inscrever, () => estado, () => estado);
 }
@@ -150,7 +154,10 @@ export const acoes = {
   definirLeitura(mudanca: Partial<Preferencias>) {
     atualizar((e) => ({ ...e, preferencias: { ...e.preferencias, ...mudanca } }));
   },
+  definirSomNotificacoes(somNotificacoes: boolean) {
+    atualizar((e) => ({ ...e, preferencias: { ...e.preferencias, somNotificacoes } }));
+  },
   restaurarLeitura() {
-    atualizar((e) => ({ ...e, preferencias: LEITURA_PADRAO }));
+    atualizar((e) => ({ ...e, preferencias: { ...LEITURA_PADRAO, somNotificacoes: e.preferencias.somNotificacoes } }));
   },
 };

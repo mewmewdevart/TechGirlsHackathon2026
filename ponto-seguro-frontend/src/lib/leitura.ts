@@ -10,7 +10,16 @@ export const LEITURA_PADRAO: Preferencias = {
   destacarLinks: false,
   reduzirAnimacoes: false,
   espacoLinhas: false,
+  somNotificacoes: true,
 };
+
+const CHAVES_LEITURA: (keyof Preferencias)[] = [
+  'tamanhoTexto',
+  'altoContraste',
+  'destacarLinks',
+  'reduzirAnimacoes',
+  'espacoLinhas',
+];
 
 /** Aceita preferências antigas (só "texto maior") e valores fora da lista, sem quebrar. */
 export function normalizarLeitura(bruto: unknown): Preferencias {
@@ -24,6 +33,7 @@ export function normalizarLeitura(bruto: unknown): Preferencias {
     destacarLinks: salvo.destacarLinks === true,
     reduzirAnimacoes: salvo.reduzirAnimacoes === true,
     espacoLinhas: salvo.espacoLinhas === true,
+    somNotificacoes: salvo.somNotificacoes !== false,
   };
 }
 
@@ -35,7 +45,7 @@ export function mudarTamanho(atual: number, direcao: 1 | -1): number {
 }
 
 export function leituraAlterada(p: Preferencias): boolean {
-  return (Object.keys(LEITURA_PADRAO) as (keyof Preferencias)[]).some((k) => p[k] !== LEITURA_PADRAO[k]);
+  return CHAVES_LEITURA.some((k) => p[k] !== LEITURA_PADRAO[k]);
 }
 
 /** Classes que vão no <html>. O CSS de cada uma fica em styles/index.css. */
