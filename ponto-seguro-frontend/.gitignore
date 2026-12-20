@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Pacote .zip para enviar à HostGator (gerado a partir do dist)
+deploy

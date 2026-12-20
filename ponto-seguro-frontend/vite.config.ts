@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 /**
- * SEO com o endereço do site (VITE_SITE_URL, ex.: https://pontoseguro.com.br/).
+ * SEO com o endereço do site (VITE_SITE_URL, em .env.production: https://mewmewdevart.online/).
  * Com ele, o build põe canonical, og:url e og:image absolutos e gera robots.txt e sitemap.xml.
  * Sem ele, o build continua funcionando, só sem as URLs absolutas.
  */
