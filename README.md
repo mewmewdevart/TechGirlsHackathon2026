@@ -72,17 +72,30 @@ O app mostra de 3 a 6 passos para aquela combinação (são 16), com botão **Ou
 Com a posição, o app mostra os **alertas oficiais do INMET que valem para aquele ponto**. O filtro é feito no próprio aparelho, pela área do alerta. Para a apresentação, o botão **Simular (demonstração)** usa um ponto público no centro de Porto Alegre, sem usar a localização real de ninguém.
 
 ### 4. Barra do topo
+- **Aa** abre a página `#/leitura`, com os **Ajustes de leitura** (veja abaixo). Aparece sempre, até antes de criar o plano.
 - **Pesquisar** abre a página `#/pesquisar`, com o campo já pronto para digitar. Procura em guias, passos e itens da mochila, sem ligar para acentos.
 - **Sino** abre a página `#/avisos`, com os alertas oficiais e os avisos do tempo. O número no sino conta só os avisos que a pessoa ainda não viu: some depois que ela abre a página e volta quando chega um aviso novo.
 
 Pesquisa e avisos são páginas comuns, não painéis que deslizam da lateral: o botão Voltar do celular funciona e o leitor de tela trata como qualquer outra página.
 - **Engrenagem**: Ajustes.
 
+No celular, quando o topo fica apertado (com todos os botões ou com a letra grande), o nome "Ponto Seguro" some e fica só o logo, para nada ficar por cima dos botões.
+
+### Ajustes de leitura (`#/leitura`)
+Um toque no **Aa** do topo, em qualquer tela:
+- **Tamanho do texto:** botões **A−** e **A+**, de 90% a 150%. O app inteiro cresce junto, porque as medidas são em `rem`.
+- **Alto contraste:** cores mais fortes, para quem enxerga pouco ou está **no sol**. Troca os tokens de cor do tema, então vale para todas as telas.
+- **Destacar links:** sublinha os links de texto.
+- **Reduzir animações:** tira os movimentos, mesmo que o celular não esteja configurado para isso.
+- **Espaço entre linhas:** mais espaço entre as linhas do texto.
+
+Ao lado, um texto de exemplo mostra como fica. As escolhas ficam salvas no aparelho, funcionam sem internet e não mudam ao abrir uma cópia do plano nem a família de exemplo. **Voltar ao normal** desfaz tudo.
+
 ### 5. Ajustes
 - Mudar o endereço ou as pessoas da casa. Os passos e itens já marcados continuam marcados.
 - **Salvar uma cópia** do plano num arquivo `.json` e **abrir a cópia** em outro celular, sem precisar de conta.
 - Pedir ao navegador para **não apagar o plano** quando faltar espaço (`navigator.storage.persist`).
-- Letra maior, instalar o app, ver a família de exemplo e apagar os dados. Apagar remove o plano e também a cópia guardada do tempo e dos alertas.
+- Atalho para os **Ajustes de leitura**, instalar o app, ver a família de exemplo e apagar os dados. Apagar remove o plano e também a cópia guardada do tempo e dos alertas.
 
 ### 6. Sem internet
 Quando a conexão cai, uma faixa no topo avisa que o tempo e os alertas mostram a última atualização e podem estar desatualizados, e que guias, mochila, plano e números de emergência continuam funcionando. Cada cartão (tempo, qualidade do ar, alertas oficiais) diz quando foi atualizado em palavras simples: "há 25 minutos", "ontem às 21:52". O aviso também aparece com internet quando a busca falha e o dado tem mais de 3 horas. Sem internet, alertas do INMET que já terminaram somem da lista e a previsão começa no dia de hoje.
@@ -129,7 +142,7 @@ A página `#/privacidade` explica em linguagem simples o que fica no aparelho, o
 | Alertas oficiais | INMET (avisos ativos) | Público, sem chave e liberado para o navegador. Filtrado pela cidade no próprio aparelho |
 | Tempo e ar ao vivo | Open-Meteo (previsão, qualidade do ar e coordenadas da cidade) | Gratuito, sem chave e liberado para o navegador. A última previsão fica guardada para aparecer sem internet |
 | Ícones | lucide-react | Ícones SVG que entram no bundle, então funcionam offline |
-| Testes | Vitest | 61 testes: avisos lidos no sino, rotas de pesquisa e avisos, dados desatualizados, rota da privacidade, modo fora de casa (passos, posição, SMS e alerta pelo ponto), alertas do INMET, saúde nos guias, CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
+| Testes | Vitest | 77 testes: ajustes de leitura, avisos lidos no sino, rotas de pesquisa e avisos, dados desatualizados, rota da privacidade, modo fora de casa (passos, posição, SMS e alerta pelo ponto), alertas do INMET, saúde nos guias, CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
 | Estado | `useSyncExternalStore` + `localStorage` | Sem backend, com sincronização entre abas |
 | Rotas | Hash router próprio (`#/kit`) | Funciona em qualquer subpasta e offline, sem configurar o servidor |
 
@@ -164,7 +177,7 @@ Os textos são escritos para quem tem pouca ou muita escolaridade entender: fras
 - Os tokens (cores, raios, sombras, fonte e animações) ficam em `src/styles/index.css`, no bloco `@theme` do Tailwind.
 - HTML semântico, link "pular para o conteúdo", `fieldset` e `legend` nas perguntas e `aria-pressed` nos botões de escolha.
 - Áreas de toque com pelo menos 44 px, foco visível e contraste AA.
-- Opção **"Texto maior"** e leitura em voz alta (Web Speech API).
+- **Ajustes de leitura** a um toque (tamanho do texto, alto contraste, links destacados, menos animação e mais espaço entre linhas) e leitura em voz alta (Web Speech API).
 - Respeita `prefers-reduced-motion` e tem versão para impressão (`print:`).
 - *Mobile-first*: barra inferior no celular e abas no topo a partir de 1024 px.
 
@@ -182,7 +195,7 @@ ponto-seguro-frontend/
 │   │   ├── molecules/          BotaoOuvir, Fala, Campo, Contador, Segmentado, TarefaItem, ItemKit, CartaoGuia, BotaoStatus…
 │   │   ├── organisms/          Cabecalho, BotaoAvisos, Rodape, CartaoTempo, PrevisaoSemana, PassosGuia, CategoriaKit, FolhaImpressao…
 │   │   └── templates/          ModeloApp (cabeçalho, navegação e avisos) e ModeloPagina (título, voltar e ações)
-│   ├── pages/                  BoasVindas, Inicio, Passos, Mochila, PlanoFamiliar, Guias, Guia, Emergencia, ForaDeCasa, Avisos, Pesquisar, Privacidade, Ajustes
+│   ├── pages/                  BoasVindas, Inicio, Passos, Mochila, PlanoFamiliar, Guias, Guia, Emergencia, ForaDeCasa, Avisos, Pesquisar, Privacidade, Leitura, Ajustes
 │   ├── hooks/                  useEnderecoPorCep (busca do CEP no cadastro)
 │   ├── data/                   guias, passos, itens da mochila, passos fora de casa, alertas sazonais e a cidade fictícia do exemplo
 │   ├── lib/                    regras sem interface: plano, clima, CEP, rotas, estado, busca, fala, toasts

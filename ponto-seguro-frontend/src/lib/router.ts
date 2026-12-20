@@ -13,6 +13,7 @@ export type Rota =
   | { nome: 'pesquisar' }
   | { nome: 'avisos' }
   | { nome: 'ajustes' }
+  | { nome: 'leitura' }
   | { nome: 'perfil' }
   | { nome: 'pronto' };
 
@@ -29,6 +30,7 @@ export function lerRota(hash = window.location.hash): Rota {
     case 'pesquisar':
     case 'avisos':
     case 'ajustes':
+    case 'leitura':
     case 'perfil':
     case 'pronto':
       return { nome: a };

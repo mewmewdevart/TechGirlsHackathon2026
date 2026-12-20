@@ -147,7 +147,7 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
   };
 
   const usarExemplo = () => {
-    atualizar(() => familiaExemplo());
+    atualizar((e) => ({ ...familiaExemplo(), preferencias: e.preferencias }));
     avisar('Família de exemplo carregada. Todos os dados são fictícios.', { tipo: 'info' });
     irPara('inicio');
   };

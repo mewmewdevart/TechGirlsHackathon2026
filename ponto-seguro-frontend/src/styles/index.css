@@ -239,9 +239,6 @@
     scroll-padding-top: 5rem;
     color-scheme: light;
   }
-  html.texto-grande {
-    font-size: 118.75%;
-  }
   body {
     @apply bg-areia font-sans text-base leading-normal text-tinta antialiased;
   }
@@ -271,5 +268,63 @@
     body {
       background: #fff;
     }
+  }
+}
+
+/*
+ * Ajustes de leitura (página #/leitura). Cada opção liga uma classe no <html>, em lib/leitura.ts.
+ * O tamanho do texto vai direto no font-size do <html>: como tudo usa rem, o app inteiro cresce junto.
+ */
+@layer base {
+  /* Alto contraste: troca os tokens de cor, então todas as telas mudam sem mexer em cada componente. */
+  html.alto-contraste {
+    --color-areia: #ffffff;
+    --color-areia-2: #ececec;
+    --color-areia-3: #d6d6d6;
+    --color-tinta: #000000;
+    --color-tinta-2: #1f1f1f;
+    --color-tinta-3: #333333;
+    --color-borda: #6b6b6b;
+    --color-borda-forte: #3d3d3d;
+    --color-mar: #262b5c;
+    --color-mar-forte: #141838;
+    --color-mar-suave: #e3e5f3;
+    --color-mar-borda: #262b5c;
+    --color-ceu: #163a46;
+    --color-mato: #1f4a19;
+    --color-noite: #2a2236;
+    --color-noite-forte: #1a1422;
+    --color-perigo: #96161f;
+    --color-perigo-forte: #6e0d14;
+    --color-alerta: #3f3c00;
+    --shadow-cartao: 0 0 0 1px #3d3d3d;
+    --shadow-cartao-alto: 0 0 0 2px #262b5c;
+  }
+  html.alto-contraste :focus-visible {
+    outline-width: 4px;
+    outline-color: #000;
+  }
+
+  /* Só os links de texto: os que já têm cara de botão ou de cartão (cantos arredondados) ficam como estão. */
+  html.destacar-links :where(main, footer) a:not([class*='rounded']) {
+    text-decoration-line: underline !important;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  html.espaco-linhas :where(main, footer) :is(p, li, dd, dt, td, th, blockquote, small, label, span:not(:where(button, nav) *)) {
+    line-height: 1.8 !important;
+  }
+  html.espaco-linhas :where(main, footer) :is(h1, h2, h3) {
+    line-height: 1.4 !important;
+  }
+
+  /* O mesmo que o app já faz quando o celular pede menos movimento, mas escolhido aqui. */
+  html.sem-animacao *,
+  html.sem-animacao *::before,
+  html.sem-animacao *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
   }
 }

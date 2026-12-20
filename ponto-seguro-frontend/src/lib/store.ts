@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from 'react';
-import type { Estado, PlanoFamiliar } from './types';
+import type { Estado, PlanoFamiliar, Preferencias } from './types';
 import { semFalhar } from './seguro';
 import { esquecerLidos } from './avisosLidos';
+import { LEITURA_PADRAO, normalizarLeitura } from './leitura';
 
 const CHAVE = 'meu-ponto-seguro:v1';
 
@@ -20,7 +21,7 @@ export const ESTADO_INICIAL: Estado = {
   tarefasFeitas: {},
   kitTenho: {},
   plano: PLANO_VAZIO,
-  preferencias: { textoGrande: false },
+  preferencias: LEITURA_PADRAO,
   missao: null,
 };
 
@@ -37,7 +38,7 @@ export function normalizar(bruto: unknown): Estado {
     missao: salvo.missao ?? null,
     perfil: perfilValido ? perfil : null,
     plano: { ...PLANO_VAZIO, ...salvo.plano },
-    preferencias: { ...ESTADO_INICIAL.preferencias, ...salvo.preferencias },
+    preferencias: normalizarLeitura(salvo.preferencias),
   };
 }
 
@@ -94,7 +95,8 @@ export function importarCopia(texto: string): boolean {
     if (dados.app !== 'meu-ponto-seguro') return false;
     const novo = normalizar(dados.estado);
     if (!novo.perfil) return false;
-    atualizar(() => novo);
+    // Os ajustes de leitura são de quem usa este aparelho: a cópia não troca o tamanho da letra nem o contraste.
+    atualizar((e) => ({ ...novo, preferencias: e.preferencias }));
     return true;
   } catch {
     return false;
@@ -139,7 +141,10 @@ export const acoes = {
   definirMissao(semana: string, tarefaId: string) {
     atualizar((e) => ({ ...e, missao: { semana, tarefaId } }));
   },
-  alternarTextoGrande() {
-    atualizar((e) => ({ ...e, preferencias: { ...e.preferencias, textoGrande: !e.preferencias.textoGrande } }));
+  definirLeitura(mudanca: Partial<Preferencias>) {
+    atualizar((e) => ({ ...e, preferencias: { ...e.preferencias, ...mudanca } }));
+  },
+  restaurarLeitura() {
+    atualizar((e) => ({ ...e, preferencias: LEITURA_PADRAO }));
   },
 };

@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Trash2, Type, Users } from 'lucide-react';
+import { ALargeSmall, CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Trash2, Users } from 'lucide-react';
 import type { Contexto } from '../app/contexto';
 import { Cartao } from '../components/atoms/Cartao';
 import { Mascote } from '../components/atoms/Mascote';
 import { AvisoSaude } from '../components/molecules/AvisoSaude';
-import { Interruptor } from '../components/molecules/Interruptor';
 import { LinhaAjusteBotao, LinhaAjusteInfo, LinhaAjusteLink } from '../components/molecules/LinhaAjuste';
 import { DialogoConfirmar } from '../components/organisms/DialogoConfirmar';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
@@ -12,10 +11,11 @@ import { familiaExemplo } from '../data/exemplo';
 import { REVISADO_EM } from '../data/guias';
 import { baixarArquivo } from '../lib/arquivo';
 import { useInstalar } from '../lib/hooks';
+import { resumoLeitura } from '../lib/leitura';
 import { enderecoCurto } from '../lib/local';
 import { pessoasNaCasa } from '../lib/plano';
 import { href, irPara } from '../lib/router';
-import { acoes, apagarTudo, atualizar, exportarCopia, importarCopia, pedirArmazenamentoFixo } from '../lib/store';
+import { apagarTudo, atualizar, exportarCopia, importarCopia, pedirArmazenamentoFixo } from '../lib/store';
 import { avisar } from '../lib/toast';
 
 function Grupo({ id, titulo, descricao, children }: { id: string; titulo: string; descricao?: string; children: ReactNode }) {
@@ -66,7 +66,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
   };
 
   const usarExemplo = () => {
-    atualizar(() => familiaExemplo());
+    atualizar((e) => ({ ...familiaExemplo(), preferencias: e.preferencias }));
     avisar('Família de exemplo carregada. Todos os dados são fictícios.', { tipo: 'info' });
     irPara('inicio');
   };
@@ -110,16 +110,8 @@ export function Ajustes({ estado, perfil }: Contexto) {
       </Grupo>
 
       <Grupo id="leitura" titulo="Leitura">
-        <li className="px-5 py-2">
-          <Interruptor marcado={estado.preferencias.textoGrande} onChange={acoes.alternarTextoGrande}>
-            <span className="flex items-center gap-3.5">
-              <Type aria-hidden size={20} className="flex-none text-mar-forte" />
-              <span className="flex flex-col">
-                <strong>Texto maior</strong>
-                <span className="text-sm text-tinta-2">Letras grandes em todo o app</span>
-              </span>
-            </span>
-          </Interruptor>
+        <li>
+          <LinhaAjusteLink href={href('leitura')} icone={ALargeSmall} titulo="Ajustes de leitura" detalhe={resumoLeitura(estado.preferencias)} />
         </li>
       </Grupo>
 

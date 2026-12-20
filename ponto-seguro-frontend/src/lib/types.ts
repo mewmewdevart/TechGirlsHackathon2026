@@ -89,8 +89,14 @@ export interface PlanoFamiliar {
   observacoes: string;
 }
 
+/** Ajustes de leitura. São da pessoa e do aparelho, não do plano. */
 export interface Preferencias {
-  textoGrande: boolean;
+  /** Tamanho do texto em % do normal (um dos valores de TAMANHOS_TEXTO). */
+  tamanhoTexto: number;
+  altoContraste: boolean;
+  destacarLinks: boolean;
+  reduzirAnimacoes: boolean;
+  espacoLinhas: boolean;
 }
 
 export interface Estado {

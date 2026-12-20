@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { ModeloApp } from '../components/templates/ModeloApp';
+import { aplicarLeitura } from '../lib/leitura';
 import { enderecoCurto, localDoPerfil } from '../lib/local';
 import { useRota } from '../lib/router';
 import { useEstado } from '../lib/store';
@@ -13,6 +14,7 @@ import { Avisos } from '../pages/Avisos';
 import { Guia } from '../pages/Guia';
 import { Guias } from '../pages/Guias';
 import { Inicio } from '../pages/Inicio';
+import { Leitura } from '../pages/Leitura';
 import { Mochila } from '../pages/Mochila';
 import { Passos } from '../pages/Passos';
 import { PlanoFamiliar } from '../pages/PlanoFamiliar';
@@ -26,9 +28,8 @@ export function App() {
   const municipio = perfil ? localDoPerfil(perfil) : undefined;
   const local = perfil ? enderecoCurto(perfil.endereco) : undefined;
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('texto-grande', estado.preferencias.textoGrande);
-  }, [estado.preferencias.textoGrande]);
+  // Antes de pintar a tela, para a letra e o contraste não piscarem ao abrir.
+  useLayoutEffect(() => aplicarLeitura(estado.preferencias), [estado.preferencias]);
 
   if (rota.nome === 'emergencia') {
     return (
@@ -38,10 +39,11 @@ export function App() {
     );
   }
 
-  if (rota.nome === 'privacidade' || rota.nome === 'pesquisar') {
+  if (rota.nome === 'privacidade' || rota.nome === 'pesquisar' || rota.nome === 'leitura') {
+    const paginaLivre = { privacidade: <Privacidade />, pesquisar: <Pesquisar />, leitura: <Leitura preferencias={estado.preferencias} /> };
     return (
       <ModeloApp rota={rota} local={local} perfil={perfil}>
-        {rota.nome === 'privacidade' ? <Privacidade /> : <Pesquisar />}
+        {paginaLivre[rota.nome]}
       </ModeloApp>
     );
   }

@@ -1,4 +1,4 @@
-import { BookOpen, Home, Phone, Search, Settings, WifiOff, type LucideIcon } from 'lucide-react';
+import { ALargeSmall, BookOpen, Home, Phone, Search, Settings, WifiOff, type LucideIcon } from 'lucide-react';
 import { cx } from '../../lib/cx';
 import { useOnline } from '../../lib/hooks';
 import { abaDaRota, href, type Aba, type Rota } from '../../lib/router';
@@ -53,14 +53,15 @@ export function Cabecalho({ rota, local, perfil }: { rota: Rota; local?: string;
 
   return (
     <header className="sticky top-0 z-30 [@media(max-height:480px)]:static border-b border-borda/70 before:absolute before:inset-0 before:-z-10 before:bg-areia/95 before:backdrop-blur-xs print:hidden">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6 ">
-        <div className="min-w-0 flex-1 lg:flex-none">
-          <Marca local={local} />
+      {/* O topo é um container: como as medidas são em rem, com a letra maior o nome some antes, e nada fica por cima dos botões. */}
+      <div className="@container/topo mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
+        <div className={cx('min-w-0 flex-1 lg:flex-none', perfil && '@max-[16.25rem]/topo:hidden')}>
+          <Marca local={local} textoClasse={perfil ? '@max-[24.5rem]/topo:hidden' : '@max-[18rem]/topo:hidden'} />
         </div>
         <div className="lg:flex lg:flex-1 lg:justify-center">
           <Navegacao atual={abaDaRota(rota)} />
         </div>
-        <div className="flex flex-none items-center gap-2">
+        <div className="ml-auto flex flex-none items-center gap-2">
           {!online && (
             <span role="status">
               <Selo tom="semana" className="py-1">
@@ -68,6 +69,9 @@ export function Cabecalho({ rota, local, perfil }: { rota: Rota; local?: string;
               </Selo>
             </span>
           )}
+          <LinkIcone tom="topo" rotulo="Ajustes de leitura" href={href('leitura')} aria-current={rota.nome === 'leitura' ? 'page' : undefined}>
+            <ALargeSmall aria-hidden size={22} />
+          </LinkIcone>
           <LinkIcone tom="topo" rotulo="Pesquisar" href={href('pesquisar')} aria-current={rota.nome === 'pesquisar' ? 'page' : undefined}>
             <Search aria-hidden size={20} />
           </LinkIcone>
