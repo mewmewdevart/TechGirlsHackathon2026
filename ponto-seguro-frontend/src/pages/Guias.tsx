@@ -73,13 +73,6 @@ export function Guias({ municipio, uf }: { municipio?: Municipio; uf?: string })
                   rel="noopener noreferrer"
                   className="flex min-h-12 items-center gap-3 rounded-campo border border-borda/80 bg-white px-3 py-2 text-sm font-bold text-tinta no-underline shadow-cartao transition hover:border-mar-borda hover:bg-mar-suave/50 hover:shadow-cartao-alto"
                 >
-                  <img
-                    src={item.iconeUrl}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-8 w-8 flex-none object-contain"
-                  />
                   <span className="min-w-0 flex-1 leading-snug">{item.titulo}</span>
                   <ExternalLink aria-hidden size={14} className="flex-none text-mar-forte" />
                 </a>

@@ -12,7 +12,6 @@ export interface OrientacaoSpSempreAlerta {
   slug: string;
   titulo: string;
   url: string;
-  iconeUrl: string;
   guiaId?: GuiaId;
   rotaLocal: string;
 }
@@ -22,7 +21,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'tempestades-raios-e-granizo',
     titulo: 'Tempestades, raios e granizo',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/tempestades-raios-e-granizo/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-01-v3.png',
     guiaId: 'tempestade',
     rotaLocal: 'guias/tempestade',
   },
@@ -30,7 +28,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'vendaval',
     titulo: 'Vendaval',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/vendaval/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-02-v3.png',
     guiaId: 'vendaval',
     rotaLocal: 'guias/vendaval',
   },
@@ -38,7 +35,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'calor-extremo',
     titulo: 'Calor extremo',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/calor-extremo/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-03-v3.png',
     guiaId: 'calor',
     rotaLocal: 'guias/calor',
   },
@@ -46,7 +42,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'deslizamentos',
     titulo: 'Deslizamentos',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/deslizamentos/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-04-v3.png',
     guiaId: 'deslizamento',
     rotaLocal: 'guias/deslizamento',
   },
@@ -54,7 +49,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'queda-de-energia',
     titulo: 'Queda de energia',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/queda-de-energia/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-05-v3.png',
     guiaId: 'sem-energia',
     rotaLocal: 'guias/sem-energia',
   },
@@ -62,7 +56,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'estiagem',
     titulo: 'Estiagem',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/estiagem/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-06-v3.png',
     guiaId: 'seca',
     rotaLocal: 'guias/seca',
   },
@@ -70,7 +63,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'inundacoes',
     titulo: 'Inundações',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/inundacoes/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-07-v3.png',
     guiaId: 'enchente',
     rotaLocal: 'guias/enchente',
   },
@@ -78,7 +70,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'afogamento',
     titulo: 'Afogamento',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/afogamento/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-08-v3.png',
     guiaId: 'afogamento',
     rotaLocal: 'guias/afogamento',
   },
@@ -86,7 +77,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'incendios-florestais',
     titulo: 'Incêndios florestais',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/incendios-florestais/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-09-v3.png',
     guiaId: 'fumaca',
     rotaLocal: 'guias/fumaca',
   },
@@ -94,7 +84,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'produtos-perigosos',
     titulo: 'Produtos perigosos',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/produtos-perigosos/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-10-v3.png',
     guiaId: 'produtos-perigosos',
     rotaLocal: 'guias/produtos-perigosos',
   },
@@ -102,7 +91,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'baixas-temperaturas',
     titulo: 'Baixas temperaturas',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/baixas-temperaturas/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-11-v3.png',
     guiaId: 'frio',
     rotaLocal: 'guias/frio',
   },
@@ -110,7 +98,6 @@ export const ORIENTACOES_SP_SEMPRE_ALERTA: readonly OrientacaoSpSempreAlerta[] =
     slug: 'plano-familiar-de-emergencia',
     titulo: 'Plano familiar de emergência',
     url: 'https://www.spsemprealerta.sp.gov.br/orientacoes/plano-familiar-de-emergencia/',
-    iconeUrl: 'https://www.spsemprealerta.sp.gov.br/wp-content/themes/area-structure/assets/images/orientation-12-v3.png',
     rotaLocal: 'plano',
   },
 ] as const;
