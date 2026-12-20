@@ -47,7 +47,7 @@
   --shadow-flutuante: 0 8px 24px rgb(81 70 99 / 0.14);
 
   --animate-entrar: entrar 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-  --animate-subir: subir 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-descer: descer 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-balancar: balancar 4.5s ease-in-out 2;
   --animate-pulsar: pulsar 1.4s infinite;
   --animate-surgir: surgir 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -67,8 +67,8 @@
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: none; }
   }
-  @keyframes subir {
-    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  @keyframes descer {
+    from { opacity: 0; transform: translateY(-16px) scale(0.98); }
     to { opacity: 1; transform: none; }
   }
   @keyframes balancar {

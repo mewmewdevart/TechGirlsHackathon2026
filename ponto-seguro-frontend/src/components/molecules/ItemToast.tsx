@@ -19,7 +19,7 @@ export function ItemToast({ toast }: { toast: Toast }) {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) retomarToast(toast.id);
       }}
-      className="pointer-events-auto flex w-full animate-subir items-center gap-3 rounded-cartao border border-borda/80 bg-white py-2.5 pr-2.5 pl-3.5 text-tinta shadow-flutuante"
+      className="pointer-events-auto flex w-full animate-descer items-center gap-3 rounded-cartao border border-borda/80 bg-white py-2.5 pr-2.5 pl-3.5 text-tinta shadow-flutuante"
     >
       <span aria-hidden className={cx('grid size-8 flex-none place-items-center rounded-full', TOM[toast.tipo])}>
         <Icone size={17} />

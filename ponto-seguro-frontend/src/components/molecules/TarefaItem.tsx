@@ -1,10 +1,11 @@
-import { ChevronDown, ChevronRight, RotateCw } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, RotateCw } from 'lucide-react';
 import { cx } from '../../lib/cx';
 import { dataCurta } from '../../lib/format';
 import type { PassoDoPlano, SituacaoTarefa, Tarefa } from '../../lib/plano';
 import { href } from '../../lib/router';
 import { acoes } from '../../lib/store';
 import { avisar } from '../../lib/toast';
+import { Botao, LinkBotao } from '../atoms/Botao';
 import { Checar } from '../atoms/Checar';
 import { Selo, type TomSelo } from '../atoms/Selo';
 import { BotaoOuvir } from './BotaoOuvir';
@@ -47,6 +48,14 @@ export function TarefaItem({ passo }: { passo: PassoDoPlano }) {
   const destino = tarefa.link ? href(tarefa.link) : tarefa.guia ? href(`guias/${tarefa.guia}`) : null;
   const rotuloDestino = tarefa.link ? ROTULO_LINK[tarefa.link] : 'Como fazer';
   const { tom } = SITUACAO[situacao];
+  const selo = (
+    <span id={`${idInput}-situacao`}>
+      <Selo tom={tom}>
+        {situacao === 'repetir' && <RotateCw aria-hidden size={13} />}
+        {textoSelo(passo)}
+      </Selo>
+    </span>
+  );
 
   return (
     <li className="relative flex gap-3.5 pb-3 before:absolute before:top-10 before:bottom-0 before:left-[15px] before:border-l-2 before:border-dashed before:border-borda-forte last:pb-0 last:before:hidden">
@@ -58,36 +67,49 @@ export function TarefaItem({ passo }: { passo: PassoDoPlano }) {
           onChange={() => alternar(tarefa, feita, feitaEm)}
           aria-describedby={`${idInput}-situacao`}
         />
-        <span className="sr-only">{tarefa.titulo}</span>
+        <span className="sr-only">{feita ? 'Desmarcar' : 'Marcar como feito'}: {tarefa.titulo}</span>
       </label>
-      <div className={cx('flex min-w-0 flex-1 flex-col gap-2 rounded-cartao border border-borda/80 bg-white px-4 py-3.5 shadow-cartao', feita && 'opacity-75')}>
-        <label htmlFor={idInput} aria-hidden className={cx('cursor-pointer font-bold', feita && 'text-tinta-2 line-through decoration-2')}>
-          {tarefa.titulo}
-        </label>
-        {!feita && (
+      <div className={cx('min-w-0 flex-1 rounded-cartao border border-borda/80 bg-white shadow-cartao', feita && 'opacity-75')}>
+        {feita ? (
+          <div className="flex flex-col items-start gap-2 px-4 py-3.5">
+            <p className="font-bold text-tinta-2 line-through decoration-2">{tarefa.titulo}</p>
+            {selo}
+          </div>
+        ) : (
           <details className="group">
-            <summary className="inline-flex min-h-8 items-center gap-1 text-sm font-bold text-mar-forte">
-              Como fazer? <ChevronDown aria-hidden size={14} className="transition-transform group-open:rotate-180" />
+            <summary className="flex cursor-pointer list-none items-start gap-3 rounded-cartao px-4 py-3.5 transition-colors hover:bg-areia/60 [&::-webkit-details-marker]:hidden">
+              <span className="flex min-w-0 flex-1 flex-col items-start gap-2">
+                <span className="font-bold">{tarefa.titulo}</span>
+                {selo}
+              </span>
+              <span className="inline-flex min-h-8 flex-none items-center gap-1 rounded-full bg-mar-suave px-3 text-sm font-bold text-mar-forte">
+                <span className="group-open:hidden">Como fazer?</span>
+                <span className="hidden group-open:inline">Fechar</span>
+                <ChevronDown aria-hidden size={16} className="transition-transform group-open:rotate-180" />
+              </span>
             </summary>
-            <div className="mt-1 flex items-start gap-2">
-              <p className="flex-1 text-tinta-2">{tarefa.detalhe}</p>
-              <BotaoOuvir compacto texto={`${tarefa.titulo}. ${tarefa.detalhe}`} />
+            <div className="flex flex-col gap-1 border-t border-borda px-4 pt-3 pb-4">
+              <div className="flex items-start gap-2">
+                <p className="flex-1 text-tinta-2">{tarefa.detalhe}</p>
+                <BotaoOuvir compacto texto={`${tarefa.titulo}. ${tarefa.detalhe}`} />
+              </div>
+              {(!automatica || destino) && (
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+                  {!automatica && (
+                    <Botao variante="sucesso" className="w-full sm:w-auto" onClick={() => alternar(tarefa, feita, feitaEm)}>
+                      <Check aria-hidden size={18} strokeWidth={3} /> Marcar como feito
+                    </Botao>
+                  )}
+                  {destino && (
+                    <LinkBotao href={destino} variante="secundario" className="w-full sm:w-auto">
+                      {rotuloDestino} <ChevronRight aria-hidden size={18} />
+                    </LinkBotao>
+                  )}
+                </div>
+              )}
             </div>
           </details>
         )}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span id={`${idInput}-situacao`}>
-            <Selo tom={tom}>
-              {situacao === 'repetir' && <RotateCw aria-hidden size={13} />}
-              {textoSelo(passo)}
-            </Selo>
-          </span>
-          {destino && !feita && (
-            <a href={destino} className="inline-flex min-h-8 items-center gap-0.5 text-sm font-bold text-mar-forte no-underline hover:underline">
-              {rotuloDestino} <ChevronRight aria-hidden size={16} />
-            </a>
-          )}
-        </div>
       </div>
     </li>
   );
