@@ -73,7 +73,7 @@ export function App() {
     preparo: () => <Passos {...ctx} />,
     kit: () => <Mochila {...ctx} />,
     plano: () => <PlanoFamiliar {...ctx} />,
-    guias: () => <Guias municipio={municipio} />,
+    guias: () => <Guias municipio={municipio} uf={perfil.endereco.uf} />,
     guia: () => (rota.nome === 'guia' ? <Guia id={rota.id} endereco={perfil.endereco} /> : null),
     ajustes: () => <Ajustes {...ctx} />,
     avisos: () => <Avisos perfil={perfil} />,

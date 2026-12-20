@@ -49,8 +49,8 @@ export function ModeloApp({
         </div>
       )}
       {fundoOnda ? (
-        <div className="landing-final__palco flex-1">
-          <svg className="landing-final__onda" viewBox="0 0 1440 338" preserveAspectRatio="none" aria-hidden="true">
+        <div className="palco-onda flex-1">
+          <svg className="onda-fundo" viewBox="0 0 1440 338" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 112C130 62 248 28 360 112C482 204 590 286 720 286C850 286 942 184 1072 118C1202 52 1320 12 1440 58V338H0V112Z" />
           </svg>
           {conteudo}

@@ -28,8 +28,8 @@ const Lista = ({ itens }: { itens: ReactNode[] }) => (
 const SERVICOS: { servico: string; recebe: string; quando: string; paraQue: string }[] = [
   { servico: 'ViaCEP', recebe: 'O CEP', quando: 'Quando você digita o CEP', paraQue: 'Descobrir a cidade e o bairro' },
   { servico: 'BrasilAPI', recebe: 'O CEP', quando: 'Quando o plano é criado com CEP', paraQue: 'Achar o lugar do CEP no mapa. O app usa só um ponto perto, a cerca de 1 km, e não a sua casa' },
-  { servico: 'Open-Meteo', recebe: 'Um ponto perto da sua casa (a cerca de 1 km) ou só o nome da cidade', quando: 'Ao abrir “Minha casa”, no máximo a cada 30 minutos', paraQue: 'Previsão do tempo e qualidade do ar' },
-  { servico: 'INMET', recebe: 'Nada sobre você', quando: 'Ao abrir “Minha casa” ou “Estou fora de casa”', paraQue: 'O app baixa a lista de alertas do Brasil inteiro e escolhe, no seu próprio celular, os que valem para você' },
+  { servico: 'Open-Meteo', recebe: 'Um ponto perto da sua casa (a cerca de 1 km) ou só o nome da cidade', quando: 'Ao abrir “Meu plano”, no máximo a cada 30 minutos', paraQue: 'Previsão do tempo e qualidade do ar' },
+  { servico: 'INMET', recebe: 'Nada sobre você', quando: 'Ao abrir “Meu plano” ou “Estou fora de casa”', paraQue: 'O app baixa a lista de alertas do Brasil inteiro e escolhe, no seu próprio celular, os que valem para você' },
   { servico: 'Google Maps', recebe: 'O CEP ou a posição do GPS', quando: 'Só se você tocar em “abre o mapa” ou “Ver no mapa”', paraQue: 'Mostrar postos, UPAs, abrigos ou onde você está' },
 ];
 

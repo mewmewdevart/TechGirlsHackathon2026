@@ -15,12 +15,12 @@ import {
 import { avisar } from '../../lib/toast';
 import { Botao, LinkBotao } from '../atoms/Botao';
 import { Cartao } from '../atoms/Cartao';
-import { AvisoMapaOffline } from '../molecules/AvisoMapaOffline';
+import { Mascote } from '../atoms/Mascote';
 import { AlertasCarregando } from '../molecules/AlertasCarregando';
 import { AvisoDesatualizado } from '../molecules/AvisoDesatualizado';
+import { AvisoMapaOffline } from '../molecules/AvisoMapaOffline';
 import { BotaoOuvir } from '../molecules/BotaoOuvir';
 import { CartaoAlertaOficial } from '../molecules/CartaoAlertaOficial';
-import { Mascote } from '../atoms/Mascote';
 
 /** Alertas oficiais do INMET que valem para o ponto onde a pessoa está agora (filtro feito no aparelho). */
 function AlertasAqui({ posicao }: { posicao: Posicao }) {

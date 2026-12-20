@@ -3,24 +3,26 @@ import type { Contexto } from '../app/contexto';
 import { Botao } from '../components/atoms/Botao';
 import { AreaTexto, Entrada } from '../components/atoms/Campos';
 import { Campo } from '../components/molecules/Campo';
+import { Fala } from '../components/molecules/Fala';
 import { Fonte } from '../components/molecules/Fonte';
 import { BlocoPlano } from '../components/organisms/BlocoPlano';
 import { FolhaImpressao } from '../components/organisms/FolhaImpressao';
 import { ItemFormulario } from '../components/organisms/ItemFormulario';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
+import { linkOficial } from '../data/defesaCivil';
 import { REVISADO_EM } from '../data/guias';
-import { URL_PLANO_FAMILIAR_SP } from '../data/spSempreAlerta';
 import { mascaraTelefone, uid } from '../lib/format';
-import { postosPorDistancia } from '../lib/plano';
+import { postosPorDistancia, secoesPlano } from '../lib/plano';
 import { acoes } from '../lib/store';
 import { avisar } from '../lib/toast';
 import type { Contato, PlanoFamiliar as Plano, Responsabilidade } from '../lib/types';
-import { Fala } from '../components/molecules/Fala';
 
 export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
   const plano = estado.plano;
+  const secoes = secoesPlano(plano);
   const salvar = (parcial: Partial<Plano>) => acoes.salvarPlano({ ...plano, ...parcial });
   const postos = postosPorDistancia(perfil, municipio);
+  const oficial = linkOficial(perfil.endereco.uf, { planoFamiliar: true });
   const abrigo = postos.find((p) => p.tipo === 'Abrigo');
   const urgencia = postos.find((p) => p.aberto24h);
 
@@ -53,7 +55,7 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
         <BlocoPlano
           id="pf-contatos"
           titulo="Contatos de emergência"
-          feito={plano.contatos.filter((c) => c.nome && c.telefone).length >= 2}
+          feito={secoes.contatos}
           ajuda="Anote pelo menos 2 pessoas. Uma delas deve morar em outro bairro, porque o vizinho pode passar pelo mesmo problema."
         >
           {plano.contatos.length === 0 && <p className="text-tinta-2">Nenhum contato ainda.</p>}
@@ -92,7 +94,7 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
           </Botao>
         </BlocoPlano>
 
-        <BlocoPlano id="pf-encontro" titulo="Lugar de encontro" feito={Boolean(plano.pontoPerto && plano.pontoLonge)} ajuda="Se a família se perder, todos sabem para onde ir.">
+        <BlocoPlano id="pf-encontro" titulo="Lugar de encontro" feito={secoes.encontro} ajuda="Se a família se perder, todos sabem para onde ir.">
           <div className="grid gap-3 sm:grid-cols-2">
             <Campo id="perto" rotulo="Perto de casa">
               <Entrada id="perto" value={plano.pontoPerto} placeholder="Ex.: praça da esquina" onChange={(e) => salvar({ pontoPerto: e.target.value })} />
@@ -121,7 +123,7 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
         <BlocoPlano
           id="pf-quem"
           titulo="Quem cuida de quem"
-          feito={plano.responsabilidades.some((r) => r.quem && r.cuidaDe)}
+          feito={secoes.quem}
           ajuda="Escolha quem ajuda cada idoso, criança, pessoa com deficiência e bicho de estimação."
         >
           {plano.responsabilidades.length === 0 && <p className="text-tinta-2">Ninguém escolhido ainda.</p>}
@@ -158,8 +160,8 @@ export function PlanoFamiliar({ estado, perfil, municipio }: Contexto) {
         <Fonte
           fontes={['Defesa Civil do Estado de São Paulo, SP Sempre Alerta: Plano familiar de emergência']}
           revisado={REVISADO_EM}
-          urlOficial={URL_PLANO_FAMILIAR_SP}
-          rotuloOficial="Ver orientação oficial: Plano familiar de emergência (SP Sempre Alerta)"
+          urlOficial={oficial.url}
+          rotuloOficial={oficial.rotulo}
         />
       </div>
 

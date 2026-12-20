@@ -26,7 +26,6 @@ export function marcarComoLidos(ids: string[]) {
   ouvintes.forEach((o) => o());
 }
 
-/** Quantos destes ids ainda não foram vistos. */
 export function contarNaoLidos(ids: string[], vistos: readonly string[] = lidos): number {
   return ids.filter((id) => !vistos.includes(id)).length;
 }
@@ -42,7 +41,6 @@ export function useAvisosLidos(): readonly string[] {
   );
 }
 
-/** Esquece o que foi lido (usado ao apagar os dados do aparelho). */
 export function esquecerLidos() {
   lidos = [];
   ouvintes.forEach((o) => o());

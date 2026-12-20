@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Backpack, BookOpen, ChevronRight, FileText, ListChecks, Search } from 'lucide-react';
 import { Cartao } from '../components/atoms/Cartao';
+import { Mascote } from '../components/atoms/Mascote';
 import { ChipEscolha } from '../components/molecules/ChipEscolha';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { buscar, SUGESTOES_BUSCA, type TipoResultado } from '../lib/busca';
 import { href } from '../lib/router';
-import { Mascote } from '../components/atoms/Mascote';
 
 const ICONE: Record<TipoResultado, typeof Search> = { pagina: FileText, guia: BookOpen, passo: ListChecks, mochila: Backpack };
 
@@ -14,7 +14,6 @@ export function Pesquisar() {
   const campo = useRef<HTMLInputElement>(null);
   const resultados = useMemo(() => buscar(termo), [termo]);
 
-  // Abre já pronto para digitar.
   useEffect(() => campo.current?.focus(), []);
 
   return (

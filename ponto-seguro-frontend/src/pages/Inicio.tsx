@@ -18,7 +18,7 @@ import { gerarKit, organizarPassos, pendenciasPlano, pessoasNaCasa, semanaDe } f
 import { acoes } from '../lib/store';
 
 export function Inicio({ estado, perfil, municipio }: Contexto) {
-  useTituloPagina('Minha casa');
+  useTituloPagina('Meu plano');
   const passos = organizarPassos(perfil, municipio, estado);
   const tarefas = passos.map((p) => p.tarefa);
   const kit = gerarKit(perfil, municipio);
@@ -44,7 +44,7 @@ export function Inicio({ estado, perfil, municipio }: Contexto) {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 tabIndex={-1} className="sr-only">Minha casa em {perfil.endereco.cidade}</h1>
+      <h1 tabIndex={-1} className="sr-only">Meu plano em {perfil.endereco.cidade}</h1>
       <PilulaCep endereco={perfil.endereco} pessoas={pessoas} exemplo={exemplo} />
       {exemplo && (
         <p className="rounded-md bg-pessego-suave px-4 py-2.5 text-sm text-tinta">

@@ -1,3 +1,4 @@
+import { semRepetirOficiais, type AvisoTempo } from '../src/lib/clima';
 import { describe, expect, it } from 'vitest';
 import { LUGARES, PASSOS_FORA, ROTEIRO_LIGACAO, SITUACOES } from '../src/data/foraDeCasa';
 import { GUIAS, NUMEROS_EMERGENCIA } from '../src/data/guias';
@@ -154,5 +155,19 @@ describe('Cores da Capi', () => {
     for (const [nome, valor] of Object.entries(COR)) {
       expect(css, nome).toContain(`--color-${nomeCss(nome)}: ${valor};`);
     }
+  });
+});
+
+describe('avisos do app junto com os alertas oficiais', () => {
+  const aviso = (guia: AvisoTempo['guia'], data: string): AvisoTempo => ({ id: guia, nivel: 'perigo', titulo: 't', texto: 't', data, guia });
+  const oficial = { guia: 'tempestade' as const, inicio: '2026-12-20 00:00:00', fim: '2026-12-20 23:59:00' };
+
+  it('some o aviso do app que repete um alerta oficial do mesmo tipo no mesmo dia', () => {
+    expect(semRepetirOficiais([aviso('tempestade', '2026-12-20')], [oficial])).toEqual([]);
+  });
+
+  it('fica o aviso de outro tipo ou de outro dia', () => {
+    const outros = [aviso('calor', '2026-12-20'), aviso('tempestade', '2026-12-22')];
+    expect(semRepetirOficiais(outros, [oficial])).toEqual(outros);
   });
 });

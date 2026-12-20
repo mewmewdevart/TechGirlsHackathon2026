@@ -7,7 +7,7 @@ type Props = {
   rotuloOficial?: string;
 };
 
-export function Fonte({ fontes, revisado, urlOficial, rotuloOficial = 'Ver orientação oficial no SP Sempre Alerta' }: Props) {
+export function Fonte({ fontes, revisado, urlOficial, rotuloOficial = 'Ver orientação oficial' }: Props) {
   return (
     <details className="group text-sm text-tinta-2">
       <summary className="inline-flex min-h-8 items-center gap-1.5 font-bold text-mar-forte">

@@ -1,10 +1,11 @@
 import { useEffect, useEffectEvent, useSyncExternalStore } from 'react';
-import { atualizar } from './store';
+import type { GuiaId } from '../data/guias';
+import { semAcento } from './format';
 import { UFS, ehExemplo, localDoPerfil, soDigitos } from './local';
 import { bairroDoPerfil } from './plano';
-import type { Perfil } from './types';
-import type { GuiaId } from '../data/guias';
 import { semFalhar } from './seguro';
+import { aoApagarTudo, atualizar } from './store';
+import type { Perfil } from './types';
 
 
 export interface Coordenadas {
@@ -94,6 +95,17 @@ export interface AvisoTempo {
   texto: string;
   data: string;
   guia: GuiaId;
+}
+
+/**
+ * Tira os avisos calculados pelo app que repetem um alerta oficial do mesmo tipo no mesmo dia.
+ * O oficial vale mais: assim o app nunca mostra "Perigo" por conta própria quando o INMET diz "Atenção".
+ * Datas do INMET vêm como "2026-12-20 00:00:00"; as do app, como "2026-12-20".
+ */
+export function semRepetirOficiais(avisos: AvisoTempo[], oficiais: { guia: GuiaId | null; inicio: string; fim: string }[]): AvisoTempo[] {
+  return avisos.filter(
+    (a) => !oficiais.some((o) => o.guia === a.guia && o.inicio.trim().slice(0, 10) <= a.data && a.data <= o.fim.trim().slice(0, 10)),
+  );
 }
 
 const DIA_CURTO = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
@@ -230,7 +242,7 @@ export function converterPrevisao(j: RespostaPrevisao, chave: string, ar: Clima[
   };
 }
 
-const sem = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const normalizarNome = (t: string) => semAcento(t).trim();
 
 /** Arredonda para 2 casas (cerca de 1 km): o tempo continua certo e a posição da casa não sai do aparelho. */
 export function aproximar(c: Coordenadas): Coordenadas {
@@ -260,8 +272,8 @@ export async function buscarCoordenadas(cidade: string, uf: string, fetcher: typ
   const estado = UFS.find((u) => u.uf === uf.toUpperCase())?.nome;
   const lista = j.results ?? [];
   const certo =
-    lista.find((r) => sem(r.name) === sem(cidade) && estado && sem(r.admin1 ?? '') === sem(estado)) ??
-    lista.find((r) => estado && sem(r.admin1 ?? '') === sem(estado)) ??
+    lista.find((r) => normalizarNome(r.name) === normalizarNome(cidade) && estado && normalizarNome(r.admin1 ?? '') === normalizarNome(estado)) ??
+    lista.find((r) => estado && normalizarNome(r.admin1 ?? '') === normalizarNome(estado)) ??
     lista[0];
   return certo ? { lat: certo.latitude, lng: certo.longitude } : null;
 }
@@ -321,6 +333,11 @@ const definir = (s: SituacaoClima) => {
   ouvintes.forEach((o) => o());
 };
 
+aoApagarTudo(() => {
+  buscandoPara = '';
+  definir({ estado: 'carregando', clima: null });
+});
+
 async function carregar(perfil: Perfil, forcar = false) {
   try {
     let coords = coordenadasConhecidas(perfil);
@@ -332,7 +349,7 @@ async function carregar(perfil: Perfil, forcar = false) {
       definir({ estado: 'pronto', clima: cache });
       return;
     }
-    if (buscandoPara && !forcar) return;
+    if (buscandoPara === alvo && !forcar) return;
     buscandoPara = alvo;
     definir({ estado: 'carregando', clima: mesmoLugar ? cache : null });
     if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new TypeError('offline');

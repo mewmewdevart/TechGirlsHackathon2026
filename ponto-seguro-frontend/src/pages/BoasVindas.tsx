@@ -2,31 +2,19 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight, Check, Lock, Phone, Siren } from 'lucide-react';
 import { Botao } from '../components/atoms/Botao';
 import { Mascote } from '../components/atoms/Mascote';
-import { BlocoPergunta } from '../components/molecules/BlocoPergunta';
 import { BotaoOuvir } from '../components/molecules/BotaoOuvir';
-import { ChipEscolha } from '../components/molecules/ChipEscolha';
-import { Contador } from '../components/molecules/Contador';
 import { Progresso } from '../components/molecules/Progresso';
-import { Segmentado } from '../components/molecules/Segmentado';
+import { PerguntaAreaDeRisco } from '../components/organisms/PerguntaAreaDeRisco';
+import { PerguntaCasa } from '../components/organisms/PerguntaCasa';
 import { PerguntaEndereco, type CampoEndereco } from '../components/organisms/PerguntaEndereco';
 import { familiaExemplo } from '../data/exemplo';
 import { useEnderecoPorCep } from '../hooks/useEnderecoPorCep';
-import { NOME_MEMBRO, ORDEM_MEMBROS } from '../lib/format';
-import { perguntaAreaDeRisco, regiaoDaUf, soDigitos } from '../lib/local';
+import { regiaoDaUf, soDigitos } from '../lib/local';
 import { minimoDePessoas } from '../lib/plano';
 import { href, irPara } from '../lib/router';
 import { atualizar, pedirArmazenamentoFixo } from '../lib/store';
 import { avisar } from '../lib/toast';
 import type { MembroTipo, Perfil } from '../lib/types';
-
-const AREA_RISCO = [
-  { valor: 'sim', rotulo: 'Sim' },
-  { valor: 'nao', rotulo: 'Não' },
-  { valor: 'nao-sei', rotulo: 'Não sei' },
-] as const;
-
-/** Bicho de estimação tem pergunta própria: não é uma pessoa da casa. */
-const MEMBROS_PESSOAS = ORDEM_MEMBROS.filter((t) => t !== 'pet');
 
 const TOTAL_ETAPAS = 3;
 type Etapa = 0 | 1 | 2;
@@ -52,12 +40,10 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
   const tituloEtapa = useRef<HTMLHeadingElement>(null);
   const primeiraEtapa = useRef(true);
 
-  // Leva o foco para o campo com erro, para quem usa teclado ou leitor de tela.
   useEffect(() => {
     if (campoErro) document.getElementById(campoErro)?.focus();
   }, [campoErro, tentativa]);
 
-  // A cada etapa nova, o foco vai para o título dela e a tela volta ao topo.
   useEffect(() => {
     if (primeiraEtapa.current) {
       primeiraEtapa.current = false;
@@ -67,7 +53,6 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
     tituloEtapa.current?.focus();
   }, [etapa]);
 
-  // Quando a pessoa corrige o campo, o aviso de erro sai.
   const { cidade, uf } = local.endereco;
   const regiao = regiaoDaUf(uf.trim().toUpperCase());
   const invalido: CampoEndereco | null =
@@ -81,18 +66,9 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
 
   const mudarMembros = (novo: Partial<Record<MembroTipo, number>>) => {
     setMembros(novo);
-    // O total nunca fica menor que as pessoas marcadas.
     setPessoas((p) => Math.max(p, minimoDePessoas(novo)));
   };
 
-  const alternarMembro = (tipo: MembroTipo) => {
-    const novo = { ...membros };
-    if (novo[tipo]) delete novo[tipo];
-    else novo[tipo] = 1;
-    mudarMembros(novo);
-  };
-
-  /** Confere o endereço. Se faltar algo, mostra o erro e devolve false. */
   const enderecoOk = (): boolean => {
     const { endereco, busca, manual } = local;
     if (endereco.cidade.trim() && regiaoDaUf(endereco.uf.trim().toUpperCase())) {
@@ -154,78 +130,6 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
 
   const mostrar = (e: Etapa) => editando || etapa === e;
 
-  const blocoCasa = (
-    <BlocoPergunta numero={2} titulo="Quem mora na casa?">
-      <Contador id="pessoas" valor={pessoas} min={minimo} max={20} rotulo="Pessoas, contando você" onChange={setPessoas} />
-      <p className="text-tinta-2">
-        Tem alguém que precisa de cuidado especial? Toque em quem tiver. <span className="text-tinta-3">(opcional)</span>
-      </p>
-      <ul className="flex flex-wrap gap-2">
-        {MEMBROS_PESSOAS.map((tipo) => (
-          <li key={tipo}>
-            <ChipEscolha marcado={Boolean(membros[tipo])} onClick={() => alternarMembro(tipo)}>
-              {NOME_MEMBRO[tipo].singular}
-            </ChipEscolha>
-          </li>
-        ))}
-      </ul>
-      {MEMBROS_PESSOAS.some((t) => membros[t]) && (
-        <div className="flex flex-col gap-3 rounded-md bg-areia-2/60 p-3">
-          {MEMBROS_PESSOAS.filter((t) => membros[t]).map((tipo) => (
-            <Contador
-              key={tipo}
-              id={`membro-${tipo}`}
-              valor={membros[tipo] ?? 1}
-              min={1}
-              max={20}
-              rotulo={`${NOME_MEMBRO[tipo].plural} (${NOME_MEMBRO[tipo].ajuda})`}
-              unidade={[NOME_MEMBRO[tipo].singular.toLowerCase(), NOME_MEMBRO[tipo].plural.toLowerCase()]}
-              onChange={(n) => mudarMembros({ ...membros, [tipo]: n })}
-            />
-          ))}
-        </div>
-      )}
-      <div className="flex flex-col gap-2 border-t border-borda/70 pt-3.5">
-        <p aria-hidden className="font-bold">Tem bicho de estimação em casa?</p>
-        <Segmentado
-          nome="pet"
-          rotulo="Tem bicho de estimação em casa?"
-          opcoes={[{ valor: 'sim', rotulo: 'Sim' }, { valor: 'nao', rotulo: 'Não' }]}
-          valor={membros.pet ? 'sim' : 'nao'}
-          onChange={(v) => {
-            const novo = { ...membros };
-            if (v === 'sim') novo.pet = 1;
-            else delete novo.pet;
-            setMembros(novo);
-          }}
-        />
-      </div>
-    </BlocoPergunta>
-  );
-
-  const blocoRisco = (
-    <BlocoPergunta numero={3} titulo={perguntaAreaDeRisco(regiao)}>
-      <Segmentado
-        nome="risco"
-        rotulo="Área de risco"
-        opcoes={[...AREA_RISCO]}
-        valor={areaDeRisco ?? ('' as Perfil['areaDeRisco'])}
-        onChange={(v) => {
-          setAreaDeRisco(v);
-          setErroRisco(false);
-        }}
-      />
-      {areaDeRisco === 'nao-sei' && (
-        <p className="text-tinta-2">Tudo bem. O primeiro passo do seu plano vai ser ligar 199 e perguntar à Defesa Civil.</p>
-      )}
-      {erroRisco && (
-        <p role="alert" className="rounded-md bg-perigo-suave px-4 py-3 font-bold text-perigo-forte">
-          Escolha uma resposta. Se não souber, toque em "Não sei".
-        </p>
-      )}
-    </BlocoPergunta>
-  );
-
   return (
     <form onSubmit={enviar} noValidate className="mx-auto flex max-w-xl flex-col gap-5 pt-2">
       {!editando && (
@@ -273,8 +177,26 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
           {erro}
         </p>
       )}
-      {mostrar(1) && blocoCasa}
-      {mostrar(2) && blocoRisco}
+      {mostrar(1) && (
+        <PerguntaCasa
+          pessoas={pessoas}
+          minimo={minimo}
+          membros={membros}
+          onMudarPessoas={setPessoas}
+          onMudarMembros={mudarMembros}
+        />
+      )}
+      {mostrar(2) && (
+        <PerguntaAreaDeRisco
+          regiao={regiao}
+          valor={areaDeRisco}
+          erro={erroRisco}
+          onChange={(v) => {
+            setAreaDeRisco(v);
+            setErroRisco(false);
+          }}
+        />
+      )}
 
       {(editando || etapa === 0) && (
         <p className="flex items-start gap-2.5 text-tinta-2">

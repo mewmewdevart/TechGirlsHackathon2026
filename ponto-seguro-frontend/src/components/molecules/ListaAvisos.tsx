@@ -27,6 +27,7 @@ export function ListaAvisos({ avisos }: { avisos: AvisoTempo[] }) {
                   <strong className="leading-snug text-tinta">{a.titulo}</strong>
                   <Selo tom={perigo ? 'perigo' : 'pessego'}>{perigo ? 'Perigo' : 'Atenção'}</Selo>
                 </span>
+                <span className="text-xs font-bold text-tinta-3">Previsão do app · não é alerta oficial</span>
                 <span className="text-sm text-tinta-2">{a.texto}</span>
                 <span className="mt-1 inline-flex items-center gap-0.5 text-sm font-bold text-mar-forte group-hover:underline">
                   O que fazer <ChevronRight aria-hidden size={15} className="transition-transform group-hover:translate-x-0.5" />

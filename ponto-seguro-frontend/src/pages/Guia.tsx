@@ -1,19 +1,19 @@
 import { Siren } from 'lucide-react';
 import { ImagemGuia } from '../components/atoms/ImagemGuia';
+import { Mascote } from '../components/atoms/Mascote';
 import { Fonte } from '../components/molecules/Fonte';
 import { CuidadoSaude } from '../components/organisms/CuidadoSaude';
 import { LigarRapido } from '../components/organisms/LigarRapido';
 import { PassosGuia } from '../components/organisms/PassosGuia';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
+import { linkOficial } from '../data/defesaCivil';
 import { GUIAS, guiaPorId, REVISADO_EM } from '../data/guias';
-import { orientacaoSpPorGuiaId } from '../data/spSempreAlerta';
 import { href } from '../lib/router';
 import type { Endereco } from '../lib/types';
-import { Mascote } from '../components/atoms/Mascote';
 
 export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
   const guia = guiaPorId(id);
-  const orientacaoSp = guia ? orientacaoSpPorGuiaId(guia.id) : undefined;
+  const oficial = guia ? linkOficial(endereco?.uf, { guiaId: guia.id }) : undefined;
 
   if (!guia) {
     return (
@@ -60,8 +60,8 @@ export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
       <Fonte
         fontes={guia.fontes}
         revisado={REVISADO_EM}
-        urlOficial={orientacaoSp?.url}
-        rotuloOficial={orientacaoSp ? `Ver orientação oficial: ${orientacaoSp.titulo} (SP Sempre Alerta)` : undefined}
+        urlOficial={oficial?.url}
+        rotuloOficial={oficial?.rotulo}
       />
 
       <nav aria-label="Outros guias" className="flex flex-col gap-3 print:hidden">

@@ -1,6 +1,6 @@
 import { AlertTriangle, ExternalLink, TrendingUp } from 'lucide-react';
 import { alertaDaRegiao } from '../../data/alertas';
-import { canaisDefesaCivilPorUf } from '../../data/spSempreAlerta';
+import { canaisDefesaCivilPorUf } from '../../data/defesaCivil';
 import { GUIA_DO_RISCO } from '../../lib/aparencia';
 import { dataLonga, NOME_RISCO_CURTO } from '../../lib/format';
 import { alertaVencido, riscosOrdenados } from '../../lib/plano';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classesLeitura, LEITURA_PADRAO, leituraAlterada, mudarTamanho, normalizarLeitura, resumoLeitura, TAMANHOS_TEXTO } from '../src/lib/leitura';
+import { classesLeitura, LEITURA_PADRAO, leituraAlterada, mudarTamanho, normalizarLeitura, TAMANHOS_TEXTO } from '../src/lib/leitura';
 import { lerRota } from '../src/lib/router';
 import { normalizar } from '../src/lib/store';
 
@@ -39,11 +39,6 @@ describe('ajustes de leitura', () => {
       'espaco-linhas': false,
     });
     expect(classesLeitura({ ...LEITURA_PADRAO, tamanhoTexto: 90 })['texto-grande']).toBe(false);
-  });
-
-  it('resume em Ajustes o que está ligado', () => {
-    expect(resumoLeitura(LEITURA_PADRAO)).toBe('Tamanho do texto, contraste e mais');
-    expect(resumoLeitura({ ...LEITURA_PADRAO, tamanhoTexto: 130, altoContraste: true })).toBe('Texto em 130% · alto contraste');
   });
 
   it('a página abre pelo endereço #/leitura', () => {

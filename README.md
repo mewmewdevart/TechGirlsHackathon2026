@@ -56,7 +56,7 @@ Ao tocar em **"Criar meu plano"**, tudo fica salvo no próprio navegador. Não h
 ### 2. As três abas
 | Aba | O que tem |
 |---|---|
-| **Minha casa** | **Tempo ao vivo da cidade**: uma ilustração muda conforme o tempo (céu limpo, nublado, chuva, temporal, calor, frio) e a hora do dia (manhã, tarde, noite), num total de 18 cenas e mostra temperatura, sensação, chuva, vento e umidade. Abaixo, a previsão de **8 dias**. Na lateral, os **avisos dos próximos dias** (chuva forte, temporal, ventania, calor, frio, ar seco, sol extremo, ar poluído), cada um levando ao guia certo, e a **qualidade do ar**. Também traz o resumo da casa, o progresso, a missão da semana e o alerta do momento. Também dá acesso a três partes do plano: **Passos** (tarefas com prazo), **Mochila de emergência** (quantidades calculadas pelo número de pessoas) e **Plano familiar de emergência** (contatos, pontos de encontro e quem cuida de quem, para imprimir). |
+| **Meu plano** | **Tempo ao vivo da cidade**: uma ilustração muda conforme o tempo (céu limpo, nublado, chuva, temporal, calor, frio) e a hora do dia (manhã, tarde, noite), num total de 18 cenas e mostra temperatura, sensação, chuva, vento e umidade. Abaixo, a previsão de **8 dias**. Na lateral, os **avisos dos próximos dias** (chuva forte, temporal, ventania, calor, frio, ar seco, sol extremo, ar poluído), cada um levando ao guia certo, e a **qualidade do ar**. Também traz o resumo da casa, o progresso, a missão da semana e o alerta do momento. Também dá acesso a três partes do plano: **Passos** (tarefas com prazo), **Mochila de emergência** (quantidades calculadas pelo número de pessoas) e **Plano familiar de emergência** (contatos, pontos de encontro e quem cuida de quem, para imprimir). |
 | **O que fazer** | Guias de enchente, temporal, deslizamento, calor, frio, seca, queimadas, dengue e falta de energia. Cada um explica o que fazer **antes, durante e depois** e lista os **sinais de alerta** que pedem socorro imediato. Com o plano criado, mostra no topo os **riscos mais comuns da região** da casa. Os guias abrem mesmo sem plano criado. |
 | **Emergência** | Abre sempre, mesmo sem plano. Tem os números 192, 193, 199 e 190 em botões grandes e links para procurar **posto de saúde, UPA 24h e abrigos perto do CEP** no mapa. Também leva ao modo **Estou fora de casa** (veja abaixo). |
 
@@ -95,7 +95,7 @@ Ao lado, um texto de exemplo mostra como fica. As escolhas ficam salvas no apare
 - Mudar o endereço ou as pessoas da casa. Os passos e itens já marcados continuam marcados.
 - **Salvar uma cópia** do plano num arquivo `.json` e **abrir a cópia** em outro celular, sem precisar de conta.
 - Pedir ao navegador para **não apagar o plano** quando faltar espaço (`navigator.storage.persist`).
-- Atalho para os **Ajustes de leitura**, instalar o app, ver a família de exemplo e apagar os dados. Apagar remove o plano e também a cópia guardada do tempo e dos alertas.
+- Instalar o app, ver a família de exemplo e apagar os dados. Apagar remove o plano e também a cópia guardada do tempo e dos alertas.
 
 ### 6. Sem internet
 Quando a conexão cai, uma faixa no topo avisa que o tempo e os alertas mostram a última atualização e podem estar desatualizados, e que guias, mochila, plano e números de emergência continuam funcionando. Cada cartão (tempo, qualidade do ar, alertas oficiais) diz quando foi atualizado em palavras simples: "há 25 minutos", "ontem às 21:52". O aviso também aparece com internet quando a busca falha e o dado tem mais de 3 horas. Sem internet, alertas do INMET que já terminaram somem da lista e a previsão começa no dia de hoje.
@@ -123,7 +123,7 @@ A página `#/privacidade` explica em linguagem simples o que fica no aparelho, o
 ## Demonstração sugerida (2 minutos)
 
 1. Digite um CEP qualquer (por exemplo `01001-000`) e veja a cidade aparecer sozinha. Escolha **4 pessoas** e marque **criança** e **pessoa idosa**. Toque em **Criar meu plano**.
-2. Em **Minha casa**, abra a mochila calculada para 4 pessoas. Em **O que fazer**, mostre os riscos da região.
+2. Em **Meu plano**, abra a mochila calculada para 4 pessoas. Em **O que fazer**, mostre os riscos da região.
 3. Abra **Emergência** e toque em "Posto de saúde (UBS)" para abrir o mapa perto do CEP.
 4. Em **Ajustes**, toque em **Salvar uma cópia**: é assim que o plano vai para outro celular sem cadastro.
 5. Ou toque em **"Ver com uma família de exemplo"** para uma família fictícia em Vale das Águas, com postos e abrigos fictícios.
@@ -142,12 +142,14 @@ A página `#/privacidade` explica em linguagem simples o que fica no aparelho, o
 | Alertas oficiais | INMET (avisos ativos) | Público, sem chave e liberado para o navegador. Filtrado pela cidade no próprio aparelho |
 | Tempo e ar ao vivo | Open-Meteo (previsão, qualidade do ar e coordenadas da cidade) | Gratuito, sem chave e liberado para o navegador. A última previsão fica guardada para aparecer sem internet |
 | Ícones | lucide-react | Ícones SVG que entram no bundle, então funcionam offline |
-| Testes | Vitest | 77 testes: ajustes de leitura, avisos lidos no sino, rotas de pesquisa e avisos, dados desatualizados, rota da privacidade, modo fora de casa (passos, posição, SMS e alerta pelo ponto), alertas do INMET, saúde nos guias, CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
+| Testes | Vitest | 83 testes: avisos do app sem repetir os oficiais, link oficial pelo estado, ajustes de leitura, avisos lidos no sino, rotas de pesquisa e avisos, dados desatualizados, rota da privacidade, modo fora de casa (passos, posição, SMS e alerta pelo ponto), alertas do INMET, saúde nos guias, CEP, tempo e avisos, riscos por região, mochila, passos, pesquisa, cópia de segurança e abas |
 | Estado | `useSyncExternalStore` + `localStorage` | Sem backend, com sincronização entre abas |
 | Rotas | Hash router próprio (`#/kit`) | Funciona em qualquer subpasta e offline, sem configurar o servidor |
 
 ### Conteúdo dos guias
 Os nomes e a estrutura dos guias seguem as orientações da Defesa Civil de São Paulo no [SP Sempre Alerta](https://www.spsemprealerta.sp.gov.br/): cada situação tem **Fique alerta** e **o que fazer antes, durante e depois**. O texto foi reescrito em frases curtas e palavras do dia a dia. São 12 guias: Inundações, Tempestades raios e granizo, Vendaval, Deslizamentos, Calor extremo, Baixas temperaturas, Estiagem, Incêndios florestais, Dengue, Queda de energia, Afogamento e Produtos perigosos.
+
+**O app vale para o Brasil todo.** A fonte dos textos continua citando a Defesa Civil de SP, mas o link de **orientação oficial** segue o estado da casa: quem mora em SP vai para a página do SP Sempre Alerta daquele guia; quem mora em outro estado vai para a Defesa Civil de lá; e, sem endereço, vai para a Defesa Civil Nacional. O app tem o portal de **25 das 27 unidades da federação**, conferidos em dezembro de 2026 contra a [lista oficial de Defesas Civis estaduais](https://www.mg.gov.br/defesacivil/pagina/defesas-civis-estaduais), abrindo cada endereço. Em Rondônia e Roraima a Defesa Civil fica no Corpo de Bombeiros, então o link é o site deles. Paraíba e Rio Grande do Norte só têm perfil em rede social e ficam com a Defesa Civil Nacional (o título do cartão também diz "Defesa Civil Nacional", para bater com o link). A regra fica em `linkOficial` (`src/data/defesaCivil.ts`).
 
 ### A Capi
 A mascote do app é a **Capi**, uma capivara: bicho bem brasileiro que vive perto de rios e lagoas e sabe lidar com a água que sobe. Ela usa capa de chuva e segura o pino da logo do Ponto Seguro, o lugar seguro da família. É calma, como a gente precisa ficar numa emergência. Ela aparece onde tem uma dica útil para dar, sempre com uma pose ligada ao assunto da tela:
@@ -229,7 +231,7 @@ npm run preview    # serve o build, com o service worker ativo
 - **O que sai do aparelho:** o **CEP**, enviado ao ViaCEP (para descobrir a cidade) e à BrasilAPI (para achar a posição do CEP) só quando a pessoa digita. Antes de buscar a previsão no Open-Meteo, o app **arredonda a posição para cerca de 1 km**, então a localização exata da casa não sai do aparelho. Sem CEP, vai só o **nome da cidade**. A [Política de Privacidade](#7-política-de-privacidade-e-rodapé) do app explica tudo isso para quem usa.
 - **Localização do GPS (Estou fora de casa):** só é pedida quando a pessoa toca em **Mostrar onde estou**. Fica apenas na tela, não é salva e não vai para nenhum servidor. Só sai do aparelho se a própria pessoa mandar por SMS ou abrir no mapa.
 - **Alertas oficiais:** a lista de avisos ativos do INMET é baixada inteira (nenhum dado da pessoa é enviado) e filtrada no aparelho pelo código IBGE da cidade, que vem do ViaCEP, ou pelas coordenadas da cidade dentro da área do aviso. Fica guardada por 30 minutos para funcionar sem internet.
-- **Avisos do tempo:** além dos oficiais, o app calcula avisos a partir da previsão com regras simples (por exemplo, chuva de 30 mm ou mais no dia, máxima de 34 °C ou mais, rajadas de 60 km/h ou mais). Esses **não são oficiais** e aparecem marcados assim. Os links "perto de você" abrem o mapa com o CEP **só quando a pessoa toca**.
+- **Avisos do tempo:** além dos oficiais, o app calcula avisos a partir da previsão com regras simples (por exemplo, chuva de 30 mm ou mais no dia, máxima de 34 °C ou mais, rajadas de 60 km/h ou mais). Esses **não são oficiais**: cada cartão diz "Previsão do app · não é alerta oficial". Quando o INMET já tem um alerta do mesmo tipo para o mesmo dia, o aviso do app some, para nunca parecer mais grave que o oficial. Os links "perto de você" abrem o mapa com o CEP **só quando a pessoa toca**.
 - **Riscos por região:** são uma referência geral inspirada no histórico de desastres de cada região do Brasil, não um mapa de risco da rua. O app indica a Defesa Civil (199) para saber os riscos do bairro.
 - **Família de exemplo:** a cidade (Vale das Águas), os bairros, os postos, os nomes e os telefones são **fictícios**, como pede o regulamento. Para a demonstração ficar viva, o tempo e os alertas do INMET são **reais, de uma cidade do RS**, e a tela avisa isso.
 - **Guias:** reúnem orientações gerais da Defesa Civil Nacional e do Ministério da Saúde e mostram a data de revisão. Antes de um uso real, o conteúdo precisa ser validado por profissionais.

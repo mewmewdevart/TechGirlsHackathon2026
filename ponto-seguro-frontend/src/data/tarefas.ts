@@ -39,7 +39,7 @@ export const TAREFAS: TarefaModelo[] = [
   { id: 'arvores', titulo: 'Olhar árvores, telhas e coisas soltas no quintal', detalhe: 'O vento forte joga longe o que está solto.', urgencia: 3, riscos: ['chuva', 'vendaval'], guia: 'tempestade' },
   { id: 'lona', titulo: 'Ter lona e fita para o telhado', detalhe: 'Para cobrir o telhado quebrado depois do vento forte.', urgencia: 3, concluidaPor: { kit: 'lona' }, riscos: ['vendaval'], guia: 'tempestade', link: 'kit' },
   { id: 'comodo-seguro', titulo: 'Escolher o cômodo mais seguro', detalhe: 'O cômodo do meio da casa, sem janela grande.', urgencia: 2, riscos: ['vendaval'], guia: 'tempestade' },
-  { id: 'agasalhos', titulo: 'Separar cobertor e agasalho para todos', detalhe: 'Gorro, meia e luva também.', urgencia: 2, riscos: ['frio'], guia: 'frio', link: 'kit' },
+  { id: 'agasalhos', titulo: 'Separar cobertor e agasalho para todos', detalhe: 'Gorro, meia e luva também.', urgencia: 2, concluidaPor: { kit: 'cobertor' }, riscos: ['frio'], guia: 'frio', link: 'kit' },
   { id: 'aquecimento-seguro', titulo: 'Esquentar a casa sem perigo', detalhe: 'Nunca use braseiro ou fogareiro com a casa fechada. A fumaça mata.', urgencia: 2, riscos: ['frio'], guia: 'frio' },
   { id: 'vacina-gripe', titulo: 'Tomar a vacina da gripe', detalhe: 'Pergunte no posto de saúde quem pode tomar.', urgencia: 3, riscos: ['frio'], guia: 'frio', link: 'emergencia' },
   { id: 'reserva-ribeirinha', titulo: 'Guardar água, comida e remédio', detalhe: 'Para algumas semanas. O rio baixo pode deixar a comunidade sem barco.', urgencia: 3, riscos: ['seca'], areaDeRisco: true, link: 'kit' },

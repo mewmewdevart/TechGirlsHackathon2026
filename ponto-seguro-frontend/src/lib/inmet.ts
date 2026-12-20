@@ -1,6 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { GuiaId } from '../data/guias';
+import { semAcento } from './format';
 import { semFalhar } from './seguro';
+import { aoApagarTudo } from './store';
 
 export const URL_INMET = 'https://apiprevmet3.inmet.gov.br/avisos/ativos';
 export const URL_PORTAL_INMET = 'https://portal.inmet.gov.br/';
@@ -66,8 +68,6 @@ export function pontoNaArea(lat: number, lng: number, geojson: string | undefine
   }
 }
 
-const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
 export function guiaDoEvento(descricao: string): GuiaId | null {
   const d = semAcento(descricao);
   if (d.includes('tempestade')) return 'tempestade';
@@ -114,9 +114,10 @@ export function alertasDoLocal(resposta: RespostaInmet, local: LocalAlerta, agor
 
 export function periodoDoAlerta(inicio: string, fim: string): string {
   const curto = (t: string) => {
-    const [data, hora] = t.split(' ');
-    const [, mes, dia] = data.split('-');
-    return `${dia}/${mes} às ${hora?.slice(0, 5) ?? ''}`;
+    const [data, hora] = t.trim().split(' ');
+    const [, mes, dia] = data?.split('-') ?? [];
+    if (!dia || !mes) return t;
+    return `${dia}/${mes} às ${hora?.slice(0, 5) ?? ''}`.trim();
   };
   return `De ${curto(inicio)} até ${curto(fim)}`;
 }
@@ -147,6 +148,11 @@ function definir(nova: SituacaoInmet) {
   situacao = nova;
   ouvintes.forEach((o) => o());
 }
+
+aoApagarTudo(() => {
+  buscando = false;
+  definir({ estado: 'carregando', resposta: null, buscadoEm: null });
+});
 
 export async function buscarAlertasOficiais(fetcher: typeof fetch = fetch): Promise<RespostaInmet> {
   const resp = await fetcher(URL_INMET);

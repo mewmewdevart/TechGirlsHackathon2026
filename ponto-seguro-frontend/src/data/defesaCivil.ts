@@ -1,4 +1,12 @@
+import { soDigitos } from '../lib/local';
 import type { GuiaId } from './guias';
+
+/*
+ * Canais oficiais da Defesa Civil.
+ * Os textos dos guias seguem as orientações do SP Sempre Alerta (Defesa Civil de SP), e isso fica nas fontes.
+ * Os links "oficiais" seguem o estado de quem usa: SP vê o SP Sempre Alerta, os outros veem a Defesa Civil do
+ * próprio estado ou a Nacional (veja linkOficial, no fim do arquivo).
+ */
 
 export interface OrientacaoSpSempreAlerta {
   slug: string;
@@ -114,29 +122,16 @@ export function orientacaoSpPorGuiaId(guiaId: GuiaId): OrientacaoSpSempreAlerta 
   return ORIENTACOES_SP_SEMPRE_ALERTA.find((o) => o.guiaId === guiaId);
 }
 
-export const ALERTAS_DEFESA_CIVIL_SP = {
+/** Canais que valem no Brasil todo: o SMS 40199 e os números de emergência. */
+export const ALERTAS_DEFESA_CIVIL = {
   titulo: 'Por que ficar atento aos alertas?',
   descricao:
     'A prevenção é a melhor forma de proteger vidas e minimizar danos. Com os alertas da Defesa Civil, você fica informado em tempo real e pode agir com segurança diante de possíveis desastres naturais.',
-  portalUrl: 'https://www.spsemprealerta.sp.gov.br/',
   sms: {
     titulo: 'SMS',
     subtitulo: 'Receba alertas gratuitamente',
     rotulo: 'Envie seu CEP para',
     numero: '40199',
-  },
-  telefones: {
-    titulo: 'Telefone',
-    itens: [
-      { nome: 'Corpo de Bombeiros', numero: '193' },
-      { nome: 'Defesa Civil', numero: '199' },
-    ],
-  },
-  whatsapp: {
-    titulo: 'WhatsApp',
-    descricao: 'Acompanhe a Defesa Civil no canal do WhatsApp',
-    rotuloBotao: 'Entrar',
-    url: 'https://whatsapp.com/channel/0029Va82eMo2f3EKUyTC6822',
   },
 } as const;
 
@@ -165,10 +160,16 @@ const WHATSAPP_NACIONAL = {
 
 const PORTAL_NACIONAL = 'https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil';
 
+/**
+ * Portais das Defesas Civis estaduais. Conferidos em dezembro de 2026 contra a lista oficial da Defesa Civil de MG
+ * (mg.gov.br/defesacivil/pagina/defesas-civis-estaduais), abrindo cada endereço.
+ */
 const ESTADOS_DEFESA_CIVIL: Record<
   string,
   {
     nome: string;
+    /** Como se diz "Defesa Civil ___ Estado": do Paraná, da Bahia, de Goiás (o padrão). */
+    de?: 'do' | 'da' | 'de';
     portalNome?: string;
     portalUrl: string;
     operacaoElNino?: { rotulo: string; url: string };
@@ -202,6 +203,7 @@ const ESTADOS_DEFESA_CIVIL: Record<
   },
   PR: {
     nome: 'Paraná',
+    de: 'do',
     portalUrl: 'https://www.defesacivil.pr.gov.br/',
     whatsapp: {
       rotuloCurto: 'Canal no WhatsApp',
@@ -210,17 +212,31 @@ const ESTADOS_DEFESA_CIVIL: Record<
       url: 'https://whatsapp.com/channel/0029Vb9frvDChq6KMkoPay1B',
     },
   },
-  RS: { nome: 'Rio Grande do Sul', portalUrl: 'https://www.defesacivil.rs.gov.br/' },
-  RJ: { nome: 'Rio de Janeiro', portalUrl: 'https://www.defesacivil.rj.gov.br/' },
-  MG: { nome: 'Minas Gerais', portalUrl: 'https://www.defesacivil.mg.gov.br/' },
-  BA: { nome: 'Bahia', portalUrl: 'https://www.defesacivil.ba.gov.br/' },
+  RS: { nome: 'Rio Grande do Sul', de: 'do', portalUrl: 'https://www.defesacivil.rs.gov.br/' },
+  RJ: { nome: 'Rio de Janeiro', de: 'do', portalUrl: 'https://www.defesacivil.rj.gov.br/' },
+  MG: { nome: 'Minas Gerais', portalUrl: 'https://www.mg.gov.br/defesacivil' },
+  BA: { nome: 'Bahia', de: 'da', portalUrl: 'https://www.ba.gov.br/defesacivil/' },
   PE: { nome: 'Pernambuco', portalUrl: 'https://www.defesacivil.pe.gov.br/' },
-  CE: { nome: 'Ceará', portalUrl: 'https://www.defesacivil.ce.gov.br/' },
-  DF: { nome: 'Distrito Federal', portalUrl: 'https://www.defesacivil.df.gov.br/' },
-  GO: { nome: 'Goiás', portalUrl: 'https://www.bombeiros.go.gov.br/' },
-  ES: { nome: 'Espírito Santo', portalUrl: 'https://defesacivil.es.gov.br/' },
-  AM: { nome: 'Amazonas', portalUrl: 'https://www.defesacivil.am.gov.br/' },
-  PA: { nome: 'Pará', portalUrl: 'https://www.defesacivil.pa.gov.br/' },
+  CE: { nome: 'Ceará', de: 'do', portalUrl: 'https://www.ce.gov.br/defesacivil/' },
+  DF: { nome: 'Distrito Federal', de: 'do', portalUrl: 'https://www.defesacivil.df.gov.br/' },
+  GO: { nome: 'Goiás', portalNome: 'Defesa Civil no site dos Bombeiros de Goiás', portalUrl: 'https://www.bombeiros.go.gov.br/defesa-civil' },
+  ES: { nome: 'Espírito Santo', de: 'do', portalUrl: 'https://defesacivil.es.gov.br/' },
+  AM: { nome: 'Amazonas', de: 'do', portalUrl: 'https://www.defesacivil.am.gov.br/' },
+  PA: { nome: 'Pará', de: 'do', portalUrl: 'https://defesacivil.pa.gov.br/' },
+  AC: { nome: 'Acre', de: 'do', portalUrl: 'https://defesacivil.ac.gov.br/' },
+  AL: { nome: 'Alagoas', portalUrl: 'https://defesacivil.al.gov.br/' },
+  // O site do Amapá só abre sem https (conferido em dezembro de 2026).
+  AP: { nome: 'Amapá', de: 'do', portalUrl: 'http://defesacivil.ap.gov.br/' },
+  MA: { nome: 'Maranhão', de: 'do', portalUrl: 'https://www.defesacivil.ma.gov.br/' },
+  MT: { nome: 'Mato Grosso', portalUrl: 'https://www.defesacivil.mt.gov.br/' },
+  MS: { nome: 'Mato Grosso do Sul', portalUrl: 'https://www.defesacivil.ms.gov.br/' },
+  PI: { nome: 'Piauí', de: 'do', portalUrl: 'https://portal.pi.gov.br/defesacivil/' },
+  // Em Rondônia e Roraima a Defesa Civil estadual fica no Corpo de Bombeiros, que não tem página própria para ela.
+  RO: { nome: 'Rondônia', portalNome: 'Corpo de Bombeiros de Rondônia (Defesa Civil)', portalUrl: 'https://www.cbm.ro.gov.br/' },
+  RR: { nome: 'Roraima', portalNome: 'Corpo de Bombeiros de Roraima (Defesa Civil)', portalUrl: 'https://cbm.rr.gov.br/' },
+  SE: { nome: 'Sergipe', portalUrl: 'https://defesacivil.se.gov.br/' },
+  TO: { nome: 'Tocantins', de: 'do', portalUrl: 'https://www.to.gov.br/defesacivil/' },
+  // Paraíba e Rio Grande do Norte só têm perfil em rede social: ficam com a Defesa Civil Nacional.
 };
 
 export function canaisDefesaCivilPorUf(uf?: string): CanaisDefesaCivilRegional {
@@ -228,11 +244,12 @@ export function canaisDefesaCivilPorUf(uf?: string): CanaisDefesaCivilRegional {
   const estado = codigo ? ESTADOS_DEFESA_CIVIL[codigo] : undefined;
 
   if (estado && codigo) {
+    const nomeCompleto = `Defesa Civil ${estado.de ?? 'de'} ${estado.nome}`;
     return {
       uf: codigo,
       orgaoCurto: `Defesa Civil ${codigo}`,
-      nomeCompleto: `Defesa Civil de ${estado.nome}`,
-      descricao: `A prevenção é a melhor forma de proteger vidas e minimizar danos. Com os alertas da Defesa Civil de ${estado.nome}, você fica informado em tempo real e pode agir com segurança diante de possíveis desastres naturais.`,
+      nomeCompleto,
+      descricao: `A prevenção é a melhor forma de proteger vidas e minimizar danos. Com os alertas da ${nomeCompleto}, você fica informado em tempo real e pode agir com segurança diante de possíveis desastres naturais.`,
       portalNome: estado.portalNome ?? `Portal Defesa Civil ${codigo}`,
       portalUrl: estado.portalUrl,
       operacaoElNino: estado.operacaoElNino,
@@ -242,9 +259,10 @@ export function canaisDefesaCivilPorUf(uf?: string): CanaisDefesaCivilRegional {
 
   return {
     uf: codigo || undefined,
-    orgaoCurto: codigo ? `Defesa Civil ${codigo}` : 'Defesa Civil Nacional',
+    // O link é o da Nacional, então o título também: nada de "Defesa Civil PB" levando ao site federal.
+    orgaoCurto: 'Defesa Civil Nacional',
     nomeCompleto: 'Defesa Civil Nacional',
-    descricao: ALERTAS_DEFESA_CIVIL_SP.descricao,
+    descricao: ALERTAS_DEFESA_CIVIL.descricao,
     portalNome: 'Defesa Civil Nacional (gov.br)',
     portalUrl: PORTAL_NACIONAL,
     whatsapp: WHATSAPP_NACIONAL,
@@ -252,9 +270,43 @@ export function canaisDefesaCivilPorUf(uf?: string): CanaisDefesaCivilRegional {
 }
 
 export function linkSmsDefesaCivil(cep?: string): string {
-  const limpo = cep?.replace(/\D/g, '') ?? '';
+  const limpo = soDigitos(cep ?? '');
   if (limpo.length === 8) {
-    return `sms:${ALERTAS_DEFESA_CIVIL_SP.sms.numero}?body=${encodeURIComponent(limpo)}`;
+    return `sms:${ALERTAS_DEFESA_CIVIL.sms.numero}?body=${encodeURIComponent(limpo)}`;
   }
-  return `sms:${ALERTAS_DEFESA_CIVIL_SP.sms.numero}`;
+  return `sms:${ALERTAS_DEFESA_CIVIL.sms.numero}`;
+}
+
+export interface LinkOficial {
+  url: string;
+  /** Frase do link, por exemplo "Ver orientações da Defesa Civil de Minas Gerais". */
+  rotulo: string;
+  /** Para botões pequenos: "Guia oficial" ou "Defesa Civil MG". */
+  rotuloCurto: string;
+  /** true para quem mora em SP: aí o app também mostra as páginas do SP Sempre Alerta. */
+  sp: boolean;
+}
+
+/**
+ * Link oficial certo para quem mora no estado `uf`, sobre um guia ou o plano familiar.
+ * Só quem mora em SP vai para as páginas do SP Sempre Alerta. Os outros vão para o portal da Defesa Civil do
+ * estado (ou a Nacional, quando o app não conhece o portal do estado ou não sabe onde a pessoa mora).
+ */
+export function linkOficial(uf: string | undefined, assunto: { guiaId?: GuiaId; planoFamiliar?: boolean } = {}): LinkOficial {
+  const canais = canaisDefesaCivilPorUf(uf);
+  if (canais.uf === 'SP') {
+    const orientacao = assunto.guiaId ? orientacaoSpPorGuiaId(assunto.guiaId) : undefined;
+    if (orientacao) {
+      return { url: orientacao.url, rotulo: `Ver orientação oficial: ${orientacao.titulo} (SP Sempre Alerta)`, rotuloCurto: 'Guia oficial', sp: true };
+    }
+    if (assunto.planoFamiliar) {
+      return { url: URL_PLANO_FAMILIAR_SP, rotulo: 'Ver orientação oficial: Plano familiar de emergência (SP Sempre Alerta)', rotuloCurto: 'Guia oficial', sp: true };
+    }
+  }
+  return {
+    url: canais.portalUrl,
+    rotulo: `Ver orientações da ${canais.nomeCompleto}`,
+    rotuloCurto: canais.orgaoCurto,
+    sp: canais.uf === 'SP',
+  };
 }

@@ -1,5 +1,6 @@
-import { ExternalLink, MessageCircle, MessageSquare, Phone } from 'lucide-react';
-import { ALERTAS_DEFESA_CIVIL_SP, canaisDefesaCivilPorUf, linkSmsDefesaCivil } from '../../data/spSempreAlerta';
+import { ExternalLink, MessageCircle, MessageSquare } from 'lucide-react';
+import { ALERTAS_DEFESA_CIVIL, canaisDefesaCivilPorUf, linkSmsDefesaCivil } from '../../data/defesaCivil';
+import { soDigitos } from '../../lib/local';
 import { LinkBotao } from '../atoms/Botao';
 import { Cartao } from '../atoms/Cartao';
 
@@ -10,9 +11,9 @@ type Props = {
 };
 
 export function CanaisAlertasOficiais({ cep, uf, compacto = false }: Props) {
-  const { titulo, sms, telefones } = ALERTAS_DEFESA_CIVIL_SP;
+  const { titulo, sms } = ALERTAS_DEFESA_CIVIL;
   const regional = canaisDefesaCivilPorUf(uf);
-  const cepLimpo = cep?.replace(/\D/g, '') ?? '';
+  const cepLimpo = soDigitos(cep ?? '');
   const smsHref = linkSmsDefesaCivil(cep);
 
   if (compacto) {
@@ -66,10 +67,10 @@ export function CanaisAlertasOficiais({ cep, uf, compacto = false }: Props) {
   }
 
   return (
-    <section aria-labelledby="canais-sp-titulo" className="flex flex-col gap-4">
+    <section aria-labelledby="canais-alertas-titulo" className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="canais-sp-titulo" className="text-xl">{titulo}</h2>
+          <h2 id="canais-alertas-titulo" className="text-xl">{titulo}</h2>
           <a
             href={regional.portalUrl}
             target="_blank"
@@ -82,7 +83,8 @@ export function CanaisAlertasOficiais({ cep, uf, compacto = false }: Props) {
         <p className="text-tinta-2">{regional.descricao}</p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      {/* Sem cartão de telefones: esta versão só aparece na Emergência, que já tem 193 e 199 em botões grandes. */}
+      <div className="grid gap-3 sm:grid-cols-2">
         <Cartao as="article" className="flex flex-col justify-between gap-3">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2 text-mar-forte">
@@ -98,27 +100,6 @@ export function CanaisAlertasOficiais({ cep, uf, compacto = false }: Props) {
           <LinkBotao href={smsHref} variante="suave" tamanho="pequeno" className="w-full">
             {cepLimpo.length === 8 ? `Enviar CEP ${cep}` : 'Enviar SMS grátis'}
           </LinkBotao>
-        </Cartao>
-
-        <Cartao as="article" className="flex flex-col justify-between gap-3">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2 text-perigo-forte">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-perigo-suave">
-                <Phone aria-hidden size={18} />
-              </span>
-              <h3 className="text-lg text-tinta">{telefones.titulo}</h3>
-            </div>
-            <ul className="flex flex-col divide-y divide-borda">
-              {telefones.itens.map((item) => (
-                <li key={item.numero} className="flex items-center justify-between gap-2 py-2 first:pt-1 last:pb-0">
-                  <span className="text-sm text-tinta-2">{item.nome}</span>
-                  <LinkBotao href={`tel:${item.numero}`} variante="perigoSuave" tamanho="pequeno" className="text-base tabular-nums">
-                    {item.numero}
-                  </LinkBotao>
-                </li>
-              ))}
-            </ul>
-          </div>
         </Cartao>
 
         <Cartao as="article" className="flex flex-col justify-between gap-3">

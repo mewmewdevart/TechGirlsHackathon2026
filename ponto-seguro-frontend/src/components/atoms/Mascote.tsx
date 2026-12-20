@@ -239,7 +239,6 @@ export function Mascote({ pose = 'oi', tamanho = 96, titulo }: { pose?: Pose; ta
           </>
         )}
 
-        {/* Segurando um guia aberto: telas de orientação. */}
         {pose === 'guia' && (
           <>
             <path d="M41 84 Q51 81 59.5 85 L59.5 100 Q51 96.5 41 99 Z" fill="#fff" stroke={MAR} strokeWidth={2} strokeLinejoin="round" />
@@ -255,7 +254,6 @@ export function Mascote({ pose = 'oi', tamanho = 96, titulo }: { pose?: Pose; ta
           </>
         )}
 
-        {/* Com uma prancheta marcada: plano e lista de tarefas. */}
         {pose === 'prancheta' && (
           <>
             {BRACO_ESQ_BAIXO}
@@ -272,7 +270,6 @@ export function Mascote({ pose = 'oi', tamanho = 96, titulo }: { pose?: Pose; ta
           </>
         )}
 
-        {/* Ao telefone: orientação de como ligar para o 193/192. */}
         {pose === 'telefone' && (
           <>
             {BRACO_ESQ_BAIXO}
@@ -282,7 +279,6 @@ export function Mascote({ pose = 'oi', tamanho = 96, titulo }: { pose?: Pose; ta
           </>
         )}
 
-        {/* Com um cadeado: privacidade e dados guardados no aparelho. */}
         {pose === 'cadeado' && (
           <>
             <path d="M53.5 87 v-5 a6.5 6.5 0 0 1 13 0 v5" stroke={MAR} strokeWidth={3} fill="none" strokeLinecap="round" />

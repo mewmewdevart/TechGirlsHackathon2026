@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cx } from '../../lib/cx';
 
-export interface OpcaoSegmentada<T extends string> {
+interface OpcaoSegmentada<T extends string> {
   valor: T;
   rotulo: ReactNode;
 }
@@ -10,7 +10,7 @@ export function Segmentado<T extends string>({ nome, rotulo, opcoes, valor, onCh
   nome: string;
   rotulo: string;
   opcoes: OpcaoSegmentada<T>[];
-  valor: T;
+  valor: T | null;
   onChange: (v: T) => void;
 }) {
   return (

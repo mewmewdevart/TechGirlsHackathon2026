@@ -1,6 +1,7 @@
 import { GUIAS } from '../data/guias';
-import { TAREFAS } from '../data/tarefas';
 import { ITENS_KIT } from '../data/kit';
+import { TAREFAS } from '../data/tarefas';
+import { semAcento } from './format';
 
 export type TipoResultado = 'pagina' | 'guia' | 'passo' | 'mochila';
 
@@ -13,10 +14,8 @@ export interface Resultado {
   texto: string;
 }
 
-const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
 const PAGINAS: Resultado[] = [
-  { id: 'p-plano', titulo: 'Minha casa', onde: 'Página', rota: 'inicio', tipo: 'pagina', texto: 'inicio tempo clima previsao chuva calor avisos' },
+  { id: 'p-plano', titulo: 'Meu plano', onde: 'Página', rota: 'inicio', tipo: 'pagina', texto: 'inicio tempo clima previsao chuva calor avisos' },
   { id: 'p-passos', titulo: 'Passos', onde: 'Página', rota: 'preparo', tipo: 'pagina', texto: 'tarefas missao semana preparo' },
   { id: 'p-mochila', titulo: 'Mochila de emergência', onde: 'Página', rota: 'kit', tipo: 'pagina', texto: 'kit mochila itens agua lanterna' },
   { id: 'p-familia', titulo: 'Plano familiar de emergência', onde: 'Página', rota: 'plano', tipo: 'pagina', texto: 'contatos ponto de encontro rota saida imprimir' },

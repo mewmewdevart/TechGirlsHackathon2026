@@ -53,6 +53,11 @@ function carregar(): Estado {
 
 let estado: Estado = typeof localStorage === 'undefined' ? ESTADO_INICIAL : carregar();
 const ouvintes = new Set<() => void>();
+const limpezas = new Set<() => void>();
+
+export function aoApagarTudo(fn: () => void) {
+  limpezas.add(fn);
+}
 
 function salvar() {
   semFalhar(() => localStorage.setItem(CHAVE, JSON.stringify(estado)));
@@ -72,6 +77,7 @@ export function apagarTudo() {
     chaves.forEach((k) => localStorage.removeItem(k));
   });
   esquecerLidos();
+  limpezas.forEach((fn) => fn());
   ouvintes.forEach((o) => o());
 }
 

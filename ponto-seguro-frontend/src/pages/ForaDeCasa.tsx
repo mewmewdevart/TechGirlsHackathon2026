@@ -28,7 +28,6 @@ export function ForaDeCasa() {
   const guia = situacaoInfo ? GUIAS.find((g) => g.id === situacaoInfo.guia) : undefined;
   const lugarInfo = LUGARES.find((l) => l.id === lugar);
 
-  // Quando as duas respostas estão dadas, leva a pessoa direto para os passos.
   useEffect(() => {
     if (!lugar || !situacao) return;
     titulo.current?.scrollIntoView({ behavior: semMovimento() ? 'auto' : 'smooth', block: 'start' });

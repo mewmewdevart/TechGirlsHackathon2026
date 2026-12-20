@@ -1,6 +1,5 @@
 import { Carregando, Osso } from '../atoms/Esqueleto';
 
-/** Skeleton no formato do cartão de alerta oficial. */
 export function AlertasCarregando({ texto = 'Carregando os alertas oficiais do INMET…', quantos = 1 }: { texto?: string; quantos?: number }) {
   return (
     <Carregando texto={texto} className="flex flex-col gap-2.5">

@@ -9,7 +9,7 @@ import { Selo } from '../atoms/Selo';
 import { BotaoAvisos } from './BotaoAvisos';
 
 const NAV: { rota: Aba; rotulo: string; icone: LucideIcon }[] = [
-  { rota: 'inicio', rotulo: 'Minha casa', icone: Home },
+  { rota: 'inicio', rotulo: 'Meu plano', icone: Home },
   { rota: 'guias', rotulo: 'O que fazer', icone: BookOpen },
   { rota: 'emergencia', rotulo: 'Emergência', icone: Phone },
 ];

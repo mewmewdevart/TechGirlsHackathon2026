@@ -27,7 +27,6 @@ export function normalizarLeitura(bruto: unknown): Preferencias {
   };
 }
 
-/** Próximo tamanho para cima (+1) ou para baixo (−1). Para no primeiro e no último. */
 export function mudarTamanho(atual: number, direcao: 1 | -1): number {
   const lista = TAMANHOS_TEXTO as readonly number[];
   const i = lista.indexOf(atual);
@@ -37,20 +36,6 @@ export function mudarTamanho(atual: number, direcao: 1 | -1): number {
 
 export function leituraAlterada(p: Preferencias): boolean {
   return (Object.keys(LEITURA_PADRAO) as (keyof Preferencias)[]).some((k) => p[k] !== LEITURA_PADRAO[k]);
-}
-
-/** Frase curta para a linha de Ajustes: "Texto em 115% · alto contraste" ou "Tamanho do texto, contraste e mais". */
-export function resumoLeitura(p: Preferencias): string {
-  const ligados = [
-    p.tamanhoTexto !== TAMANHO_PADRAO && `texto em ${p.tamanhoTexto}%`,
-    p.altoContraste && 'alto contraste',
-    p.destacarLinks && 'links destacados',
-    p.reduzirAnimacoes && 'sem animações',
-    p.espacoLinhas && 'mais espaço entre linhas',
-  ].filter(Boolean) as string[];
-  if (!ligados.length) return 'Tamanho do texto, contraste e mais';
-  const frase = ligados.join(' · ');
-  return frase[0].toUpperCase() + frase.slice(1);
 }
 
 /** Classes que vão no <html>. O CSS de cada uma fica em styles/index.css. */

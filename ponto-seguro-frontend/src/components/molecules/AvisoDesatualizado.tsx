@@ -8,9 +8,7 @@ import { cx } from '../../lib/cx';
  * ou quando a última busca falhou e o dado já tem mais de 3 horas.
  */
 export function AvisoDesatualizado({ quando, deQue, falhou = false, className }: {
-  /** Quando o dado foi buscado. Sem isso, não há dado guardado e o aviso não aparece. */
   quando: string | number | null | undefined;
-  /** Ex.: "da previsão", "dos alertas oficiais". */
   deQue: string;
   falhou?: boolean;
   className?: string;

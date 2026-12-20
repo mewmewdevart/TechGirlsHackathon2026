@@ -3,12 +3,12 @@ import { Carregando, Osso } from '../components/atoms/Esqueleto';
 import { AlertasCarregando } from '../components/molecules/AlertasCarregando';
 import { AvisoDesatualizado } from '../components/molecules/AvisoDesatualizado';
 import { CartaoAlertaOficial } from '../components/molecules/CartaoAlertaOficial';
+import { Fala } from '../components/molecules/Fala';
 import { ListaAvisos } from '../components/molecules/ListaAvisos';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { useAvisos } from '../hooks/useAvisos';
 import { marcarComoLidos } from '../lib/avisosLidos';
 import type { Perfil } from '../lib/types';
-import { Fala } from '../components/molecules/Fala';
 
 export function Avisos({ perfil }: { perfil: Perfil }) {
   const { clima, oficiais, avisos, ids } = useAvisos(perfil);

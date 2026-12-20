@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ALargeSmall, CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Trash2, Users } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Trash2, Users } from 'lucide-react';
 import type { Contexto } from '../app/contexto';
 import { Cartao } from '../components/atoms/Cartao';
 import { Mascote } from '../components/atoms/Mascote';
@@ -10,8 +10,8 @@ import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { familiaExemplo } from '../data/exemplo';
 import { REVISADO_EM } from '../data/guias';
 import { baixarArquivo } from '../lib/arquivo';
+import { dataLocal } from '../lib/atualizacao';
 import { useInstalar } from '../lib/hooks';
-import { resumoLeitura } from '../lib/leitura';
 import { enderecoCurto } from '../lib/local';
 import { pessoasNaCasa } from '../lib/plano';
 import { href, irPara } from '../lib/router';
@@ -43,7 +43,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
   }, []);
 
   const salvarCopia = () => {
-    baixarArquivo(`meu-ponto-seguro-${new Date().toISOString().slice(0, 10)}.json`, exportarCopia(estado));
+    baixarArquivo(`meu-ponto-seguro-${dataLocal()}.json`, exportarCopia(estado));
     avisar('Cópia salva. Guarde o arquivo para abrir em outro aparelho.');
   };
 
@@ -106,12 +106,6 @@ export function Ajustes({ estado, perfil }: Contexto) {
               detalhe="No menu do navegador, toque em “Adicionar à tela inicial”. No iPhone, use o botão Compartilhar do Safari."
             />
           )}
-        </li>
-      </Grupo>
-
-      <Grupo id="leitura" titulo="Leitura">
-        <li>
-          <LinhaAjusteLink href={href('leitura')} icone={ALargeSmall} titulo="Ajustes de leitura" detalhe={resumoLeitura(estado.preferencias)} />
         </li>
       </Grupo>
 

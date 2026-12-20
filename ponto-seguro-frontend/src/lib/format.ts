@@ -1,4 +1,8 @@
+import { soDigitos } from './local';
 import type { MembroTipo, Nivel, RiscoId } from './types';
+
+export const semAcento = (texto: string) =>
+  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 const fmtData = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short' });
 const fmtDataLonga = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -49,11 +53,11 @@ export const NOME_MEMBRO: Record<MembroTipo, { singular: string; plural: string;
 export const ORDEM_MEMBROS: MembroTipo[] = ['idoso', 'crianca', 'bebe', 'gestante', 'cronico', 'pcd', 'pet'];
 
 export function mascaraTelefone(v: string): string {
-  const d = v.replace(/\D/g, '').slice(0, 11);
+  const d = soDigitos(v).slice(0, 11);
   if (d.length <= 2) return d.length ? `(${d}` : '';
   if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
   if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
   return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }
 
-export const uid =() => Math.random().toString(36).slice(2, 10);
+export const uid = () => Math.random().toString(36).slice(2, 10);

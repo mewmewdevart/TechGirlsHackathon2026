@@ -52,7 +52,7 @@ export function PlanoPronto({ estado, perfil, municipio }: Contexto) {
           Ver meus passos <ArrowRight aria-hidden size={20} />
         </LinkBotao>
         <LinkBotao href={href('inicio')} variante="secundario">
-          <Home aria-hidden size={18} /> Ir para minha casa
+          <Home aria-hidden size={18} /> Ir para meu plano
         </LinkBotao>
       </div>
       <p className="text-center text-sm text-tinta-3">Tudo fica salvo só neste aparelho. Você pode mudar as respostas quando quiser.</p>

@@ -205,12 +205,22 @@ describe('passos', () => {
     expect(passo.situacao).toBe('feita');
   });
 
+  it('marcar o cobertor na mochila conclui o passo dos agasalhos', () => {
+    const p = perfilReal('Sul');
+    const estado = { ...vazio, kitTenho: { cobertor: true } };
+    const passo = organizarPassos(p, localDoPerfil(p), estado, hoje).find((x) => x.tarefa.id === 'agasalhos')!;
+    expect(passo.situacao).toBe('feita');
+  });
+
   it('"Não sei" sobre a área de risco põe a ligação para a Defesa Civil em primeiro, em qualquer região', () => {
     // Centro-Oeste não tem risco de deslizamento: antes, o passo nem aparecia.
     const naoSabe = perfilReal('Centro-Oeste', { areaDeRisco: 'nao-sei' });
     expect(gerarTarefas(naoSabe, localDoPerfil(naoSabe), hoje)[0].id).toBe('risco-encosta');
     const sabe = perfilReal('Centro-Oeste', { areaDeRisco: 'nao' });
     expect(ids(sabe)).not.toContain('risco-encosta');
+    // Quem já respondeu que mora em área de risco não precisa perguntar de novo.
+    const emRisco = perfilReal('Sudeste', { areaDeRisco: 'sim' });
+    expect(ids(emRisco)).not.toContain('risco-encosta');
   });
 
   it('ficam feitos sozinhos quando o plano ou a mochila já têm a informação', () => {

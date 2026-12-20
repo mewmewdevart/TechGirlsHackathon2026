@@ -62,6 +62,8 @@ function aplica(
 ): boolean {
   const riscos = riscosDoMunicipio(m);
   const porNaoSaber = Boolean(cond.seNaoSabeAreaDeRisco && naoSabeAreaDeRisco(perfil, m));
+  // "Perguntar se a casa está em área de risco" não serve para quem já sabe que está.
+  if (cond.seNaoSabeAreaDeRisco && moraEmAreaDeRisco(perfil, m)) return false;
   if (cond.riscos && !porNaoSaber && !cond.riscos.some((r) => riscos.includes(r))) return false;
   if (cond.membros && !temMembro(perfil, cond.membros)) return false;
   if (cond.areaDeRisco && !moraEmAreaDeRisco(perfil, m)) return false;
@@ -96,7 +98,6 @@ export function prioridadeTarefa(t: Tarefa, perfil: Perfil, m: Municipio, hoje =
   return t.urgencia * 10 - Math.min(ajuste, 9);
 }
 
-/** Passos que valem para esta casa, na ordem em que devem ser feitos. */
 export function gerarTarefas(perfil: Perfil, m: Municipio, hoje = new Date()): Tarefa[] {
   return TAREFAS.filter((t) => aplica(t, perfil, m))
     .map((t, i) => ({ t, i, p: prioridadeTarefa(t, perfil, m, hoje) }))
@@ -109,7 +110,6 @@ export type SituacaoTarefa = 'feita' | 'repetir' | 'agora' | 'depois';
 export interface PassoDoPlano {
   tarefa: Tarefa;
   situacao: SituacaoTarefa;
-  /** Data em que foi marcado como feito à mão. */
   feitaEm?: string;
   /** Feito porque o plano familiar ou a mochila já têm a informação. */
   automatica?: boolean;
@@ -119,15 +119,22 @@ export interface PassoDoPlano {
 
 type EstadoPassos = Pick<Estado, 'tarefasFeitas' | 'kitTenho' | 'plano'>;
 
+export function secoesPlano(p: PlanoFamiliar) {
+  return {
+    contatos: p.contatos.filter((c) => c.nome.trim() && c.telefone.trim()).length >= 2,
+    encontro: Boolean(p.pontoPerto.trim() && p.pontoLonge.trim()),
+    quem: p.responsabilidades.some((r) => r.quem.trim() && r.cuidaDe.trim()),
+  };
+}
+
 export function concluidaPelosDados(t: Tarefa, e: EstadoPassos): boolean {
   const c = t.concluidaPor;
   if (!c) return false;
   if ('kit' in c) return Boolean(e.kitTenho[c.kit]);
-  if (c.plano === 'contatos') return e.plano.contatos.filter((x) => x.nome.trim() && x.telefone.trim()).length >= 2;
-  return Boolean(e.plano.pontoPerto.trim() && e.plano.pontoLonge.trim());
+  const secoes = secoesPlano(e.plano);
+  return c.plano === 'contatos' ? secoes.contatos : secoes.encontro;
 }
 
-/** Situação de um passo, sem olhar a fila: feito, hora de repetir ou pendente. */
 function situacaoBase(t: Tarefa, e: EstadoPassos, hoje: Date): Omit<PassoDoPlano, 'tarefa' | 'situacao'> & { situacao: 'feita' | 'repetir' | 'pendente' } {
   const feitaEm = e.tarefasFeitas[t.id];
   if (!feitaEm) return concluidaPelosDados(t, e) ? { situacao: 'feita', automatica: true } : { situacao: 'pendente' };
@@ -203,9 +210,11 @@ export function postosPorDistancia(perfil: Perfil, m: Municipio): PostoComDistan
     .sort((a, b) => a.distanciaKm - b.distanciaKm);
 }
 
+const MS_DIA = 86_400_000;
+
 export function alertaVencido(publicadoEm: string, validadeDias: number, hoje = new Date()): boolean {
   const pub = new Date(publicadoEm + 'T00:00:00');
-  return (hoje.getTime() - pub.getTime()) / 86_400_000 > validadeDias;
+  return (hoje.getTime() - pub.getTime()) / MS_DIA > validadeDias;
 }
 
 export function porcentagem(parte: number, total: number): number {
@@ -217,13 +226,11 @@ export function semanaDe(d = new Date()): string {
   const dia = t.getUTCDay() || 7;
   t.setUTCDate(t.getUTCDate() + 4 - dia);
   const ano = t.getUTCFullYear();
-  const semana = Math.ceil(((t.getTime() - Date.UTC(ano, 0, 1)) / 86400000 + 1) / 7);
+  const semana = Math.ceil(((t.getTime() - Date.UTC(ano, 0, 1)) / MS_DIA + 1) / 7);
   return `${ano}-S${semana}`;
 }
 
 export function pendenciasPlano(p: PlanoFamiliar): number {
-  const contatos = p.contatos.filter((c) => c.nome && c.telefone).length >= 2;
-  const encontro = Boolean(p.pontoPerto && p.pontoLonge);
-  const quem = p.responsabilidades.some((r) => r.quem && r.cuidaDe);
+  const { contatos, encontro, quem } = secoesPlano(p);
   return [contatos, encontro, quem].filter((ok) => !ok).length;
 }
