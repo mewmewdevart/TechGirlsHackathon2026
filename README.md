@@ -23,11 +23,14 @@
 > [!TIP]
 > **Roteiro rápido da demonstração (2 minutos, no celular ou no computador):** abra [mewmewdevart.online](https://mewmewdevart.online/) e toque ou clique em **Ver com uma família de exemplo**. **1)** Em **Meu plano**, veja o tempo ao vivo, os alertas oficiais do INMET e abra a **Mochila** calculada para 4 pessoas. **2)** Em **O que fazer**, abra **Inundações** e veja o que fazer antes, durante e depois. **3)** Em **Emergência**, escolha **Está na rua, no carro ou no transporte?**, depois **No carro**, **A água está subindo** e **Simular (demonstração)**. **4)** Instale o app: no computador, pelo ícone de instalar na barra de endereço do Chrome ou do Edge; no celular, pelo botão **Instalar** ou pelo menu do navegador. **5)** Desligue a internet (modo avião no celular, Wi-Fi ou cabo no computador) e abra o app de novo: tudo continua funcionando.
 
-## 🎬 Vídeo Pitch (1 minuto)
+## 🎬 Vídeo Pitch
 
 Apresentação rápida do **Ponto Seguro** em 56 segundos, mostrando o problema de saúde pública, o plano personalizado da família, os alertas do INMET, os guias de emergência, a acessibilidade e a instalação no celular ou na área de trabalho:
 
-<video src="docs/video-pitch-ponto-seguro.mp4" controls preload="metadata" width="100%"></video>
+
+
+https://github.com/user-attachments/assets/9536b77e-c546-4ae0-af6e-4afac95dafda
+
 
 > ▶️ Caso o player não apareça no navegador, [clique aqui para assistir ou baixar o vídeo pitch (MP4 · 56s)](docs/video-pitch-ponto-seguro.mp4).
 
