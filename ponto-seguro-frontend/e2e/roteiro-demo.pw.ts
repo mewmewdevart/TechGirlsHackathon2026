@@ -99,3 +99,20 @@ test('modo agente de saúde: monta a ficha sem internet e o QR Code abre o plano
   await familia.getByRole('button', { name: 'Salvar o plano neste aparelho' }).click();
   await expect(familia.getByRole('heading', { name: /Seu plano está feito/ })).toBeVisible();
 });
+
+test.describe('tela que não carrega', () => {
+  // Sem service worker, para o bloqueio abaixo valer também para arquivos já guardados.
+  test.use({ serviceWorkers: 'block' });
+
+  test('mostra o aviso com os números de emergência em vez de deixar o app em branco', async ({ page, context }) => {
+    await abrirExemplo(page);
+    await context.route(/\/assets\/Mochila-[^/]+\.js$/, (rota) => rota.abort());
+
+    await page.goto('./#/kit');
+    await expect(page.getByRole('heading', { name: 'Esta tela não abriu' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /193 Bombeiros/ })).toHaveAttribute('href', 'tel:193');
+    // O resto do app continua de pé: o menu leva para outra tela.
+    await page.getByRole('link', { name: 'Emergência' }).first().click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Emergência' })).toBeVisible();
+  });
+});
