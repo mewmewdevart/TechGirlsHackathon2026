@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useSyncExternalStore } from 'react';
 import type { GuiaId } from '../data/guias';
 import { semAcento } from './format';
+import { criarOuvintes } from './ouvintes';
 import { UFS, ehExemplo, localDoPerfil, soDigitos } from './local';
 import { bairroDoPerfil } from './plano';
 import { semFalhar } from './seguro';
@@ -327,10 +328,10 @@ function lerCache(): Clima | null {
 
 let situacao: SituacaoClima = { estado: 'carregando', clima: typeof localStorage === 'undefined' ? null : lerCache() };
 let buscandoPara = '';
-const ouvintes = new Set<() => void>();
+const ouvintes = criarOuvintes();
 const definir = (s: SituacaoClima) => {
   situacao = s;
-  ouvintes.forEach((o) => o());
+  ouvintes.avisar();
 };
 
 aoApagarTudo(() => {
@@ -376,10 +377,7 @@ async function carregar(perfil: Perfil, forcar = false) {
 
 export function useClima(perfil: Perfil | null): SituacaoClima & { recarregar: () => void } {
   const s = useSyncExternalStore(
-    (o) => {
-      ouvintes.add(o);
-      return () => ouvintes.delete(o);
-    },
+    ouvintes.assinar,
     () => situacao,
     () => situacao,
   );

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { semFalhar } from './seguro';
+import { criarOuvintes } from './ouvintes';
 
 /** Avisos que a pessoa já viu na página de avisos. O número no sino conta só os que ainda não foram vistos. */
 const CHAVE = 'meu-ponto-seguro:avisos-lidos';
@@ -16,14 +17,14 @@ function ler(): string[] {
 }
 
 let lidos: string[] = typeof localStorage === 'undefined' ? [] : ler();
-const ouvintes = new Set<() => void>();
+const ouvintes = criarOuvintes();
 
 export function marcarComoLidos(ids: string[]) {
   const novos = ids.filter((id) => !lidos.includes(id));
   if (!novos.length) return;
   lidos = [...lidos, ...novos].slice(-LIMITE);
   semFalhar(() => localStorage.setItem(CHAVE, JSON.stringify(lidos)));
-  ouvintes.forEach((o) => o());
+  ouvintes.avisar();
 }
 
 export function contarNaoLidos(ids: string[], vistos: readonly string[] = lidos): number {
@@ -32,10 +33,7 @@ export function contarNaoLidos(ids: string[], vistos: readonly string[] = lidos)
 
 export function useAvisosLidos(): readonly string[] {
   return useSyncExternalStore(
-    (o) => {
-      ouvintes.add(o);
-      return () => ouvintes.delete(o);
-    },
+    ouvintes.assinar,
     () => lidos,
     () => lidos,
   );
@@ -43,5 +41,5 @@ export function useAvisosLidos(): readonly string[] {
 
 export function esquecerLidos() {
   lidos = [];
-  ouvintes.forEach((o) => o());
+  ouvintes.avisar();
 }

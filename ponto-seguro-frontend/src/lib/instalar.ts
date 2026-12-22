@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { criarOuvintes } from './ouvintes';
 
 /** Onde a pessoa está, para mostrar o jeito certo de instalar. */
 export type Aparelho = 'iphone' | 'android' | 'mac-safari' | 'firefox' | 'computador';
@@ -46,11 +47,11 @@ interface BeforeInstallPromptEvent extends Event {
  */
 let aviso: BeforeInstallPromptEvent | null = null;
 let instalado = typeof window !== 'undefined' && window.matchMedia?.('(display-mode: standalone)').matches;
-const ouvintes = new Set<() => void>();
+const ouvintes = criarOuvintes();
 let estado = { podeInstalar: false, instalado: Boolean(instalado) };
 function mudar() {
   estado = { podeInstalar: Boolean(aviso) && !instalado, instalado: Boolean(instalado) };
-  ouvintes.forEach((f) => f());
+  ouvintes.avisar();
 }
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -67,10 +68,7 @@ if (typeof window !== 'undefined') {
 
 export function useInstalar() {
   const atual = useSyncExternalStore(
-    (f) => {
-      ouvintes.add(f);
-      return () => ouvintes.delete(f);
-    },
+    ouvintes.assinar,
     () => estado,
     () => estado,
   );

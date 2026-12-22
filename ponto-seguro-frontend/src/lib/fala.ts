@@ -1,11 +1,12 @@
 import { useSyncExternalStore } from 'react';
 import { avisar } from './toast';
+import { criarOuvintes } from './ouvintes';
 
 export const falaSuportada = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
 let falandoId: string | null = null;
-const ouvintes = new Set<() => void>();
-const notificar = () => ouvintes.forEach((f) => f());
+const ouvintes = criarOuvintes();
+const notificar = ouvintes.avisar;
 
 function vozPortugues(): SpeechSynthesisVoice | undefined {
   const vozes = window.speechSynthesis.getVoices();
@@ -51,10 +52,7 @@ export function estaFalando(id: string) {
 
 export function useFalando(id: string) {
   return useSyncExternalStore(
-    (f) => {
-      ouvintes.add(f);
-      return () => ouvintes.delete(f);
-    },
+    ouvintes.assinar,
     () => falandoId === id,
     () => false,
   );

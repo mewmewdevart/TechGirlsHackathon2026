@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { tocarSomNotificacao } from './som';
 import { somNotificacoesAtivo } from './store';
+import { criarOuvintes } from './ouvintes';
 
 export type TipoToast = 'sucesso' | 'info' | 'erro';
 
@@ -13,8 +14,8 @@ export interface Toast {
 
 let fila: Toast[] = [];
 let proximoId = 1;
-const ouvintes = new Set<() => void>();
-const emitir = () => ouvintes.forEach((o) => o());
+const ouvintes = criarOuvintes();
+const emitir = ouvintes.avisar;
 
 const timers = new Map<number, { restante: number; inicio: number; handle?: number }>();
 
@@ -63,10 +64,7 @@ export function avisar(texto: string, opcoes: { tipo?: TipoToast; acao?: Toast['
 
 export function useToasts(): Toast[] {
   return useSyncExternalStore(
-    (o) => {
-      ouvintes.add(o);
-      return () => ouvintes.delete(o);
-    },
+    ouvintes.assinar,
     () => fila,
     () => fila,
   );

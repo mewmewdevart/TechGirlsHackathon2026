@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Estado, PlanoFamiliar, Preferencias } from './types';
 import { semFalhar } from './seguro';
+import { criarOuvintes } from './ouvintes';
 import { esquecerLidos } from './avisosLidos';
 import { LEITURA_PADRAO, normalizarLeitura } from './leitura';
 
@@ -52,7 +53,7 @@ function carregar(): Estado {
 }
 
 let estado: Estado = typeof localStorage === 'undefined' ? ESTADO_INICIAL : carregar();
-const ouvintes = new Set<() => void>();
+const ouvintes = criarOuvintes();
 const limpezas = new Set<() => void>();
 
 export function aoApagarTudo(fn: () => void) {
@@ -66,7 +67,7 @@ function salvar() {
 export function atualizar(fn: (e: Estado) => Estado) {
   estado = fn(estado);
   salvar();
-  ouvintes.forEach((o) => o());
+  ouvintes.avisar();
 }
 
 export function apagarTudo() {
@@ -78,7 +79,7 @@ export function apagarTudo() {
   });
   esquecerLidos();
   limpezas.forEach((fn) => fn());
-  ouvintes.forEach((o) => o());
+  ouvintes.avisar();
 }
 
 export async function pedirArmazenamentoFixo(): Promise<boolean> {
@@ -110,7 +111,7 @@ export function importarCopia(texto: string): boolean {
 }
 
 function inscrever(o: () => void) {
-  ouvintes.add(o);
+  const cancelar = ouvintes.assinar(o);
   const aoMudar = (ev: StorageEvent) => {
     if (ev.key === CHAVE) {
       estado = carregar();
@@ -119,7 +120,7 @@ function inscrever(o: () => void) {
   };
   window.addEventListener('storage', aoMudar);
   return () => {
-    ouvintes.delete(o);
+    cancelar();
     window.removeEventListener('storage', aoMudar);
   };
 }

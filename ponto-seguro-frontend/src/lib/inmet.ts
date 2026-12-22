@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { GuiaId } from '../data/guias';
 import { semAcento } from './format';
+import { criarOuvintes } from './ouvintes';
 import { semFalhar } from './seguro';
 import { aoApagarTudo } from './store';
 
@@ -142,11 +143,11 @@ const recente = (c: Cache | null) => Boolean(c && Date.now() - c.buscadoEm < VAL
 const guardado = typeof localStorage === 'undefined' ? null : lerCache();
 let situacao: SituacaoInmet = { estado: recente(guardado) ? 'pronto' : 'carregando', resposta: guardado?.resposta ?? null, buscadoEm: guardado?.buscadoEm ?? null };
 let buscando = false;
-const ouvintes = new Set<() => void>();
+const ouvintes = criarOuvintes();
 
 function definir(nova: SituacaoInmet) {
   situacao = nova;
-  ouvintes.forEach((o) => o());
+  ouvintes.avisar();
 }
 
 aoApagarTudo(() => {
@@ -177,10 +178,7 @@ async function carregar(forcar = false) {
 
 export function useAlertasOficiais(local: LocalAlerta | null): { estado: SituacaoInmet['estado']; alertas: AlertaOficial[]; buscadoEm: number | null } {
   const s = useSyncExternalStore(
-    (o) => {
-      ouvintes.add(o);
-      return () => ouvintes.delete(o);
-    },
+    ouvintes.assinar,
     () => situacao,
     () => situacao,
   );
