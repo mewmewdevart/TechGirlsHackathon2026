@@ -20,7 +20,7 @@ export function Rodape({ semMargemTopo = false }: { semMargemTopo?: boolean }) {
               />
               <span className="flex flex-col leading-tight">
                 <strong className="text-base text-tinta">Ponto Seguro</strong>
-                <span className="text-xs text-tinta-3">Calma, nós temos um plano.</span>
+                <span className="text-xs text-tinta-2">Calma, nós temos um plano.</span>
               </span>
             </a>
             <p className="leading-relaxed text-tinta-2">
@@ -55,7 +55,7 @@ export function Rodape({ semMargemTopo = false }: { semMargemTopo?: boolean }) {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-1.5 border-t border-borda-forte/60 pt-4 text-xs text-tinta-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1.5 border-t border-borda-forte/60 pt-4 text-xs text-tinta-2 sm:flex-row sm:items-center sm:justify-between">
           <p>
             Criado para o <strong className="text-tinta-2">1º Hackathon Tech Girls</strong> · Saúde Pública (2026)
           </p>

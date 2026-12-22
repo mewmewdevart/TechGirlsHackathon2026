@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: ponto-seguro-frontend
+
+jobs:
+  qualidade:
+    name: Lint, testes e build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ponto-seguro-frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    name: Roteiro da demonstração (Playwright)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ponto-seguro-frontend/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: relatorio-playwright
+          path: ponto-seguro-frontend/playwright-report
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse (celular e computador)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ponto-seguro-frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Mede o build de produção
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          npx --yes wait-on http://localhost:4173 --timeout 60000
+          npm run lighthouse
+      - name: Notas no resumo da execução
+        run: |
+          node -e "
+            const r = require('../docs/lighthouse/resumo.json');
+            const n = { performance: 'Desempenho', accessibility: 'Acessibilidade', 'best-practices': 'Boas práticas', seo: 'SEO' };
+            let md = '| Aparelho | ' + Object.values(n).join(' | ') + ' |\n|---|---|---|---|---|\n';
+            for (const [a, v] of Object.entries(r.resultados)) md += '| ' + a + ' | ' + Object.keys(n).map((k) => v[k]).join(' | ') + ' |\n';
+            require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## Lighthouse\n\n' + md);
+          "
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-lighthouse
+          path: docs/lighthouse
+          retention-days: 14

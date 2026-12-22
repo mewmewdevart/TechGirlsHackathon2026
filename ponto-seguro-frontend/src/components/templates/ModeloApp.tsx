@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import { WifiOff } from 'lucide-react';
 import { useOnline } from '../../lib/hooks';
 import type { Rota } from '../../lib/router';
@@ -26,7 +26,9 @@ export function ModeloApp({
   const conteudo = (
     <main id="conteudo" className="mx-auto max-w-6xl px-4 pt-4 pb-10 sm:px-6 lg:pb-16 print:p-0">
       <CabecalhoImpressao />
-      <div key={chave} className="animate-entrar print:animate-none">{children}</div>
+      <div key={chave} className="animate-entrar print:animate-none">
+        <Suspense fallback={<p className="sr-only" role="status">Carregando…</p>}>{children}</Suspense>
+      </div>
       <RodapeImpressao />
     </main>
   );

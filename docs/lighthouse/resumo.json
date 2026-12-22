@@ -1,0 +1,19 @@
+{
+  "url": "http://localhost:4173/",
+  "medidoEm": "2026-12-22T00:35:54.085Z",
+  "lighthouse": "13.9.1",
+  "resultados": {
+    "celular": {
+      "performance": 89,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "computador": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    }
+  }
+}

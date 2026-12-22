@@ -25,3 +25,7 @@ dist-ssr
 
 # Pacote .zip para enviar à HostGator (gerado a partir do dist)
 deploy
+
+# Playwright e Lighthouse (resultados locais)
+test-results
+playwright-report

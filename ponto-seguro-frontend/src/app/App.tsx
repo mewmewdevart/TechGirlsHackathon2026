@@ -1,28 +1,30 @@
-import { useLayoutEffect } from 'react';
+import { lazy, useLayoutEffect } from 'react';
 import { ModeloApp } from '../components/templates/ModeloApp';
 import { aplicarLeitura } from '../lib/leitura';
 import { enderecoCurto, localDoPerfil } from '../lib/local';
 import { useRota } from '../lib/router';
 import { useEstado } from '../lib/store';
-import { Ajustes } from '../pages/Ajustes';
 import { BoasVindas } from '../pages/BoasVindas';
-import { Emergencia } from '../pages/Emergencia';
-import { ForaDeCasa } from '../pages/ForaDeCasa';
-import { Privacidade } from '../pages/Privacidade';
-import { Pesquisar } from '../pages/Pesquisar';
-import { Avisos } from '../pages/Avisos';
-import { Guia } from '../pages/Guia';
-import { Guias } from '../pages/Guias';
 import { Inicio } from '../pages/Inicio';
-import { Leitura } from '../pages/Leitura';
-import { ModoAcs } from '../pages/ModoAcs';
-import { QuandoProcurarUbs } from '../pages/QuandoProcurarUbs';
-import { ReceberPlano } from '../pages/ReceberPlano';
-import { Mochila } from '../pages/Mochila';
-import { Passos } from '../pages/Passos';
-import { PlanoFamiliar } from '../pages/PlanoFamiliar';
-import { PlanoPronto } from '../pages/PlanoPronto';
 import type { Contexto } from './contexto';
+
+// Só as telas de entrada vêm no primeiro arquivo. As outras chegam quando abertas (e ficam guardadas para o modo offline).
+const Ajustes = lazy(() => import('../pages/Ajustes').then((m) => ({ default: m.Ajustes })));
+const Emergencia = lazy(() => import('../pages/Emergencia').then((m) => ({ default: m.Emergencia })));
+const ForaDeCasa = lazy(() => import('../pages/ForaDeCasa').then((m) => ({ default: m.ForaDeCasa })));
+const Privacidade = lazy(() => import('../pages/Privacidade').then((m) => ({ default: m.Privacidade })));
+const Pesquisar = lazy(() => import('../pages/Pesquisar').then((m) => ({ default: m.Pesquisar })));
+const Avisos = lazy(() => import('../pages/Avisos').then((m) => ({ default: m.Avisos })));
+const Guia = lazy(() => import('../pages/Guia').then((m) => ({ default: m.Guia })));
+const Guias = lazy(() => import('../pages/Guias').then((m) => ({ default: m.Guias })));
+const Leitura = lazy(() => import('../pages/Leitura').then((m) => ({ default: m.Leitura })));
+const ModoAcs = lazy(() => import('../pages/ModoAcs').then((m) => ({ default: m.ModoAcs })));
+const QuandoProcurarUbs = lazy(() => import('../pages/QuandoProcurarUbs').then((m) => ({ default: m.QuandoProcurarUbs })));
+const ReceberPlano = lazy(() => import('../pages/ReceberPlano').then((m) => ({ default: m.ReceberPlano })));
+const Mochila = lazy(() => import('../pages/Mochila').then((m) => ({ default: m.Mochila })));
+const Passos = lazy(() => import('../pages/Passos').then((m) => ({ default: m.Passos })));
+const PlanoFamiliar = lazy(() => import('../pages/PlanoFamiliar').then((m) => ({ default: m.PlanoFamiliar })));
+const PlanoPronto = lazy(() => import('../pages/PlanoPronto').then((m) => ({ default: m.PlanoPronto })));
 
 export function App() {
   const estado = useEstado();
