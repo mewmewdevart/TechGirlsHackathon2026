@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/Tema-Sa%C3%BAde%20P%C3%BAblica-4D5382?style=for-the-badge" alt="Tema Saúde Pública" />
     <img src="https://img.shields.io/badge/PWA-Funciona%20offline-4D5382?style=for-the-badge" alt="PWA que funciona offline" />
     <img src="https://img.shields.io/badge/React%2019%20%7C%20TypeScript-Vite%208-4D5382?style=for-the-badge" alt="React 19, TypeScript e Vite 8" />
-    <img src="https://img.shields.io/badge/Testes-110%20unit%C3%A1rios%20%2B%204%20E2E-4D5382?style=for-the-badge" alt="110 testes unitários e 4 testes de ponta a ponta" />
+    <img src="https://img.shields.io/badge/Testes-110%20unit%C3%A1rios%20%2B%205%20E2E-4D5382?style=for-the-badge" alt="110 testes unitários e 5 testes de ponta a ponta" />
   </p>
   <p>
     <a href="https://github.com/mewmewdevart/TechGirlsHackathon2026/actions/workflows/ci.yml"><img src="https://github.com/mewmewdevart/TechGirlsHackathon2026/actions/workflows/ci.yml/badge.svg" alt="CI: lint, testes, build, E2E e Lighthouse" /></a>
@@ -32,6 +32,7 @@
 - [🎬 Vídeo Pitch](#-vídeo-pitch)
 - [📌 Resumo do Projeto](#-resumo-do-projeto) · [O problema em números](#o-problema-em-números)
 - [✨ Principais Soluções e Diferenciais](#-principais-soluções-e-diferenciais)
+- [🌍 Alinhamento com os ODS da ONU](#-alinhamento-com-os-ods-da-onu)
 - [📁 Estrutura do Projeto](#-estrutura-do-projeto) · [Telas do app](#telas-do-app-18)
 - [♿ Acessibilidade e Linguagem Simples](#-acessibilidade-e-linguagem-simples)
 - [💻 Instalar no Celular e no Computador](#-instalar-no-celular-e-no-computador)
@@ -122,6 +123,39 @@ O app responde a uma promessa: **"Diga onde você mora e quantas pessoas moram c
 
 <img width="1266" height="892" alt="Três telas do Ponto Seguro no celular: O que fazer com os guias mais prováveis da região, Emergência com os números 192, 193, 199 e 190 em cartões vermelhos e Plano familiar de emergência com contatos" src="docs/prints/celular-ajuda.png" />
 
+#### Quando procurar a UBS
+
+<img width="1440" height="900" alt="Tela Quando procurar a UBS com os botões 192 e 193, os quadros UBS para o que pode esperar o posto abrir e UPA ou 192 para sinais de perigo, as oito situações e o cartão da leptospirose dividido em Em casa, Procure a UBS se e Vá à UPA ou ligue 192 se" src="docs/prints/quando-procurar-ubs.png" />
+
+#### Modo Agente de Saúde: a ficha da família e o QR Code
+
+<img width="1440" height="900" alt="Ficha da família de Sarandi, Porto Alegre, montada pelo agente comunitário de saúde: cartão com 2 pessoas, uma idosa e um bebê, e Prioridade alta na visita; ao lado, o cartão Passe o plano para a família com o QR Code e os botões Enviar para a família e Copiar link; abaixo, os riscos da região e os primeiros passos" src="docs/prints/modo-agente-saude.png" />
+
+#### No celular: UBS, ficha do agente e o plano chegando na família
+
+<img width="1266" height="892" alt="Três telas do Ponto Seguro no celular: Quando procurar a UBS com os quadros UBS e UPA e os atalhos com ícone de cada situação, a Ficha da família do agente de saúde com a prioridade da visita e o QR Code, e O plano da sua casa chegou com o botão Salvar o plano neste aparelho" src="docs/prints/celular-saude.png" />
+
+
+## 🌍 Alinhamento com os ODS da ONU
+
+O Ponto Seguro está alinhado aos **Objetivos de Desenvolvimento Sustentável (ODS)** da Agenda 2030 da ONU. Ele não tem certificação oficial: a tabela abaixo mostra, meta por meta, o que o app faz para cada objetivo.
+
+### Objetivos principais
+
+| ODS | Meta | Como o Ponto Seguro contribui |
+| :--- | :--- | :--- |
+| **ODS 3 · Saúde e Bem-Estar** | **3.d:** reforçar a capacidade de alerta precoce, redução e gerenciamento de riscos à saúde | A tela **Quando procurar a UBS** separa o que fazer em casa, o que pede posto de saúde e o que pede UPA ou 192 em 8 situações depois de desastres (leptospirose, diarreia, calor, frio, fumaça, dengue, machucados e saúde mental). O **Modo Agente de Saúde** leva o plano para a visita do ACS e mostra a prioridade de cada casa |
+| **ODS 11 · Cidades e Comunidades Sustentáveis** | **11.5:** reduzir as mortes e o número de pessoas afetadas por desastres, com foco nas pessoas pobres e em situação de vulnerabilidade | Plano da família com **mochila de emergência**, passos, lugar de encontro e rota de saída. Os **12 guias** dizem o que fazer antes, durante e depois de cada desastre, e a tela **Estou fora de casa** ajuda quem está na rua, no carro ou no transporte |
+| **ODS 13 · Ação Contra a Mudança Global do Clima** | **13.1:** reforçar a resiliência e a adaptação a riscos climáticos e desastres naturais · **13.3:** melhorar a educação e a conscientização sobre adaptação, redução de impacto e alerta precoce | **Alertas oficiais do INMET** para a cidade, previsão de 8 dias, qualidade do ar e o canal **SMS 40199** da Defesa Civil. Os guias são escritos em linguagem simples, para preparar a casa antes do perigo chegar |
+
+### Objetivos relacionados
+
+| ODS | Meta | Como o Ponto Seguro contribui |
+| :--- | :--- | :--- |
+| **ODS 1 · Erradicação da Pobreza** | **1.5:** construir a resiliência das pessoas pobres e em situação de vulnerabilidade a eventos extremos ligados ao clima | É gratuito, sem cadastro e funciona **sem internet** depois do primeiro acesso. A mochila começa pelos itens **“de graça”**, e o resto pode ser comprado aos poucos |
+| **ODS 10 · Redução das Desigualdades** | **10.2:** promover a inclusão social de todas as pessoas, independentemente de idade, deficiência ou outra condição | Frases curtas, botão **Ouvir** e **Ajustes de leitura** (tamanho do texto, alto contraste, espaço entre linhas). O plano muda conforme quem mora na casa: pessoa idosa, criança, bebê, gestante, quem toma remédio todo dia e pessoa com deficiência |
+
+> Fonte das metas: [Nações Unidas Brasil, Objetivos de Desenvolvimento Sustentável](https://brasil.un.org/pt-br/sdgs).
 
 ## 📁 Estrutura do Projeto
 
@@ -150,7 +184,7 @@ TechGirlsHackathon2026/
 │   │   ├── lib/                    # Regras sem interface: plano, clima, INMET, CEP, rotas, estado, busca, fala, som, leitura
 │   │   └── styles/index.css        # Tailwind, tokens da identidade (@theme) e base
 │   ├── tests/                      # 110 testes unitários com Vitest
-│   ├── e2e/                        # 4 testes de ponta a ponta com Playwright (roteiro da demo e modo offline)
+│   ├── e2e/                        # 5 testes de ponta a ponta com Playwright (roteiro da demo, offline e falha de carregamento)
 │   ├── scripts/lighthouse.mjs      # Mede o build com o Lighthouse e salva os relatórios
 │   ├── playwright.config.ts        # Celular emulado, build de produção e service worker ligado
 │   ├── .env.production             # Endereço do site usado no build (https://mewmewdevart.online/)
@@ -217,6 +251,13 @@ O Ponto Seguro é um **PWA**: dá para instalar como app, sem loja, e abrir depo
 - **Atalhos:** clicando com o botão direito no ícone (computador) ou segurando o ícone (Android), aparecem **Emergência**, **Estou fora de casa** e **O que fazer**.
 - **O plano fica no aparelho:** o app instalado usa os mesmos dados do site no mesmo navegador. No **iPhone**, o app instalado guarda os dados separado do Safari, então o melhor é criar o plano já pelo ícone, ou levar o plano com **Salvar uma cópia** e **Abrir uma cópia**.
 - **Do celular para o computador (e vice-versa):** em Ajustes, **Salvar uma cópia** baixa um arquivo `.json`; no outro aparelho, **Abrir uma cópia** carrega o mesmo plano, sem conta.
+
+### Como o PWA funciona por dentro
+
+- **Precache no primeiro acesso:** o Service Worker gerado pelo `vite-plugin-pwa` (Workbox) guarda localmente o código, a fonte Atkinson Hyperlegible Next, os ícones e as ilustrações `.webp`, deixando de fora arquivos que só servem para compartilhamento ou loja (`og-1200x630.png` e `screenshots/`) para manter o cache leve. Assim que termina, o app avisa que já funciona sem internet (`onOfflineReady`).
+- **Experiência offline real:** quando o aparelho perde o sinal, o app identifica o estado offline, exibe um aviso claro no topo e continua funcionando normalmente com as rotas em hash. O plano da família, a mochila, os 12 guias, o GPS, o QR Code do Modo Agente de Saúde e o som das notificações operam sem internet, enquanto a última previsão do tempo e os últimos alertas do INMET continuam visíveis a partir do `localStorage`, indicando quando foram atualizados.
+- **Instalação adaptada a cada aparelho:** o `manifest.webmanifest` inclui `display: standalone`, ícones padrão e `maskable`, `screenshots` para computador e celular e os 3 atalhos rápidos. O app captura `beforeinstallprompt` globalmente para oferecer o botão **Instalar** em qualquer tela e detecta o dispositivo (Android, iPhone/iPad, Safari no Mac, Firefox ou desktop) para mostrar o passo a passo certo quando o navegador não exibe o botão nativo.
+- **Atualizações e persistência:** o Service Worker usa `autoUpdate` para baixar novas versões automaticamente, há proteção contra chunks antigos após um novo deploy (`vite:preloadError`), o `.htaccess` força HTTPS e desativa cache de `index.html`, `sw.js` e `manifest.webmanifest`, e em **Ajustes** a pessoa pode pedir armazenamento persistente (`navigator.storage.persist()`) para o navegador não apagar o plano quando faltar espaço.
 
 ## 💾 Dados e Privacidade
 
@@ -326,7 +367,7 @@ Um app de emergência não pode falhar na hora em que a pessoa mais precisa. Por
 | Indicador | Resultado |
 | :--- | :--- |
 | Testes unitários (Vitest) | **110 passando**, em 7 arquivos |
-| Testes de ponta a ponta (Playwright) | **4 passando**: roteiro da demo, modo offline, Quando procurar a UBS e Modo Agente de Saúde |
+| Testes de ponta a ponta (Playwright) | **5 passando**: roteiro da demo, modo offline, Quando procurar a UBS, Modo Agente de Saúde e tela que não carrega |
 | Lighthouse no computador | **100** em Desempenho, Acessibilidade, Boas práticas e SEO |
 | Lighthouse no celular | **89** em Desempenho e **100** em Acessibilidade, Boas práticas e SEO |
 | Tipagem | TypeScript em modo `strict`, sem `any` solto |
@@ -361,6 +402,7 @@ npm run build      # checagem de tipos (tsc -b) e build de produção
 | Modo offline | Espera o service worker assumir, **desliga a internet**, recarrega e abre o plano, a mochila, o guia e a tela de saúde |
 | Quando procurar a UBS | Pela Emergência, abre a tela e mostra primeiro os sinais da região da casa (leptospirose no Sul) |
 | Modo Agente de Saúde | Monta a ficha sem CEP, confere a **prioridade alta** e o QR Code, copia o link e abre o plano numa aba nova, como no celular da família, até salvar |
+| Tela que não carrega | Bloqueia o arquivo da Mochila e confere que, no lugar da tela em branco, aparece **Esta tela não abriu** com os botões **193** e **192**, e que o menu continua levando a outras telas |
 
 **Testes unitários** (Vitest):
 
@@ -393,6 +435,7 @@ Medido no build de produção com o Lighthouse 13, no celular (Moto G Power emul
 - **Privacidade por padrão:** sem backend, sem conta e sem banco. A posição da casa é arredondada para cerca de 1 km antes de buscar o tempo, e o QR Code do Modo Agente de Saúde leva o código depois do `#`, parte do link que o navegador não manda ao servidor.
 - **Regras separadas da interface:** prioridade dos passos, mochila, riscos e prioridade na visita do agente ficam em `src/lib`, como funções puras, e por isso são testadas sem navegador.
 - **Atomic Design:** átomos, moléculas, organismos, templates e páginas. As telas só juntam peças prontas, o que deixa a acessibilidade igual em todo o app.
+- **Falha sem tela em branco:** cada tela carrega sob demanda e fica dentro de um limite de erro. Se o arquivo não chegar, o app recarrega uma vez para pegar a versão nova e, se ainda falhar, mostra o aviso com os números de emergência.
 - **Conteúdo como dado:** guias, passos, mochila e sinais de saúde ficam em `src/data`, com a fonte oficial de cada um. Os testes conferem que todo sinal de saúde tem quando ir à UBS, quando é urgente e de onde veio a informação.
 
 ## ⚠️ Limites e Próximos Passos
@@ -444,9 +487,15 @@ Daí saiu a frase que guiou todo o projeto: **o que falta não é alerta, é pre
 
 ### O que eu aprendi
 
-Aprendi que, num app de emergência, **cada palavra e cada toque a mais pesam**. Aprendi também que privacidade e acessibilidade não são etapas do fim: elas mudaram decisões de arquitetura desde o primeiro dia. E aprendi a deixar de fora, de propósito, o que poderia fazer mal se saísse errado, como traduzir orientações de saúde sem revisão de falantes nativos.
+Aprendi que, num app de emergência, **cada palavra e cada toque a mais pesam**, e que o simples também funciona. Criar uma solução direta, que realmente funciona e atende a pessoa em diferentes cenários do dia a dia, vale muito mais do que cair em *overengineering* e entregar uma experiência confusa ou pouco acolhedora.
 
-O Ponto Seguro ainda tem muito caminho pela frente: testar com mais pessoas da comunidade, ouvir agentes de saúde e a Defesa Civil e usar dados oficiais de áreas de risco. Mas ele já cumpre a promessa que me fez começar: **diga onde você mora e quantas pessoas moram com você, e o app diz o que preparar.**
+Sair um pouco da caixinha também significou saber o que deixar de fora de propósito: desde funcionalidades que só trariam ruído até o que poderia atrapalhar ou fazer mal se saísse errado, como traduzir orientações de saúde sem revisão de falantes nativos, ou colocar um chatbot com IA que falharia com a pessoa offline e dependeria de limite de tokens, mesmo existindo cotas gratuitas.
+
+Aprendi a colocar a privacidade do usuário em primeiro lugar. Por mais que o projeto tenha uma estrutura próxima de um *dashboard*, optei por fugir daquele modelo em que a pessoa precisa criar conta e ficar cadastrando dados o tempo todo sem ter controle real sobre eles. Também gostei muito de colocar em prática o que estudei de acessibilidade: o cuidado com as cores, o layout adaptado para computador e celular, as opções de personalização de texto, os ícones e as microanimações para tornar a leitura e o uso do app mais leves e claros.
+
+Nesse processo, usei IA como apoio para acelerar o desenvolvimento, mas não como norte do projeto. As escolhas de produto, cuidado e usabilidade continuaram comigo. Esse ganho de velocidade abriu espaço para investir no que realmente faz diferença na ponta, como implementar acessibilidade e PWA offline com qualidade: se faltar Wi-Fi ou sinal de celular durante uma emergência, o app não vai atualizar o clima em tempo real, mas a pessoa ainda consegue lidar com a situação e se proteger.
+
+O Ponto Seguro ainda tem muito caminho pela frente: testar com mais pessoas da comunidade, ouvir agentes de saúde e a Defesa Civil e integrar dados oficiais de áreas de risco. Mas ele já cumpre a promessa que me fez começar: **diga onde você mora e quantas pessoas moram com você, e o app diz o que preparar.**
 
 ## 👥 Autoria
 
