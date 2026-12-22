@@ -513,6 +513,7 @@ O Ponto Seguro ainda tem muito caminho pela frente: testar com mais pessoas da c
 
 - **App publicado:** [mewmewdevart.online](https://mewmewdevart.online/)
 - **Código-fonte:** [github.com/mewmewdevart/TechGirlsHackathon2026](https://github.com/mewmewdevart/TechGirlsHackathon2026)
+- **Claude AI** [Inteligencia Artificial](https://claude.ai/new)
 - **Fontes dos números:**
   1. OPAS/OMS. [Flooding in Brazil – 2024](https://www.paho.org/en/health-emergencies/flooding-brazil-2024): mortes, feridos e desalojados no RS até 10/06/2024.
   2. Secretaria da Saúde do RS. [Lacen já analisou quase 1,7 mil casos suspeitos de leptospirose](https://saude.rs.gov.br/lacen-ja-analisou-quase-1-7-mil-casos-suspeitos-de-leptospirose): casos e mortes de 2/5 a 6/6/2024.
