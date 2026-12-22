@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
+    "prints": "node scripts/prints.mjs",
     "icons": "pwa-assets-generator",
     "og": "node scripts/gerar-og.mjs"
   },
