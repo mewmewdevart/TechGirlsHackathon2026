@@ -5,6 +5,7 @@ import type { Rota } from '../../lib/router';
 import type { Perfil } from '../../lib/types';
 import { Cabecalho } from '../organisms/Cabecalho';
 import { CabecalhoImpressao, RodapeImpressao } from '../organisms/Impressao';
+import { FalhaTela } from '../organisms/FalhaTela';
 import { Rodape } from '../organisms/Rodape';
 import { Toasts } from '../organisms/Toasts';
 
@@ -27,7 +28,9 @@ export function ModeloApp({
     <main id="conteudo" className="mx-auto max-w-6xl px-4 pt-4 pb-10 sm:px-6 lg:pb-16 print:p-0">
       <CabecalhoImpressao />
       <div key={chave} className="animate-entrar print:animate-none">
-        <Suspense fallback={<p className="sr-only" role="status">Carregando…</p>}>{children}</Suspense>
+        <FalhaTela>
+          <Suspense fallback={<p className="sr-only" role="status">Carregando…</p>}>{children}</Suspense>
+        </FalhaTela>
       </div>
       <RodapeImpressao />
     </main>
