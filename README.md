@@ -115,6 +115,10 @@ O app responde a uma promessa: **"Diga onde você mora e quantas pessoas moram c
 
 <img width="1440" height="900" alt="Guia de Inundações com botões grandes para 193, 199 e 192, abas Antes, Durante e Depois com quatro passos numerados e o quadro Procure ajuda na hora se com os sinais da leptospirose" src="docs/prints/guia-enchente.png" />
 
+#### Emergência: os números em cartões grandes
+
+<img width="1440" height="900" alt="Tela Emergência no computador com os números 192 SAMU, 193 Bombeiros, 199 Defesa Civil e 190 Polícia Militar em cartões vermelhos, os atalhos Está na rua, no carro ou no transporte e Quando procurar a UBS ou a UPA, a dica da Capi sobre o que dizer ao ligar e a UPA e o abrigo mais perto" src="docs/prints/emergencia.png" />
+
 #### Estou fora de casa: no carro, com a água subindo
 
 <img width="1440" height="900" alt="Tela Estou fora de casa com os seis passos para quem está no carro com a água subindo e a posição simulada no centro de Porto Alegre, com os botões Mandar por SMS, Ouvir os números, Copiar e Ver no mapa" src="docs/prints/fora-de-casa.png" />
@@ -166,6 +170,7 @@ TechGirlsHackathon2026/
 ├── .github/workflows/ci.yml        # CI: lint, testes, build, E2E e Lighthouse a cada push
 ├── docs/
 │   ├── lighthouse/                 # Relatórios do Lighthouse (celular e computador) e resumo das notas
+│   ├── publicacao-hostgator.md     # Passo a passo para publicar uma versão nova na HostGator
 │   ├── teste-com-usuarios.md       # Roteiro para testar o app com pessoas da comunidade
 │   ├── prints/                     # Prints das telas usados neste README
 │   └── video-pitch-ponto-seguro.mp4 # Vídeo pitch de apresentação do projeto (56s)
@@ -349,15 +354,12 @@ O Ponto Seguro é um **PWA**: dá para instalar como app, sem loja, e abrir depo
 
 ### Publicação na HostGator
 
-O app está em **https://mewmewdevart.online/**, o domínio principal da conta, na pasta `public_html`.
+O app está no ar em **https://mewmewdevart.online/**, numa hospedagem compartilhada comum. É um site estático: o `npm run build` gera a pasta `dist/` e ela vai direto para o `public_html`, sem Node, PHP nem banco de dados no servidor.
 
-1. O endereço do site fica em `ponto-seguro-frontend/.env.production`. Com ele, o build gera `canonical`, Open Graph com URL completa, `robots.txt` e `sitemap.xml`. Para outro domínio, copie o `.env.example` para `.env.production.local` e troque o endereço.
-2. Rode `npm run build`. Sai tudo em `dist/`, inclusive o arquivo oculto `.htaccess`.
-3. No cPanel, confira em **SSL/TLS Status** se o certificado do domínio está ativo. O `.htaccess` manda todo mundo para `https://` e tira o `www.`.
-4. No **Gerenciador de Arquivos**, envie **o conteúdo** de `dist/` para `public_html` (ou um `.zip` dele e use **Extract**). Ligue "Mostrar arquivos ocultos" para ver o `.htaccess`.
-5. Instale o app no celular e no computador (veja "Instalar no celular e no computador"), abra uma vez com internet e teste sem internet.
+- **Segurança:** o `.htaccess` força `https://` e envia HSTS, uma CSP que só libera as APIs usadas, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` e uma `Permissions-Policy` que só permite o GPS.
+- **Atualização do PWA:** arquivos com hash no nome ficam em cache por 1 ano; `index.html`, `sw.js` e o manifest nunca ficam. Assim a versão nova chega sozinha a quem já instalou o app.
 
-O `.htaccess` também envia os cabeçalhos de segurança (HSTS, CSP com as APIs usadas, `X-Frame-Options`), guarda em cache por 1 ano só os arquivos com hash no nome e nunca guarda `index.html`, `sw.js` e o manifest, para as atualizações chegarem. Se adicionar uma API nova, inclua o domínio no `connect-src` do `.htaccess` e do `vite.config.ts`. Se o site der erro 500 logo depois do envio, apague a linha `Options -Indexes` do `.htaccess`.
+O passo a passo completo, com o que conferir no cPanel e o que não apagar no servidor, está em [`docs/publicacao-hostgator.md`](docs/publicacao-hostgator.md).
 
 
 ## 🧪 Engenharia e Qualidade
