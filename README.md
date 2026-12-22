@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/Tema-Sa%C3%BAde%20P%C3%BAblica-4D5382?style=for-the-badge" alt="Tema Saúde Pública" />
     <img src="https://img.shields.io/badge/PWA-Funciona%20offline-4D5382?style=for-the-badge" alt="PWA que funciona offline" />
     <img src="https://img.shields.io/badge/React%2019%20%7C%20TypeScript-Vite%208-4D5382?style=for-the-badge" alt="React 19, TypeScript e Vite 8" />
-    <img src="https://img.shields.io/badge/Testes-87%20passando-4D5382?style=for-the-badge" alt="87 testes passando" />
+    <img src="https://img.shields.io/badge/Testes-110%20passando-4D5382?style=for-the-badge" alt="110 testes passando" />
   </p>
 </div>
 
@@ -40,7 +40,7 @@ O **Ponto Seguro** é um app web instalável (PWA) feito para o **1º Hackathon 
 
 O app responde a uma promessa: **"Diga onde você mora e quantas pessoas moram com você. O app diz o que preparar."** São 3 perguntas numa tela só, e o plano fica salvo no próprio aparelho, no celular ou no computador, sem conta, sem login e sem servidor.
 
-- **Por que é saúde pública:** enchentes, calor e frio extremos matam e adoecem todo ano, e quem mais sofre são idosos, crianças e quem tem menos estudo. O Ponto Seguro faz **prevenção**, que é a base da atenção primária do SUS: prepara a família antes, para evitar afogamentos, leptospirose, desidratação e hipotermia, e menos gente precisar do posto ou da UPA depois.
+- **Por que é saúde pública:** enchentes, calor e frio extremos matam e adoecem todo ano, e quem mais sofre são idosos, crianças e quem tem menos estudo. O Ponto Seguro faz **prevenção**, que é a base da atenção primária do SUS: prepara a família antes, para evitar afogamentos, leptospirose, desidratação e hipotermia, e menos gente precisar do posto ou da UPA depois. O **Modo Agente de Saúde** leva o plano para dentro da atenção primária: o agente comunitário de saúde monta a ficha das famílias da sua área na visita, e a tela **Quando procurar a UBS** diz, depois do desastre, quais sinais pedem o posto de saúde e quais pedem UPA ou 192.
 - **Vale para o Brasil todo:** o tempo, os alertas oficiais e os riscos seguem a cidade da casa, e o link de orientação oficial leva à Defesa Civil do estado da pessoa.
 - **Família de exemplo:** a cidade (Vale das Águas), os bairros, os postos, os nomes e os telefones são **fictícios**, como pede o regulamento. O tempo e os alertas do INMET mostrados nela são **reais, de uma cidade do RS**, e a tela avisa isso.
 
@@ -79,6 +79,8 @@ O app responde a uma promessa: **"Diga onde você mora e quantas pessoas moram c
 - **Plano feito para a família:** a água, a comida e os itens especiais (fraldas, remédios, ração) da **Mochila de emergência** mudam conforme quem mora na casa: pessoa idosa, criança, bebê, grávida, quem toma remédio todo dia, pessoa com deficiência e bicho de estimação. Os **Passos** vêm em ordem, com prazo, e o **Plano familiar de emergência** reúne contatos, pontos de encontro e quem cuida de quem, pronto para imprimir.
 - **Tempo e alerta oficial da cidade:** o cartão do tempo tem **18 ilustrações** que mudam com o céu e a hora do dia, previsão de **8 dias** e qualidade do ar. Os **alertas do INMET** que valem para a cidade aparecem no topo, com o nível de perigo, o horário e o guia certo. Os avisos calculados pelo app dizem **"Previsão do app · não é alerta oficial"** e somem quando o INMET já tem um alerta do mesmo tipo no mesmo dia.
 - **12 guias de antes, durante e depois:** Inundações, Tempestades, Vendaval, Deslizamentos, Calor extremo, Baixas temperaturas, Estiagem, Incêndios florestais, Dengue, Queda de energia, Afogamento e Produtos perigosos. Cada um traz os **sinais que pedem socorro na hora** e o bloco **Cuide da saúde depois** (leptospirose, desidratação, hipotermia, dengue, tétano, remédios de geladeira e saúde mental com o CVV 188).
+- **Modo Agente de Saúde (ACS):** o agente comunitário de saúde responde as 3 perguntas pela família que está visitando e recebe uma **ficha para imprimir**: prioridade na visita (casa em área de risco, pessoa idosa que mora sozinha, bebê, grávida, pessoa com deficiência), riscos da região, primeiros passos, mochila calculada e os sinais para procurar a UBS. Um **QR Code** abre o plano no celular da família, que só salva se quiser. Funciona sem internet, não pede nome nem telefone e não muda o plano do próprio agente.
+- **Quando procurar a UBS:** depois de enchente, calor, frio ou fumaça, 8 situações (leptospirose, diarreia e desidratação, insolação, hipotermia, fumaça, dengue, machucados e bichos peçonhentos, saúde mental) dizem o que fazer **em casa**, quando **procurar a UBS** e quando ir **à UPA ou ligar 192**, com as da região da casa primeiro e o que levar ao posto.
 - **Ajuda também fora de casa:** na rua, no carro, no transporte ou num prédio, dois toques mostram o que fazer agora (16 combinações). O botão **Mostrar onde estou** usa o GPS, que funciona sem internet, para ditar a posição ao 193 ou mandar por SMS, e mostra os alertas oficiais daquele ponto.
 - **Link oficial pelo estado da casa:** quem mora em SP vai para a página do SP Sempre Alerta daquele guia; quem mora em outro estado vai para a Defesa Civil de lá (25 das 27 unidades da federação, conferidas em dezembro de 2026); sem endereço, vai para a Defesa Civil Nacional.
 - **Instala no celular e no computador:** o app vira um ícone na tela inicial do celular ou um atalho na área de trabalho do computador, abre em janela própria e funciona em **modo avião** depois do primeiro acesso. O plano vai para outro aparelho por um arquivo de cópia, sem conta.
@@ -116,18 +118,18 @@ TechGirlsHackathon2026/
 │   │   │   ├── molecules/          # BotaoOuvir, Fala, Contador, Segmentado, TarefaItem, ItemKit, ListaAvisos…
 │   │   │   ├── organisms/          # Cabecalho, Rodape, CartaoTempo, PrevisaoSemana, PassosGuia, OndeEstou…
 │   │   │   └── templates/          # ModeloApp (topo, navegação e avisos) e ModeloPagina (título e voltar)
-│   │   ├── pages/                  # As 15 telas (tabela abaixo)
+│   │   ├── pages/                  # As 18 telas (tabela abaixo)
 │   │   ├── hooks/                  # Endereço pelo CEP, alertas da casa e avisos do tempo
-│   │   ├── data/                   # Guias, passos, mochila, fora de casa, Defesa Civil e a cidade fictícia
+│   │   ├── data/                   # Guias, passos, mochila, fora de casa, sinais de saúde, Defesa Civil e a cidade fictícia
 │   │   ├── lib/                    # Regras sem interface: plano, clima, INMET, CEP, rotas, estado, busca, fala, som, leitura
 │   │   └── styles/index.css        # Tailwind, tokens da identidade (@theme) e base
-│   ├── tests/                      # 87 testes com Vitest
+│   ├── tests/                      # 110 testes com Vitest
 │   ├── .env.production             # Endereço do site usado no build (https://mewmewdevart.online/)
 │   └── vite.config.ts              # React, Tailwind, PWA, SEO e Vitest
 └── README.md
 ```
 
-### Telas do app (15)
+### Telas do app (18)
 
 | Tela | Rota | O que faz |
 | :--- | :--- | :--- |
@@ -141,6 +143,9 @@ TechGirlsHackathon2026/
 | Guia | `#/guias/enchente` | Antes, durante e depois, sinais de socorro e cuidados com a saúde (`Guia.tsx`) |
 | Emergência | `#/emergencia` | 192, 193, 199 e 190 em botões grandes e mapa de posto, UPA e abrigo perto do CEP (`Emergencia.tsx`) |
 | Estou fora de casa | `#/fora` | O que fazer agora pelo lugar e pela situação, GPS e alertas do ponto (`ForaDeCasa.tsx`) |
+| Quando procurar a UBS | `#/saude` | Sinais de saúde depois do desastre: o que fazer em casa, quando ir à UBS e quando ir à UPA ou ligar 192 (`QuandoProcurarUbs.tsx`) |
+| Modo Agente de Saúde | `#/acs` | O agente comunitário de saúde monta a ficha de uma família, com prioridade na visita, impressão e QR Code (`ModoAcs.tsx`) |
+| Receber plano | `#/receber/…` | Abre pelo QR Code do agente, mostra as respostas e só salva se a família pedir (`ReceberPlano.tsx`) |
 | Avisos | `#/avisos` | Alertas oficiais do INMET e avisos calculados pela previsão (`Avisos.tsx`) |
 | Pesquisar | `#/pesquisar` | Busca em guias, passos e itens da mochila, sem ligar para acentos (`Pesquisar.tsx`) |
 | Ajustes de leitura | `#/leitura` | Tamanho do texto, alto contraste, links, animações e espaço entre linhas (`Leitura.tsx`) |
@@ -282,7 +287,7 @@ npm run lint       # ESLint
 npm run build      # checagem de tipos (tsc -b) e build de produção
 ```
 
-Atualmente o projeto tem **87 testes automatizados passando, em 5 arquivos**.
+Atualmente o projeto tem **110 testes automatizados passando, em 7 arquivos**.
 
 | Arquivo | Casos | Cobertura |
 | :--- | :---: | :--- |
@@ -290,6 +295,8 @@ Atualmente o projeto tem **87 testes automatizados passando, em 5 arquivos**.
 | `tests/fora.test.ts` | 19 | Estou fora de casa (conteúdo, posição e rota), dados desatualizados sem internet, Política de Privacidade, pesquisa e avisos em página própria, cores da Capi e avisos do app que não repetem os oficiais |
 | `tests/leitura.test.ts` | 7 | Ajustes de leitura e preferências do aparelho: tamanhos, limites, migração da opção antiga, classes aplicadas e som das notificações |
 | `tests/instalar.test.ts` | 3 | Instalação no celular e no computador: reconhece o aparelho (iPhone, Android, Chrome/Edge, Safari no Mac, Firefox) e mostra o passo a passo e onde fica o atalho |
+| `tests/acs.test.ts` | 13 | Modo Agente de Saúde: código do QR Code (ida e volta, acentos, sem nome nem rua, recusa de código quebrado), perfil gerado com passos e mochila, prioridade na visita e rotas novas |
+| `tests/saude.test.ts` | 10 | Quando procurar a UBS: todo sinal tem UBS, urgência e fonte, guias citados existem, sinais por região, alertas para grávida, bebê e idoso e busca das páginas novas |
 | `tests/defesaCivil.test.ts` | 4 | Link oficial pelo estado da casa: SP Sempre Alerta, portais estaduais, Defesa Civil Nacional e estados sem portal |
 
 
