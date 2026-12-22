@@ -14,14 +14,37 @@
     <img src="https://img.shields.io/badge/Tema-Sa%C3%BAde%20P%C3%BAblica-4D5382?style=for-the-badge" alt="Tema Saúde Pública" />
     <img src="https://img.shields.io/badge/PWA-Funciona%20offline-4D5382?style=for-the-badge" alt="PWA que funciona offline" />
     <img src="https://img.shields.io/badge/React%2019%20%7C%20TypeScript-Vite%208-4D5382?style=for-the-badge" alt="React 19, TypeScript e Vite 8" />
-    <img src="https://img.shields.io/badge/Testes-110%20passando-4D5382?style=for-the-badge" alt="110 testes passando" />
+    <img src="https://img.shields.io/badge/Testes-110%20unit%C3%A1rios%20%2B%204%20E2E-4D5382?style=for-the-badge" alt="110 testes unitários e 4 testes de ponta a ponta" />
+  </p>
+  <p>
+    <a href="https://github.com/mewmewdevart/TechGirlsHackathon2026/actions/workflows/ci.yml"><img src="https://github.com/mewmewdevart/TechGirlsHackathon2026/actions/workflows/ci.yml/badge.svg" alt="CI: lint, testes, build, E2E e Lighthouse" /></a>
+    <img src="https://img.shields.io/badge/Acessibilidade-100-446E3D?style=flat-square&logo=lighthouse&logoColor=white" alt="Lighthouse: Acessibilidade 100" />
+    <img src="https://img.shields.io/badge/Boas%20pr%C3%A1ticas-100-446E3D?style=flat-square&logo=lighthouse&logoColor=white" alt="Lighthouse: Boas práticas 100" />
+    <img src="https://img.shields.io/badge/SEO-100-446E3D?style=flat-square&logo=lighthouse&logoColor=white" alt="Lighthouse: SEO 100" />
+    <img src="https://img.shields.io/badge/Desempenho-100%20computador%20%C2%B7%2089%20celular-446E3D?style=flat-square&logo=lighthouse&logoColor=white" alt="Lighthouse: Desempenho 100 no computador e 89 no celular" />
   </p>
 </div>
 
 <br>
 
+## 📑 Sumário
+
+- [🎬 Vídeo Pitch](#-vídeo-pitch)
+- [📌 Resumo do Projeto](#-resumo-do-projeto) · [O problema em números](#o-problema-em-números)
+- [✨ Principais Soluções e Diferenciais](#-principais-soluções-e-diferenciais)
+- [📁 Estrutura do Projeto](#-estrutura-do-projeto) · [Telas do app](#telas-do-app-18)
+- [♿ Acessibilidade e Linguagem Simples](#-acessibilidade-e-linguagem-simples)
+- [💻 Instalar no Celular e no Computador](#-instalar-no-celular-e-no-computador)
+- [💾 Dados e Privacidade](#-dados-e-privacidade)
+- [🛠️ Tecnologias Utilizadas](#️-tecnologias-utilizadas)
+- [🚀 Como Executar Localmente](#-como-executar-localmente) · [Publicação na HostGator](#publicação-na-hostgator)
+- [🧪 Engenharia e Qualidade](#-engenharia-e-qualidade) · [CI](#integração-contínua-github-actions) · [Testes](#testes-automatizados) · [Lighthouse](#lighthouse) · [Decisões de engenharia](#decisões-de-engenharia)
+- [⚠️ Limites e Próximos Passos](#️-limites-e-próximos-passos)
+- [💭 Bastidores: como foi criar o Ponto Seguro](#-bastidores-como-foi-criar-o-ponto-seguro)
+- [👥 Autoria](#-autoria) · [🔗 Referências e Publicação](#-referências-e-publicação)
+
 > [!TIP]
-> **Roteiro rápido da demonstração (2 minutos, no celular ou no computador):** abra [mewmewdevart.online](https://mewmewdevart.online/) e toque ou clique em **Ver com uma família de exemplo**. **1)** Em **Meu plano**, veja o tempo ao vivo, os alertas oficiais do INMET e abra a **Mochila** calculada para 4 pessoas. **2)** Em **O que fazer**, abra **Inundações** e veja o que fazer antes, durante e depois. **3)** Em **Emergência**, escolha **Está na rua, no carro ou no transporte?**, depois **No carro**, **A água está subindo** e **Simular (demonstração)**. **4)** Instale o app: no computador, pelo ícone de instalar na barra de endereço do Chrome ou do Edge; no celular, pelo botão **Instalar** ou pelo menu do navegador. **5)** Desligue a internet (modo avião no celular, Wi-Fi ou cabo no computador) e abra o app de novo: tudo continua funcionando.
+> **Roteiro rápido da demonstração (2 minutos, no celular ou no computador):** abra [mewmewdevart.online](https://mewmewdevart.online/) e toque ou clique em **Ver com uma família de exemplo**. **1)** Em **Meu plano**, veja o tempo ao vivo, os alertas oficiais do INMET e abra a **Mochila** calculada para 4 pessoas. **2)** Em **O que fazer**, abra **Inundações** e veja o que fazer antes, durante e depois. **3)** Em **Emergência**, escolha **Está na rua, no carro ou no transporte?**, depois **No carro**, **A água está subindo** e **Simular (demonstração)**. **4)** Instale o app: no computador, pelo ícone de instalar na barra de endereço do Chrome ou do Edge; no celular, pelo botão **Instalar** ou pelo menu do navegador. **5)** Desligue a internet (modo avião no celular, Wi-Fi ou cabo no computador) e abra o app de novo: tudo continua funcionando. **6)** No rodapé, abra **Agente de saúde**, monte a ficha de uma família e aponte a câmera do celular para o QR Code. Esse mesmo roteiro roda sozinho a cada push, num teste de ponta a ponta (veja [Engenharia e Qualidade](#-engenharia-e-qualidade)).
 
 ## 🎬 Vídeo Pitch
 
@@ -106,7 +129,10 @@ O código segue o **Atomic Design**: peças pequenas formam peças maiores, e as
 
 ```text
 TechGirlsHackathon2026/
+├── .github/workflows/ci.yml        # CI: lint, testes, build, E2E e Lighthouse a cada push
 ├── docs/
+│   ├── lighthouse/                 # Relatórios do Lighthouse (celular e computador) e resumo das notas
+│   ├── teste-com-usuarios.md       # Roteiro para testar o app com pessoas da comunidade
 │   ├── prints/                     # Prints das telas usados neste README
 │   └── video-pitch-ponto-seguro.mp4 # Vídeo pitch de apresentação do projeto (56s)
 ├── ponto-seguro-frontend/
@@ -123,7 +149,10 @@ TechGirlsHackathon2026/
 │   │   ├── data/                   # Guias, passos, mochila, fora de casa, sinais de saúde, Defesa Civil e a cidade fictícia
 │   │   ├── lib/                    # Regras sem interface: plano, clima, INMET, CEP, rotas, estado, busca, fala, som, leitura
 │   │   └── styles/index.css        # Tailwind, tokens da identidade (@theme) e base
-│   ├── tests/                      # 110 testes com Vitest
+│   ├── tests/                      # 110 testes unitários com Vitest
+│   ├── e2e/                        # 4 testes de ponta a ponta com Playwright (roteiro da demo e modo offline)
+│   ├── scripts/lighthouse.mjs      # Mede o build com o Lighthouse e salva os relatórios
+│   ├── playwright.config.ts        # Celular emulado, build de produção e service worker ligado
 │   ├── .env.production             # Endereço do site usado no build (https://mewmewdevart.online/)
 │   └── vite.config.ts              # React, Tailwind, PWA, SEO e Vitest
 └── README.md
@@ -226,6 +255,10 @@ O Ponto Seguro é um **PWA**: dá para instalar como app, sem loja, e abrir depo
 | Rotas | Hash router próprio | Funciona em qualquer pasta e offline, sem configurar o servidor |
 | Ícones | lucide-react | Ícones SVG que entram no bundle e funcionam offline |
 | Testes | Vitest | Regras do plano, clima, alertas, rotas e conteúdo testados sem navegador |
+| Testes de ponta a ponta | Playwright | O roteiro da demonstração num celular emulado, no build de produção, inclusive sem internet |
+| Qualidade medida | Lighthouse | Desempenho, acessibilidade, boas práticas e SEO no celular e no computador |
+| Integração contínua | GitHub Actions | Lint, testes, build, E2E e Lighthouse a cada push |
+| QR Code | qrcode-generator | Gera o QR Code do Modo Agente de Saúde no próprio aparelho, sem internet e sem enviar dados |
 
 **APIs públicas, gratuitas e sem chave:** [ViaCEP](https://viacep.com.br) e [BrasilAPI](https://brasilapi.com.br) (endereço e posição do CEP), [Open-Meteo](https://open-meteo.com) (previsão, qualidade do ar e coordenadas da cidade) e [INMET](https://portal.inmet.gov.br) (alertas oficiais ativos).
 
@@ -261,6 +294,15 @@ O Ponto Seguro é um **PWA**: dá para instalar como app, sem loja, e abrir depo
 
    Acesse `http://localhost:4173/`. O `preview` usa a mesma política de segurança (CSP) da HostGator.
 
+4. Para rodar os testes de ponta a ponta e medir com o Lighthouse:
+
+   ```bash
+   npx playwright install chromium   # só na primeira vez
+   npm run test:e2e                  # sobe o build e roda o roteiro da demo
+   npx vite preview --port 4173      # em outro terminal, para o Lighthouse
+   npm run lighthouse                # salva os relatórios em docs/lighthouse
+   ```
+
 - **Família de exemplo:** na tela inicial, toque em **Ver com uma família de exemplo** para ver o app completo sem digitar nada.
 - **Como recomeçar:** em **Ajustes**, toque em **Apagar meus dados**, ou limpe os dados do site no navegador.
 
@@ -277,17 +319,50 @@ O app está em **https://mewmewdevart.online/**, o domínio principal da conta, 
 O `.htaccess` também envia os cabeçalhos de segurança (HSTS, CSP com as APIs usadas, `X-Frame-Options`), guarda em cache por 1 ano só os arquivos com hash no nome e nunca guarda `index.html`, `sw.js` e o manifest, para as atualizações chegarem. Se adicionar uma API nova, inclua o domínio no `connect-src` do `.htaccess` e do `vite.config.ts`. Se o site der erro 500 logo depois do envio, apague a linha `Options -Indexes` do `.htaccess`.
 
 
-## 🧪 Qualidade e Testes Automatizados
+## 🧪 Engenharia e Qualidade
+
+Um app de emergência não pode falhar na hora em que a pessoa mais precisa. Por isso, toda mudança passa por quatro portões automáticos antes de chegar ao site: **lint, testes, build e o roteiro da demonstração rodando sozinho num celular emulado**, mais a medição do Lighthouse.
+
+| Indicador | Resultado |
+| :--- | :--- |
+| Testes unitários (Vitest) | **110 passando**, em 7 arquivos |
+| Testes de ponta a ponta (Playwright) | **4 passando**: roteiro da demo, modo offline, Quando procurar a UBS e Modo Agente de Saúde |
+| Lighthouse no computador | **100** em Desempenho, Acessibilidade, Boas práticas e SEO |
+| Lighthouse no celular | **89** em Desempenho e **100** em Acessibilidade, Boas práticas e SEO |
+| Tipagem | TypeScript em modo `strict`, sem `any` solto |
+| Telas | 18, em hash router próprio, com as secundárias carregadas sob demanda |
+
+### Integração contínua (GitHub Actions)
+
+O arquivo [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda em todo push e pull request, com três jobs em paralelo:
+
+| Job | O que faz | Se falhar |
+| :--- | :--- | :--- |
+| **Lint, testes e build** | `npm run lint`, `npm test` (Vitest) e `npm run build` (checagem de tipos com `tsc -b` e build de produção) | O selo **CI** do topo fica vermelho |
+| **Roteiro da demonstração** | Instala o Chromium e roda `npm run test:e2e` (Playwright) contra o build de produção | Guarda o relatório do Playwright, com o rastro de cada passo, por 7 dias |
+| **Lighthouse** | Sobe o build, mede no celular e no computador e escreve as notas no resumo da execução | Guarda os relatórios HTML por 14 dias |
+
+### Testes automatizados
 
 Na pasta `ponto-seguro-frontend`:
 
 ```bash
-npm test           # Vitest
+npm test           # Vitest: regras, conteúdo e rotas
+npm run test:e2e   # Playwright: o roteiro da demo no build de produção
 npm run lint       # ESLint
 npm run build      # checagem de tipos (tsc -b) e build de produção
 ```
 
-Atualmente o projeto tem **110 testes automatizados passando, em 7 arquivos**.
+**Testes de ponta a ponta** ([`e2e/roteiro-demo.pw.ts`](ponto-seguro-frontend/e2e/roteiro-demo.pw.ts)), num Pixel 7 emulado e com **todas as APIs externas bloqueadas**, para provar que a demo não depende do tempo, do INMET nem do CEP:
+
+| Teste | O que prova |
+| :--- | :--- |
+| Roteiro da demonstração | Família de exemplo → Meu plano → Mochila com **48 litros** de água para 4 pessoas → guia de Inundações → Emergência → **no carro, com a água subindo** |
+| Modo offline | Espera o service worker assumir, **desliga a internet**, recarrega e abre o plano, a mochila, o guia e a tela de saúde |
+| Quando procurar a UBS | Pela Emergência, abre a tela e mostra primeiro os sinais da região da casa (leptospirose no Sul) |
+| Modo Agente de Saúde | Monta a ficha sem CEP, confere a **prioridade alta** e o QR Code, copia o link e abre o plano numa aba nova, como no celular da família, até salvar |
+
+**Testes unitários** (Vitest):
 
 | Arquivo | Casos | Cobertura |
 | :--- | :---: | :--- |
@@ -299,6 +374,26 @@ Atualmente o projeto tem **110 testes automatizados passando, em 7 arquivos**.
 | `tests/saude.test.ts` | 10 | Quando procurar a UBS: todo sinal tem UBS, urgência e fonte, guias citados existem, sinais por região, alertas para grávida, bebê e idoso e busca das páginas novas |
 | `tests/defesaCivil.test.ts` | 4 | Link oficial pelo estado da casa: SP Sempre Alerta, portais estaduais, Defesa Civil Nacional e estados sem portal |
 
+### Lighthouse
+
+Medido no build de produção com o Lighthouse 13, no celular (Moto G Power emulado, rede 4G lenta) e no computador. Os relatórios completos estão em [`docs/lighthouse/`](docs/lighthouse/) e são refeitos pelo CI a cada push.
+
+| Aparelho | Desempenho | Acessibilidade | Boas práticas | SEO |
+| :--- | :---: | :---: | :---: | :---: |
+| Computador | **100** | **100** | **100** | **100** |
+| Celular | **89** | **100** | **100** | **100** |
+
+- **O que a medição mudou no app:** a primeira medição deu 77 em Desempenho e 96 em Acessibilidade no celular. O Lighthouse apontou um texto do rodapé com contraste de 4,38:1, abaixo do mínimo de 4,5:1, e um único arquivo de JavaScript de 550 KB. O contraste foi corrigido e as telas secundárias passaram a carregar só quando abertas, o que levou o arquivo inicial a 400 KB. O service worker continua guardando todas as telas para o modo offline.
+- **Sobre PWA:** o Lighthouse deixou de dar nota de PWA na versão 12. A instalação e o modo offline são checados pelo teste de ponta a ponta, que desliga a internet de verdade.
+- **Desempenho no celular varia** de uma medição para outra, porque o Lighthouse simula um aparelho mais lento.
+
+### Decisões de engenharia
+
+- **Offline primeiro:** o app inteiro (código, fonte, ilustrações e guias) fica no cache do service worker. O tempo e os alertas são guardados com o horário e, sem internet, a tela avisa que podem ter mudado.
+- **Privacidade por padrão:** sem backend, sem conta e sem banco. A posição da casa é arredondada para cerca de 1 km antes de buscar o tempo, e o QR Code do Modo Agente de Saúde leva o código depois do `#`, parte do link que o navegador não manda ao servidor.
+- **Regras separadas da interface:** prioridade dos passos, mochila, riscos e prioridade na visita do agente ficam em `src/lib`, como funções puras, e por isso são testadas sem navegador.
+- **Atomic Design:** átomos, moléculas, organismos, templates e páginas. As telas só juntam peças prontas, o que deixa a acessibilidade igual em todo o app.
+- **Conteúdo como dado:** guias, passos, mochila e sinais de saúde ficam em `src/data`, com a fonte oficial de cada um. Os testes conferem que todo sinal de saúde tem quando ir à UBS, quando é urgente e de onde veio a informação.
 
 ## ⚠️ Limites e Próximos Passos
 
@@ -315,6 +410,43 @@ Atualmente o projeto tem **110 testes automatizados passando, em 7 arquivos**.
 3. **Inglês por último**, para turistas e visitantes.
 4. **Revisão por falantes nativos** antes de publicar, do mesmo jeito que os guias precisam ser validados por profissionais de saúde. A voz do botão Ouvir também muda de idioma, e o app avisa quando o alerta oficial vier só em português.
 
+
+## 💭 Bastidores: como foi criar o Ponto Seguro
+
+### Como cheguei na ideia
+
+Quando li que o tema do hackathon era Saúde Pública, a primeira imagem que me veio foi a das enchentes do Rio Grande do Sul em 2024: as mortes, as pessoas desalojadas e, semanas depois, os casos de leptospirose. Comecei pesquisando aplicativos de alerta e percebi que alerta já existe: o INMET publica os avisos, a Defesa Civil manda SMS pelo 40199, e mesmo assim muita gente é pega desprevenida. Os desastres climáticos voltam quase sempre na mesma época do ano, e quase ninguém usa esse tempo para se preparar.
+
+Daí saiu a frase que guiou todo o projeto: **o que falta não é alerta, é preparo**. Em vez de mais um app que avisa quando o perigo chega, eu quis fazer um que ajude a família a se preparar antes, em linguagem simples, para quem mais sofre nessas horas: pessoas idosas, crianças e quem tem pouca leitura ou pouco acesso à internet.
+
+### As decisões que vieram primeiro
+
+- **Sem cadastro e sem senha.** Toda tela de login é uma pessoa a menos usando o app. O plano fica no próprio aparelho.
+- **Funcionar sem internet.** Na enchente, a luz e o sinal caem primeiro. Por isso o app é um PWA que guarda tudo no aparelho depois do primeiro acesso.
+- **3 perguntas numa tela só.** Onde mora, quem mora na casa e se a casa fica em área de risco. Com isso o app monta os passos, a mochila e os guias certos para aquela família.
+- **Frases curtas e o botão Ouvir.** Escrevi e reescrevi os guias até cada frase caber numa leitura rápida, e coloquei leitura em voz alta nas telas mais importantes.
+
+### O caminho e as dificuldades
+
+- **Juntar dados oficiais sem confundir a pessoa.** Integrar os alertas do INMET foi um dos pontos mais trabalhosos: a lista vem do Brasil inteiro e precisa ser filtrada no aparelho pela cidade. Além disso, os avisos que o próprio app calcula pela previsão do tempo não podiam parecer oficiais, então cada um diz "Previsão do app · não é alerta oficial" e some quando o INMET já tem um alerta do mesmo tipo.
+- **Privacidade de verdade, não só no discurso.** Percebi que buscar a previsão do tempo pela posição exata da casa entregaria o endereço da pessoa a um serviço de fora. Passei a arredondar a posição para cerca de 1 km antes de qualquer consulta.
+- **A Defesa Civil é diferente em cada estado.** Conferi um por um os portais estaduais e cheguei a 25 das 27 unidades da federação com link oficial. Quem mora em SP vai para o SP Sempre Alerta; quem mora num estado sem portal vai para a Defesa Civil Nacional.
+- **Celular de verdade é apertado.** A previsão da semana vazava para fora da tela no celular e no tablet, e o topo não cabia com o nome do app. Ajustei tudo para telas pequenas primeiro, com áreas de toque de pelo menos 44 px.
+- **Publicar numa hospedagem comum.** Escolhi a HostGator para mostrar que o app roda sem servidor especial. Isso exigiu acertar no `.htaccess` a política de segurança (CSP), o HTTPS e o cache, para o service worker sempre receber a versão nova. No caminho também descobri que, no iPhone, o app instalado guarda os dados separado do Safari, e deixei isso explicado no próprio app.
+- **A identidade visual mudou algumas vezes.** Troquei a paleta, o logo e as ilustrações até chegar num visual calmo, que combina com a frase "Calma, nós temos um plano", e na Capi, a capivara de capa de chuva que aparece onde tem uma dica útil.
+
+### Ideias que surgiram no meio do caminho
+
+- **Estou fora de casa:** percebi que o plano cobria a casa, mas a chuva forte muitas vezes pega a pessoa na rua, no carro ou no ônibus. Daí vieram as 16 combinações de lugar e situação e o botão que usa o GPS, que funciona sem internet, para ditar a posição ao 193.
+- **Ajustes de leitura:** texto maior, alto contraste e menos animação, a um toque, para pessoas com baixa visão e pessoas idosas.
+- **Modo Agente de Saúde e Quando procurar a UBS:** perto do fim, olhando o projeto pela lente do SUS, percebi que o elo com a atenção primária podia ficar mais claro. O agente comunitário de saúde já visita as casas que mais precisam de preparo, então o app ganhou um modo para ele montar a ficha da família na visita e passar o plano por QR Code. A tela Quando procurar a UBS fecha o ciclo depois do desastre: diz quais sinais pedem o posto de saúde e quais pedem UPA ou 192.
+- **Provar que a demo não quebra:** no último dia, coloquei o roteiro da demonstração para rodar sozinho a cada push, inclusive com a internet desligada, e medi o app com o Lighthouse. A primeira medição mostrou um problema de contraste no rodapé e um arquivo de código grande demais, e os dois foram corrigidos.
+
+### O que eu aprendi
+
+Aprendi que, num app de emergência, **cada palavra e cada toque a mais pesam**. Aprendi também que privacidade e acessibilidade não são etapas do fim: elas mudaram decisões de arquitetura desde o primeiro dia. E aprendi a deixar de fora, de propósito, o que poderia fazer mal se saísse errado, como traduzir orientações de saúde sem revisão de falantes nativos.
+
+O Ponto Seguro ainda tem muito caminho pela frente: testar com mais pessoas da comunidade, ouvir agentes de saúde e a Defesa Civil e usar dados oficiais de áreas de risco. Mas ele já cumpre a promessa que me fez começar: **diga onde você mora e quantas pessoas moram com você, e o app diz o que preparar.**
 
 ## 👥 Autoria
 
