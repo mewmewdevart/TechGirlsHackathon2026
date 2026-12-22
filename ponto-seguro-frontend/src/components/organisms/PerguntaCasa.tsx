@@ -14,7 +14,11 @@ export function PerguntaCasa({
   membros,
   onMudarPessoas,
   onMudarMembros,
+  rotuloPessoas = 'Pessoas, contando você',
+  perguntaPet = 'Tem bicho de estimação em casa?',
 }: {
+  rotuloPessoas?: string;
+  perguntaPet?: string;
   pessoas: number;
   minimo: number;
   membros: Partial<Record<MembroTipo, number>>;
@@ -30,7 +34,7 @@ export function PerguntaCasa({
 
   return (
     <BlocoPergunta numero={2} titulo="Quem mora na casa?">
-      <Contador id="pessoas" valor={pessoas} min={minimo} max={20} rotulo="Pessoas, contando você" onChange={onMudarPessoas} />
+      <Contador id="pessoas" valor={pessoas} min={minimo} max={20} rotulo={rotuloPessoas} onChange={onMudarPessoas} />
       <p className="text-tinta-2">
         Tem alguém que precisa de cuidado especial? Toque em quem tiver. <span className="text-tinta-3">(opcional)</span>
       </p>
@@ -60,10 +64,10 @@ export function PerguntaCasa({
         </div>
       )}
       <div className="flex flex-col gap-2 border-t border-borda/70 pt-3.5">
-        <p aria-hidden className="font-bold">Tem bicho de estimação em casa?</p>
+        <p aria-hidden className="font-bold">{perguntaPet}</p>
         <Segmentado
           nome="pet"
-          rotulo="Tem bicho de estimação em casa?"
+          rotulo={perguntaPet}
           opcoes={[{ valor: 'sim', rotulo: 'Sim' }, { valor: 'nao', rotulo: 'Não' }]}
           valor={membros.pet ? 'sim' : 'nao'}
           onChange={(v) => {

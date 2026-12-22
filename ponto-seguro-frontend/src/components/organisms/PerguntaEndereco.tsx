@@ -14,8 +14,10 @@ const MENSAGEM: Partial<Record<SituacaoBusca, string>> = {
 
 export type CampoEndereco = 'cep' | 'cidade' | 'uf';
 
-export function PerguntaEndereco({ estado, invalido, erroId }: {
+export function PerguntaEndereco({ estado, invalido, erroId, titulo = 'Onde você mora?', ajudaCep = 'Usamos o CEP só para saber a cidade e os riscos da região.' }: {
   estado: ReturnType<typeof useEnderecoPorCep>;
+  titulo?: string;
+  ajudaCep?: string;
   /** Campo com erro: recebe aria-invalid e aponta para a mensagem de erro. */
   invalido?: CampoEndereco | null;
   erroId?: string;
@@ -25,13 +27,13 @@ export function PerguntaEndereco({ estado, invalido, erroId }: {
   const { cep, endereco, busca, manual, achou, mudarCep, mudarCampo, procurarDeNovo, abrirManual } = estado;
 
   return (
-    <BlocoPergunta numero={1} titulo="Onde você mora?">
+    <BlocoPergunta numero={1} titulo={titulo}>
       <Campo
         id="cep"
         rotulo="CEP"
         ajuda={
           <>
-            Usamos o CEP só para saber a cidade e os riscos da região.{' '}
+            {ajudaCep}{' '}
             <button type="button" onClick={abrirManual} className="inline-block min-h-8 font-bold text-mar-forte underline">
               Não sei meu CEP
             </button>

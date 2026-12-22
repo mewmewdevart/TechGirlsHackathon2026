@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Trash2, Users, Volume2, VolumeX } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Download, FileDown, FileUp, HardDrive, MapPin, Stethoscope, Trash2, Users, Volume2, VolumeX } from 'lucide-react';
 import type { Contexto } from '../app/contexto';
 import { Cartao } from '../components/atoms/Cartao';
 import { Mascote } from '../components/atoms/Mascote';
@@ -82,6 +82,12 @@ export function Ajustes({ estado, perfil }: Contexto) {
       <Grupo id="casa" titulo="Sua casa">
         <li>
           <LinhaAjusteLink href={href('perfil')} icone={MapPin} titulo={enderecoCurto(perfil.endereco)} detalhe={`${pessoas} ${pessoas === 1 ? 'pessoa' : 'pessoas'} · tocar para mudar`} />
+        </li>
+      </Grupo>
+
+      <Grupo id="acs" titulo="Para agentes de saúde" descricao="Agente comunitário de saúde? Monte o plano das famílias da sua área, sem mudar o seu.">
+        <li>
+          <LinhaAjusteLink href={href('acs')} icone={Stethoscope} titulo="Modo Agente de Saúde" detalhe="Ficha da família para imprimir ou passar por QR Code" />
         </li>
       </Grupo>
 

@@ -15,6 +15,9 @@ import { Guia } from '../pages/Guia';
 import { Guias } from '../pages/Guias';
 import { Inicio } from '../pages/Inicio';
 import { Leitura } from '../pages/Leitura';
+import { ModoAcs } from '../pages/ModoAcs';
+import { QuandoProcurarUbs } from '../pages/QuandoProcurarUbs';
+import { ReceberPlano } from '../pages/ReceberPlano';
 import { Mochila } from '../pages/Mochila';
 import { Passos } from '../pages/Passos';
 import { PlanoFamiliar } from '../pages/PlanoFamiliar';
@@ -44,6 +47,23 @@ export function App() {
     return (
       <ModeloApp rota={rota} local={local} perfil={perfil}>
         {paginaLivre[rota.nome]}
+      </ModeloApp>
+    );
+  }
+
+  // Páginas que funcionam com ou sem plano salvo: a de saúde usa os riscos da casa quando há um.
+  if (rota.nome === 'saude' || rota.nome === 'acs' || rota.nome === 'receber') {
+    const pagina =
+      rota.nome === 'saude' ? (
+        <QuandoProcurarUbs municipio={municipio} endereco={perfil?.endereco} />
+      ) : rota.nome === 'acs' ? (
+        <ModoAcs />
+      ) : (
+        <ReceberPlano codigo={rota.codigo} perfilAtual={perfil} />
+      );
+    return (
+      <ModeloApp rota={rota} local={local} perfil={perfil}>
+        {pagina}
       </ModeloApp>
     );
   }

@@ -35,6 +35,12 @@ export function Rodape({ semMargemTopo = false }: { semMargemTopo?: boolean }) {
             <a href={href('fora')} className="inline-flex min-h-11 items-center font-bold text-tinta no-underline hover:text-mar-forte hover:underline">
               Fora de casa
             </a>
+            <a href={href('saude')} className="inline-flex min-h-11 items-center font-bold text-tinta no-underline hover:text-mar-forte hover:underline">
+              Quando procurar a UBS
+            </a>
+            <a href={href('acs')} className="inline-flex min-h-11 items-center font-bold text-tinta no-underline hover:text-mar-forte hover:underline">
+              Agente de saúde
+            </a>
             <a
               href={href('privacidade')}
               className="inline-flex min-h-11 items-center gap-1.5 font-bold text-mar-forte no-underline hover:text-mar hover:underline"

@@ -247,8 +247,9 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
 
       {!editando && etapa === 0 && (
         <p className="text-center text-sm text-tinta-3">
-          Está na rua ou no carro? <a href={href('fora')} className="font-bold text-mar-forte underline">Veja o que fazer fora de casa</a>. Este app não
-          substitui médico, posto de saúde nem Defesa Civil.
+          Está na rua ou no carro? <a href={href('fora')} className="font-bold text-mar-forte underline">Veja o que fazer fora de casa</a>. É agente
+          comunitário de saúde? <a href={href('acs')} className="font-bold text-mar-forte underline">Monte o plano das famílias da sua área</a>. Este app
+          não substitui médico, posto de saúde nem Defesa Civil.
         </p>
       )}
     </form>

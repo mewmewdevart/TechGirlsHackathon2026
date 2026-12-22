@@ -21,6 +21,8 @@ const PAGINAS: Resultado[] = [
   { id: 'p-familia', titulo: 'Plano familiar de emergência', onde: 'Página', rota: 'plano', tipo: 'pagina', texto: 'contatos ponto de encontro rota saida imprimir' },
   { id: 'p-emergencia', titulo: 'Emergência', onde: 'Página', rota: 'emergencia', tipo: 'pagina', texto: 'samu 192 bombeiros 193 defesa civil 199 policia 190 ubs upa abrigo posto' },
   { id: 'p-fora', titulo: 'Estou fora de casa', onde: 'Página', rota: 'fora', tipo: 'pagina', texto: 'rua carro moto onibus trem metro estacao alagamento enchente arvore fio raio onde estou localizacao gps' },
+  { id: 'p-saude', titulo: 'Quando procurar a UBS', onde: 'Página', rota: 'saude', tipo: 'pagina', texto: 'ubs posto de saude upa febre leptospirose diarreia desidratacao soro insolacao calor frio hipotermia falta de ar fumaca dengue tetano picada cobra escorpiao tristeza ansiedade cvv 188 depois da enchente' },
+  { id: 'p-acs', titulo: 'Modo Agente de Saúde', onde: 'Página', rota: 'acs', tipo: 'pagina', texto: 'agente comunitario de saude acs visita familia ficha imprimir qr code equipe ubs atencao primaria' },
   { id: 'p-privacidade', titulo: 'Política de Privacidade', onde: 'Página', rota: 'privacidade', tipo: 'pagina', texto: 'privacidade dados lgpd cep localizacao gps apagar cookies' },
   { id: 'p-ajustes', titulo: 'Ajustes', onde: 'Página', rota: 'ajustes', tipo: 'pagina', texto: 'cep endereco pessoas copia backup apagar letra maior instalar' },
 ];

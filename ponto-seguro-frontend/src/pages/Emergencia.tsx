@@ -1,4 +1,4 @@
-import { Info, MapPin, Navigation } from 'lucide-react';
+import { HeartPulse, Info, MapPin, Navigation } from 'lucide-react';
 import { AvisoMapaOffline } from '../components/molecules/AvisoMapaOffline';
 import { BotaoEmergencia } from '../components/molecules/BotaoEmergencia';
 import { BotaoOuvir } from '../components/molecules/BotaoOuvir';
@@ -49,6 +49,14 @@ export function Emergencia({ municipio, perfil }: { municipio?: Municipio; perfi
           icone={Navigation}
           titulo="Está na rua, no carro ou no transporte?"
           detalhe="Veja o que fazer agora e descubra onde você está pelo GPS"
+        />
+      </ul>
+      <ul>
+        <LinkLista
+          href={href('saude')}
+          icone={HeartPulse}
+          titulo="Quando procurar a UBS ou a UPA"
+          detalhe="Febre depois da enchente, diarreia, calor forte, falta de ar: veja aonde ir"
         />
       </ul>
 

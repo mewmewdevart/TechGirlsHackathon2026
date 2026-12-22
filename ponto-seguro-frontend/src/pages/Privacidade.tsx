@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Ban, Cloud, Eye, HardDrive, LocateFixed, Settings, ShieldCheck, Volume2, type LucideIcon } from 'lucide-react';
+import { Ban, Cloud, Eye, HardDrive, LocateFixed, Settings, ShieldCheck, Stethoscope, Volume2, type LucideIcon } from 'lucide-react';
 import { Cartao } from '../components/atoms/Cartao';
 import { AvisoSaude } from '../components/molecules/AvisoSaude';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
@@ -32,6 +32,7 @@ const SERVICOS: { servico: string; recebe: string; quando: string; paraQue: stri
   { servico: 'INMET', recebe: 'Nada sobre você', quando: 'Com o plano criado, ao abrir o app, no máximo a cada 30 minutos. E em “Estou fora de casa”, depois de mostrar onde você está', paraQue: 'O app baixa a lista de alertas do Brasil inteiro e escolhe, no seu próprio aparelho, os que valem para a sua cidade ou para onde você está' },
   { servico: 'Google Maps', recebe: 'O CEP (sem CEP, o bairro e a cidade) ou a posição do GPS', quando: 'Só se você tocar em um link de mapa, como “Posto de saúde” ou “Ver no mapa”', paraQue: 'Mostrar postos, UPAs, abrigos ou onde você está' },
   { servico: 'Defesa Civil (SMS 40199)', recebe: 'O CEP, por SMS', quando: 'Só se você tocar no botão do SMS e mandar a mensagem', paraQue: 'Cadastrar o seu CEP para receber os alertas da Defesa Civil' },
+  { servico: 'WhatsApp ou outro app de mensagem', recebe: 'O link do plano da família: bairro, cidade, estado, CEP (se tiver), quantas pessoas, quem precisa de cuidado e se a casa fica em área de risco', quando: 'Só no Modo Agente de Saúde, se o agente tocar em “Enviar para a família”', paraQue: 'Mandar o plano para o celular da família' },
   { servico: 'WhatsApp', recebe: 'Que você abriu o canal da Defesa Civil', quando: 'Só se você tocar em “Alertas no WhatsApp”', paraQue: 'Seguir o canal oficial de alertas do seu estado' },
 ];
 
@@ -126,6 +127,17 @@ export function Privacidade() {
           por exemplo, os passos de um guia, o resumo do plano (com o nome da cidade e o número de pessoas) ou, em “Ouvir os números”, a posição do GPS. O app nunca
           lê em voz alta os nomes e telefones do seu plano familiar.
         </p>
+      </Secao>
+
+      <Secao id="acs" titulo="Modo Agente de Saúde" icone={Stethoscope}>
+        <Lista
+          itens={[
+            'O agente comunitário de saúde responde pela família que está visitando. O app não pede nome, telefone nem número da casa.',
+            'A ficha não fica salva no aparelho do agente: some ao tocar em “Próxima família” ou fechar a página. O plano do próprio agente não muda.',
+            'O QR Code e o link levam só o bairro, a cidade, o estado, o CEP (se tiver), quantas pessoas moram na casa, quem precisa de cuidado e se a casa fica em área de risco. Esses dados ficam depois do “#” do link, parte que o navegador não manda para o servidor do site.',
+            'No celular da família, o app mostra o que veio e só salva se a pessoa tocar em “Salvar o plano neste aparelho”.',
+          ]}
+        />
       </Secao>
 
       <Secao id="nao-faz" titulo="O que o Ponto Seguro não faz" icone={Ban}>

@@ -1,6 +1,7 @@
 import { HeartPulse, MapPin } from 'lucide-react';
 import type { Guia } from '../../data/guias';
 import { linkMapa } from '../../lib/local';
+import { href } from '../../lib/router';
 import type { Endereco } from '../../lib/types';
 import { AvisoMapaOffline } from '../molecules/AvisoMapaOffline';
 import { LinkBotao } from '../atoms/Botao';
@@ -32,6 +33,9 @@ export function CuidadoSaude({ guia, endereco }: { guia: Guia; endereco?: Endere
           </li>
         ))}
       </ul>
+      <a href={href('saude')} className="inline-flex min-h-8 w-fit items-center font-bold text-mar-forte underline print:hidden">
+        Ver todos os sinais para procurar a UBS ou a UPA
+      </a>
       <AvisoMapaOffline />
       <div className="flex flex-wrap gap-2 print:hidden">
         {LUGARES.map((l) => (

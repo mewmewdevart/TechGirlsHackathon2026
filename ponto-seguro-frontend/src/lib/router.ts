@@ -15,7 +15,10 @@ export type Rota =
   | { nome: 'ajustes' }
   | { nome: 'leitura' }
   | { nome: 'perfil' }
-  | { nome: 'pronto' };
+  | { nome: 'pronto' }
+  | { nome: 'saude' }
+  | { nome: 'acs' }
+  | { nome: 'receber'; codigo: string };
 
 export function lerRota(hash = window.location.hash): Rota {
   const partes = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -33,7 +36,13 @@ export function lerRota(hash = window.location.hash): Rota {
     case 'leitura':
     case 'perfil':
     case 'pronto':
+    case 'saude':
+    case 'acs':
       return { nome: a };
+    case 'receber':
+      return { nome: 'receber', codigo: b ?? '' };
+    case 'ubs':
+      return { nome: 'saude' };
     case 'guias':
       return b ? { nome: 'guia', id: b } : { nome: 'guias' };
     case 'postos':
@@ -61,6 +70,7 @@ export function abaDaRota(rota: Rota): Aba {
       return 'guias';
     case 'emergencia':
     case 'fora':
+    case 'saude':
       return 'emergencia';
     default:
       return 'inicio';
