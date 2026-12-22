@@ -1,4 +1,4 @@
-import { Check, Lock, MapPin, Users } from 'lucide-react';
+import { ArrowRight, Check, Lock, MapPin, Users, X } from 'lucide-react';
 import { Botao, LinkBotao } from '../components/atoms/Botao';
 import { Fala } from '../components/molecules/Fala';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
@@ -26,7 +26,9 @@ export function ReceberPlano({ codigo, perfilAtual }: { codigo: string; perfilAt
         <Fala pose="pensando" tamanho={64} titulo="Vamos tentar de novo?">
           Peça ao agente de saúde para mostrar o QR Code outra vez. Ou responda você mesmo as 3 perguntas: leva 1 minuto.
         </Fala>
-        <LinkBotao href={href('inicio')} className="w-fit">Criar meu plano</LinkBotao>
+        <LinkBotao href={href('inicio')} className="w-fit">
+          Criar meu plano <ArrowRight aria-hidden size={18} />
+        </LinkBotao>
       </ModeloPagina>
     );
   }
@@ -86,7 +88,9 @@ export function ReceberPlano({ codigo, perfilAtual }: { codigo: string; perfilAt
         <Botao tamanho="grande" onClick={salvar}>
           Salvar o plano neste aparelho <Check aria-hidden size={20} />
         </Botao>
-        <LinkBotao href={href('inicio')} variante="fantasma">Agora não</LinkBotao>
+        <LinkBotao href={href('inicio')} variante="fantasma">
+          <X aria-hidden size={18} /> Agora não
+        </LinkBotao>
       </div>
 
       <p className="flex max-w-xl items-start gap-2.5 text-tinta-2">

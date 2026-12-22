@@ -30,7 +30,7 @@ export function BotaoOuvir({ texto, rotulo = 'Ouvir', compacto = false }: { text
           : classesBotao(falando ? 'primario' : 'suave', 'pequeno', cx('flex-none print:hidden', falando && 'animate-pulsar'))
       }
     >
-      {falando ? <Square aria-hidden size={16} /> : <Volume2 aria-hidden size={18} />}
+      {falando ? <Square aria-hidden size={14} fill="currentColor" strokeWidth={0} className="rounded-[2px]" /> : <Volume2 aria-hidden size={18} />}
       {!compacto && <span>{falando ? 'Parar' : rotulo}</span>}
     </button>
   );

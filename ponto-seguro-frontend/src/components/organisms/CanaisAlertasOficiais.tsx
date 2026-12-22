@@ -1,4 +1,4 @@
-import { ExternalLink, MessageCircle, MessageSquare } from 'lucide-react';
+import { ExternalLink, MessageCircle, MessageSquare, Send } from 'lucide-react';
 import { ALERTAS_DEFESA_CIVIL, canaisDefesaCivilPorUf, linkSmsDefesaCivil } from '../../data/defesaCivil';
 import { soDigitos } from '../../lib/local';
 import { LinkBotao } from '../atoms/Botao';
@@ -98,6 +98,7 @@ export function CanaisAlertasOficiais({ cep, uf, compacto = false }: Props) {
             <strong className="text-3xl tracking-tight text-mar-forte tabular-nums">{sms.numero}</strong>
           </div>
           <LinkBotao href={smsHref} variante="suave" tamanho="pequeno" className="w-full">
+            <Send aria-hidden size={16} />
             {cepLimpo.length === 8 ? `Enviar CEP ${cep}` : 'Enviar SMS grátis'}
           </LinkBotao>
         </Cartao>

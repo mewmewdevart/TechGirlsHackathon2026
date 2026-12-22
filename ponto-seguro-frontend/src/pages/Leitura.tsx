@@ -28,7 +28,7 @@ function BotaoTamanho({ rotulo, desativado, onClick, children }: { rotulo: strin
       title={rotulo}
       disabled={desativado}
       onClick={onClick}
-      className="inline-grid size-12 flex-none place-items-center rounded-full border border-borda-forte bg-white font-bold text-tinta shadow-cartao transition hover:border-mar hover:bg-mar-suave disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-borda-forte disabled:hover:bg-white"
+      className="inline-grid size-12 flex-none @max-[15rem]/tamanho:size-10 place-items-center rounded-full border border-borda-forte bg-white font-bold text-tinta shadow-cartao transition hover:border-mar hover:bg-mar-suave disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-borda-forte disabled:hover:bg-white"
     >
       {children}
     </button>
@@ -53,18 +53,18 @@ export function Leitura({ preferencias }: { preferencias: Preferencias }) {
 
   return (
     <ModeloPagina titulo="Ajustes de leitura" subtitulo="Deixe o Ponto Seguro mais fácil de ler e usar." voltar="inicio">
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex flex-col gap-5">
-          <Cartao as="section" aria-labelledby="tamanho-texto" className="flex flex-wrap items-center justify-between gap-4">
+          <Cartao as="section" aria-labelledby="tamanho-texto" className="@container/tamanho flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-0 flex-1 basis-48">
               <h2 id="tamanho-texto" className="text-lg">Tamanho do texto</h2>
               <p className="text-sm text-tinta-2">Deixe as letras maiores ou menores</p>
             </div>
-            <div role="group" aria-labelledby="tamanho-texto" className="flex items-center gap-2 rounded-full bg-areia-2 p-1">
+            <div role="group" aria-labelledby="tamanho-texto" className="flex max-w-full items-center gap-2 rounded-full bg-areia-2 p-1 @max-[15rem]/tamanho:gap-1">
               <BotaoTamanho rotulo="Diminuir o texto" desativado={tamanho <= menor} onClick={() => alterarTamanho(-1)}>
                 <span aria-hidden className="text-base">A−</span>
               </BotaoTamanho>
-              <output aria-live="polite" aria-label={`Texto em ${tamanho}%`} className="min-w-16 text-center text-xl font-bold tabular-nums">
+              <output aria-live="polite" aria-label={`Texto em ${tamanho}%`} className="min-w-16 text-center text-xl font-bold tabular-nums @max-[15rem]/tamanho:min-w-0 @max-[15rem]/tamanho:text-lg">
                 {tamanho}%
               </output>
               <BotaoTamanho rotulo="Aumentar o texto" desativado={tamanho >= maior} onClick={() => alterarTamanho(1)}>
@@ -85,7 +85,7 @@ export function Leitura({ preferencias }: { preferencias: Preferencias }) {
                 >
                   <span className="flex items-center gap-3.5">
                     <Icone aria-hidden size={20} className="flex-none text-mar-forte" />
-                    <span className="flex flex-col">
+                    <span className="flex min-w-0 [overflow-wrap:anywhere] flex-col">
                       <strong>{titulo}</strong>
                       <span className="text-sm text-tinta-2">{detalhe}</span>
                     </span>
@@ -114,7 +114,7 @@ export function Leitura({ preferencias }: { preferencias: Preferencias }) {
           </p>
           <div className="flex items-center gap-3 rounded-md bg-mar-suave p-3 text-sm text-tinta-2">
             <Mascote pose="guia" tamanho={56} />
-            <p>
+            <p className="min-w-0 [overflow-wrap:anywhere]">
               Nos guias e na emergência, o botão <strong className="text-tinta">Ouvir</strong> lê o texto em voz alta.
             </p>
           </div>

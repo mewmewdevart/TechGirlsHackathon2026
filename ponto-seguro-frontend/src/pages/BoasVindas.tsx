@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowLeft, ArrowRight, Check, Lock, Phone, Siren } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Lock, Phone, Siren, Users, X } from 'lucide-react';
 import { Botao } from '../components/atoms/Botao';
 import { Mascote } from '../components/atoms/Mascote';
 import { BotaoOuvir } from '../components/molecules/BotaoOuvir';
@@ -217,7 +217,9 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
             <Botao type="submit" tamanho="grande" disabled={local.busca === 'buscando'}>
               Salvar respostas <Check aria-hidden size={20} />
             </Botao>
-            <Botao variante="fantasma" onClick={() => irPara('inicio')}>Cancelar</Botao>
+            <Botao variante="fantasma" onClick={() => irPara('inicio')}>
+              <X aria-hidden size={18} /> Cancelar
+            </Botao>
           </>
         ) : (
           <>
@@ -237,7 +239,9 @@ export function BoasVindas({ perfilAtual }: { perfilAtual?: Perfil | null }) {
             </div>
             {etapa === 0 && (
               <div className="flex flex-col items-center gap-1 pt-2 text-center">
-                <Botao variante="fantasma" onClick={usarExemplo}>Ver com uma família de exemplo</Botao>
+                <Botao variante="fantasma" onClick={usarExemplo}>
+                  <Users aria-hidden size={18} /> Ver com uma família de exemplo
+                </Botao>
                 <p className="text-sm text-tinta-3">Só para conhecer o app. A família e a cidade são inventadas.</p>
               </div>
             )}

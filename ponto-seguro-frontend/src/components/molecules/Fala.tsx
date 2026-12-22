@@ -17,7 +17,7 @@ export function Fala({ pose = 'oi', tamanho = 88, titulo, tom = 'claro', acao, c
   return (
     <div className="flex items-end gap-1.5">
       <Mascote pose={pose} tamanho={tamanho} />
-      <div className={cx('relative grid flex-1 grid-cols-[1fr_auto] items-start gap-x-2 gap-y-1 rounded-cartao rounded-bl-md px-4 py-3 shadow-cartao', TONS[tom])}>
+      <div className={cx('relative grid flex-1 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-1 rounded-cartao rounded-bl-md px-4 py-3 shadow-cartao', TONS[tom])}>
         {/* Ponta do balão apontando para a Capi. Fica fora do fluxo: não muda o tamanho do balão. */}
         <span
           aria-hidden

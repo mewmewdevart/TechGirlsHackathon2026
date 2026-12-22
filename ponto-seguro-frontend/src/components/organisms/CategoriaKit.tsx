@@ -31,8 +31,8 @@ export function CategoriaKit({ categoria, itens, visiveis, tenho, onAlternar }: 
         <IconeRedondo className={cx('size-10', completa ? 'bg-mato-suave text-mato' : 'bg-mar-suave text-mar-forte')}>
           <Icone aria-hidden size={20} />
         </IconeRedondo>
-        <span className="flex-1 text-lg font-bold">{categoria}</span>
-        <span className={cx('inline-flex items-center gap-1 text-sm font-bold', completa ? 'text-mato' : 'text-tinta-2')}>
+        <span className="min-w-0 flex-1 text-lg leading-tight font-bold [overflow-wrap:anywhere]">{categoria}</span>
+        <span className={cx('inline-flex flex-none items-center gap-1 text-sm font-bold whitespace-nowrap', completa ? 'text-mato' : 'text-tinta-2')}>
           {completa ? (
             <>
               <CheckCircle2 aria-hidden size={16} /> Completo

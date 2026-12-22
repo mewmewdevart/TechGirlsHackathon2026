@@ -5,7 +5,7 @@ import { ImagemGuia } from '../atoms/ImagemGuia';
 
 export function CartaoGuia({ guia }: { guia: Guia }) {
   return (
-    <li>
+    <li className="@container min-w-0">
       <a
         href={href(`guias/${guia.id}`)}
         className="flex h-full items-center gap-3 rounded-cartao border border-borda/80 bg-white p-4 text-tinta no-underline shadow-cartao transition hover:-translate-y-0.5 hover:border-mar-borda hover:shadow-cartao-alto"
@@ -17,7 +17,7 @@ export function CartaoGuia({ guia }: { guia: Guia }) {
             Ver o que fazer <ChevronRight aria-hidden size={16} />
           </span>
         </span>
-        <ImagemGuia id={guia.id} className="h-22 w-28 shadow-cartao" />
+        <ImagemGuia id={guia.id} className="h-22 w-28 shadow-cartao @max-[17rem]:hidden" />
       </a>
     </li>
   );

@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, Undo2, X } from 'lucide-react';
 import { cx } from '../../lib/cx';
 import { fecharToast, pausarToast, retomarToast, type Toast } from '../../lib/toast';
 
@@ -32,8 +32,9 @@ export function ItemToast({ toast }: { toast: Toast }) {
             toast.acao!.fn();
             fecharToast(toast.id);
           }}
-          className="min-h-9 rounded-full bg-mar-suave px-3.5 text-xs font-bold text-mar-forte transition hover:bg-mar-borda/60 active:scale-[0.97]"
+          className="inline-flex min-h-9 items-center gap-1 rounded-full bg-mar-suave px-3.5 text-xs font-bold text-mar-forte transition hover:bg-mar-borda/60 active:scale-[0.97]"
         >
+          {toast.acao.rotulo === 'Desfazer' && <Undo2 aria-hidden size={14} />}
           {toast.acao.rotulo}
         </button>
       )}

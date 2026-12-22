@@ -100,7 +100,7 @@ export function Ajustes({ estado, perfil }: Contexto) {
               ) : (
                 <VolumeX aria-hidden size={20} className="flex-none text-tinta-3" />
               )}
-              <span className="flex flex-col">
+              <span className="flex min-w-0 [overflow-wrap:anywhere] flex-col">
                 <strong>Som das notificações</strong>
                 <span className="text-sm text-tinta-2">Toca um aviso sonoro curto quando uma notificação aparece</span>
               </span>

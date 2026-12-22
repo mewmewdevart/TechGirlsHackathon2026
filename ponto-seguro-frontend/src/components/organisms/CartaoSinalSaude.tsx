@@ -1,8 +1,10 @@
 import { Home, Hospital, Siren } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { SinalSaude } from '../../data/sinaisSaude';
+import { ICONE_SINAL } from '../../lib/aparencia';
 import { href } from '../../lib/router';
 import { cx } from '../../lib/cx';
+import { IconeRedondo } from '../atoms/IconeRedondo';
 import { BotaoOuvir } from '../molecules/BotaoOuvir';
 
 function Lista({ titulo, icone, tom, itens }: { titulo: string; icone: ReactNode; tom: 'casa' | 'ubs' | 'urgente'; itens: string[] }) {
@@ -35,13 +37,17 @@ const textoSinal = (s: SinalSaude) =>
 /** `compacto`: só UBS e urgência, para caber na ficha impressa do agente de saúde. */
 export function CartaoSinalSaude({ sinal, compacto = false, nivel = 3 }: { sinal: SinalSaude; compacto?: boolean; nivel?: 2 | 3 }) {
   const Titulo = nivel === 2 ? 'h2' : 'h3';
+  const Icone = ICONE_SINAL[sinal.id] ?? Hospital;
   return (
     <li
       id={`sinal-${sinal.id}`}
       className="flex scroll-mt-24 flex-col gap-3 rounded-cartao border border-borda/80 bg-white p-4 shadow-cartao break-inside-avoid sm:p-5 print:border-borda print:p-3 print:shadow-none"
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="flex min-w-0 flex-1 basis-56 flex-col gap-0.5">
+      <div className="flex items-start gap-3">
+        <IconeRedondo className="size-10 bg-mar-suave text-mar-forte print:hidden">
+          <Icone aria-hidden size={20} />
+        </IconeRedondo>
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <Titulo className="text-lg">{sinal.titulo}</Titulo>
           <p className="text-sm text-tinta-2">{sinal.quando}</p>
         </div>

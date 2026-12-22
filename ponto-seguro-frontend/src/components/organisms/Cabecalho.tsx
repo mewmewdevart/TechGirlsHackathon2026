@@ -30,7 +30,7 @@ function Navegacao({ atual }: { atual: Aba }) {
                 href={href(rota)}
                 aria-current={ativo ? 'page' : undefined}
                 className={cx(
-                  'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[6px] px-2 text-xs font-bold no-underline transition [@media(max-height:480px)]:min-h-10 [@media(max-height:480px)]:flex-row [@media(max-height:480px)]:gap-2 lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-[6px] lg:px-5 lg:text-sm',
+                  'flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-[6px] px-1 text-center text-[min(0.75rem,4vw)] leading-tight font-bold no-underline transition [@media(max-height:480px)]:min-h-10 [@media(max-height:480px)]:flex-row [@media(max-height:480px)]:gap-2 lg:min-h-11 lg:flex-row lg:gap-2 lg:rounded-[6px] lg:px-5 lg:text-sm',
                   ativo && sos && 'bg-perigo text-white',
                   ativo && !sos && 'bg-mar text-white',
                   !ativo && sos && 'text-perigo hover:bg-perigo-suave',
@@ -61,7 +61,7 @@ export function Cabecalho({ rota, local, perfil }: { rota: Rota; local?: string;
         <div className="lg:flex lg:flex-1 lg:justify-center">
           <Navegacao atual={abaDaRota(rota)} />
         </div>
-        <div className="ml-auto flex flex-none items-center gap-2">
+        <div className="ml-auto flex flex-none items-center gap-2 @max-[15rem]/topo:gap-1 @max-[15rem]/topo:[&>a]:size-9">
           {!online && (
             <span role="status">
               <Selo tom="semana" className="py-1">

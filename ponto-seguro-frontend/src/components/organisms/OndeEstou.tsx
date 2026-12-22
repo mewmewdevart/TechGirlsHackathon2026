@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Copy, ExternalLink, Loader2, LocateFixed, MessageSquare, ShieldCheck } from 'lucide-react';
+import { ChevronDown, Copy, ExternalLink, Loader2, LocateFixed, MapPinned, MessageSquare, ShieldCheck } from 'lucide-react';
 import { ROTEIRO_LIGACAO } from '../../data/foraDeCasa';
 import { useAlertasOficiais } from '../../lib/inmet';
 import {
@@ -74,7 +74,9 @@ export function OndeEstou() {
             {situacao.estado === 'buscando' ? <Loader2 aria-hidden size={20} className="animate-spin" /> : <LocateFixed aria-hidden size={20} />}
             {situacao.estado === 'buscando' ? 'Procurando…' : 'Mostrar onde estou'}
           </Botao>
-          <Botao variante="fantasma" onClick={simular}>Simular (demonstração)</Botao>
+          <Botao variante="fantasma" onClick={simular}>
+            <MapPinned aria-hidden size={18} /> Simular (demonstração)
+          </Botao>
         </div>
       )}
 
@@ -124,8 +126,9 @@ export function OndeEstou() {
           aria-expanded={mostrarRoteiro}
           aria-controls="roteiro-ligacao"
           onClick={() => setMostrarRoteiro((v) => !v)}
-          className="min-h-11 font-bold text-mar-forte underline"
+          className="inline-flex min-h-11 items-center gap-1.5 font-bold text-mar-forte underline"
         >
+          <ChevronDown aria-hidden size={18} className={mostrarRoteiro ? 'rotate-180 transition-transform' : 'transition-transform'} />
           {mostrarRoteiro ? 'Esconder' : 'O que dizer ao ligar 193 ou 192'}
         </button>
         {mostrarRoteiro && (

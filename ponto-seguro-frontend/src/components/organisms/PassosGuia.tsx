@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CalendarCheck, House, Siren, type LucideIcon } from 'lucide-react';
 import type { Guia } from '../../data/guias';
 import { cx } from '../../lib/cx';
 import { Cartao } from '../atoms/Cartao';
@@ -7,10 +8,10 @@ import { ListaPassos } from '../molecules/ListaPassos';
 
 type Momento = 'antes' | 'durante' | 'depois';
 
-const MOMENTOS: { id: Momento; rotulo: string }[] = [
-  { id: 'antes', rotulo: 'Antes' },
-  { id: 'durante', rotulo: 'Durante' },
-  { id: 'depois', rotulo: 'Depois' },
+const MOMENTOS: { id: Momento; rotulo: string; icone: LucideIcon }[] = [
+  { id: 'antes', rotulo: 'Antes', icone: CalendarCheck },
+  { id: 'durante', rotulo: 'Durante', icone: Siren },
+  { id: 'depois', rotulo: 'Depois', icone: House },
 ];
 
 export function PassosGuia({ guia }: { guia: Guia }) {
@@ -39,8 +40,9 @@ export function PassosGuia({ guia }: { guia: Guia }) {
             tabIndex={aba === m.id ? 0 : -1}
             onClick={() => setAba(m.id)}
             onKeyDown={(e) => mover(e.key)}
-            className={cx('min-h-11 rounded-full font-bold transition', aba === m.id ? 'bg-mar text-white shadow-cartao' : 'text-tinta-2 hover:bg-white/70')}
+            className={cx('inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 font-bold transition', aba === m.id ? 'bg-mar text-white shadow-cartao' : 'text-tinta-2 hover:bg-white/70')}
           >
+            <m.icone aria-hidden size={18} className="flex-none" />
             {m.rotulo}
           </button>
         ))}

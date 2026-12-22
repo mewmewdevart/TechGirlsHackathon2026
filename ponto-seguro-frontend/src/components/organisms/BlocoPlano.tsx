@@ -7,7 +7,7 @@ export function BlocoPlano({ id, titulo, ajuda, feito, children }: { id: string;
   return (
     <Cartao as="section" aria-labelledby={id} className="flex flex-col gap-4">
       <div className="flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h2 id={id} className="text-xl">{titulo}</h2>
           {ajuda && <p className="mt-1 text-tinta-2">{ajuda}</p>}
         </div>

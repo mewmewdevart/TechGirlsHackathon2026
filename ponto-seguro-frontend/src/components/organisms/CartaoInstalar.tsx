@@ -12,7 +12,9 @@ export function CartaoInstalar({ onInstalar, aparelho }: { onInstalar: () => voi
           <strong>Instale o app.</strong> {ondeFicaOAtalho(aparelho)}.
         </span>
       </p>
-      <Botao tamanho="pequeno" onClick={onInstalar}>Instalar</Botao>
+      <Botao tamanho="pequeno" onClick={onInstalar}>
+        <Download aria-hidden size={16} /> Instalar
+      </Botao>
     </Cartao>
   );
 }

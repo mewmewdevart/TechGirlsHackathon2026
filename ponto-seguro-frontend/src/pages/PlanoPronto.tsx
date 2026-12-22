@@ -37,7 +37,7 @@ export function PlanoPronto({ estado, perfil, municipio }: Contexto) {
           {agora.map((p, i) => (
             <li key={p.tarefa.id} className="flex items-start gap-3">
               <span aria-hidden className="grid size-7 flex-none place-items-center rounded-full bg-mar text-sm font-bold text-white">{i + 1}</span>
-              <span className="flex flex-col">
+              <span className="flex min-w-0 [overflow-wrap:anywhere] flex-col">
                 <strong>{p.tarefa.titulo}</strong>
                 <span className="text-sm text-tinta-2">{p.tarefa.detalhe}</span>
               </span>

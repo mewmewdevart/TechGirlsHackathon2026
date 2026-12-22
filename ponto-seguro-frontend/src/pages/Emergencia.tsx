@@ -35,7 +35,7 @@ export function Emergencia({ municipio, perfil }: { municipio?: Municipio; perfi
       subtitulo="Se alguém corre risco de vida, ligue agora."
       acoes={<BotaoOuvir rotulo="Ouvir os números" texto={numerosEmVoz} />}
     >
-      <ul className="grid grid-cols-2 gap-3">
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3">
         {NUMEROS_EMERGENCIA.map((n) => (
           <li key={n.numero}>
             <BotaoEmergencia numero={n.numero} nome={n.nome} descricao={n.descricao} />

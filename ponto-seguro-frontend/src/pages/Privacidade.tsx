@@ -124,7 +124,7 @@ export function Privacidade() {
       <Secao id="voz" titulo="Leitura em voz alta" icone={Volume2}>
         <p className="text-tinta-2">
           O botão “Ouvir” usa a voz do próprio aparelho. Em alguns aparelhos, essa voz é feita pela internet, e a empresa do navegador recebe o texto que vai ser lido:
-          por exemplo, os passos de um guia, o resumo do plano (com o nome da cidade e o número de pessoas) ou, em “Ouvir os números”, a posição do GPS. O app nunca
+          por exemplo, os passos de um guia, o resumo do plano (com o nome da cidade e o número de pessoas), a ficha do Modo Agente de Saúde (com o bairro e a prioridade da visita) ou, em “Ouvir os números”, a posição do GPS. O app nunca
           lê em voz alta os nomes e telefones do seu plano familiar.
         </p>
       </Secao>

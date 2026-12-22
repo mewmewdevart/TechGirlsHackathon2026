@@ -8,8 +8,15 @@ import { PassosGuia } from '../components/organisms/PassosGuia';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
 import { linkOficial } from '../data/defesaCivil';
 import { GUIAS, guiaPorId, REVISADO_EM } from '../data/guias';
+import { ICONE_GUIA } from '../lib/aparencia';
 import { href } from '../lib/router';
 import type { Endereco } from '../lib/types';
+import type { GuiaId } from '../data/guias';
+
+function IconeGuia({ id }: { id: GuiaId }) {
+  const Icone = ICONE_GUIA[id];
+  return <Icone aria-hidden size={16} className="flex-none text-mar" />;
+}
 
 export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
   const guia = guiaPorId(id);
@@ -69,7 +76,8 @@ export function Guia({ id, endereco }: { id: string; endereco?: Endereco }) {
         <ul className="flex flex-wrap gap-2">
           {GUIAS.filter((g) => g.id !== guia.id).map((g) => (
             <li key={g.id}>
-              <a href={href(`guias/${g.id}`)} className="inline-flex min-h-11 items-center rounded-full border border-borda/80 bg-white px-4 text-sm font-bold text-tinta no-underline shadow-cartao transition hover:border-mar-borda hover:bg-mar-suave hover:shadow-cartao-alto">
+              <a href={href(`guias/${g.id}`)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-borda/80 bg-white px-4 text-sm font-bold text-tinta no-underline shadow-cartao transition hover:border-mar-borda hover:bg-mar-suave hover:shadow-cartao-alto">
+                <IconeGuia id={g.id} />
                 {g.titulo}
               </a>
             </li>

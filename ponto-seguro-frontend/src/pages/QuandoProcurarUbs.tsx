@@ -6,6 +6,7 @@ import { Fonte } from '../components/molecules/Fonte';
 import { CartaoSinalSaude } from '../components/organisms/CartaoSinalSaude';
 import { LigarRapido } from '../components/organisms/LigarRapido';
 import { ModeloPagina } from '../components/templates/ModeloPagina';
+import { ICONE_SINAL } from '../lib/aparencia';
 import { LEVAR_AO_POSTO, REVISADO_SAUDE_EM, SINAIS_SAUDE, sinaisOrdenados, type SinalSaude } from '../data/sinaisSaude';
 import { linkMapa } from '../lib/local';
 import { riscosDoMunicipio } from '../lib/plano';
@@ -13,6 +14,11 @@ import type { Endereco, Municipio } from '../lib/types';
 
 const mapa = (busca: string, endereco?: Endereco) =>
   endereco ? linkMapa(busca, endereco) : `https://www.google.com/maps/search/${encodeURIComponent(`${busca} perto de mim`)}`;
+
+function IconeSinal({ id, size = 16 }: { id: string; size?: number }) {
+  const Icone = ICONE_SINAL[id] ?? Hospital;
+  return <Icone aria-hidden size={size} className="flex-none text-mar" />;
+}
 
 function Grupo({ id, titulo, sinais }: { id: string; titulo: string; sinais: SinalSaude[] }) {
   if (!sinais.length) return null;
@@ -64,8 +70,9 @@ export function QuandoProcurarUbs({ municipio, endereco }: { municipio?: Municip
                   e.preventDefault();
                   document.getElementById(`sinal-${s.id}`)?.scrollIntoView({ block: 'start' });
                 }}
-                className="inline-flex min-h-10 items-center rounded-full border border-borda-forte bg-white px-3.5 text-sm font-bold text-tinta no-underline hover:border-mar hover:bg-mar-suave"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-borda-forte bg-white px-3.5 text-sm font-bold text-tinta no-underline hover:border-mar hover:bg-mar-suave"
               >
+                <IconeSinal id={s.id} />
                 {s.titulo.split(' (')[0].split(':')[0]}
               </a>
             </li>

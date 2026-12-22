@@ -15,7 +15,7 @@ const TONS: Record<TomSelo, string> = {
 
 export function Selo({ tom = 'depois', className, children }: { tom?: TomSelo; className?: string; children: ReactNode }) {
   return (
-    <span className={cx('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap', TONS[tom], className)}>
+    <span className={cx('inline-flex max-w-full shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-xs leading-tight font-bold', TONS[tom], className)}>
       {children}
     </span>
   );
